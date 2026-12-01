@@ -1542,6 +1542,15 @@ for _old, _new in OLD_URLS.items():
         f'<link rel="canonical" href="{BASE}{_new}"><meta http-equiv="refresh" content="0; url={BASE}{_new}">'
         f'<script>location.replace("{BASE}{_new}")</script></head>'
         f'<body><p><a href="{BASE}{_new}">新しいページへ移動します</a></p></body></html>\n')
+# 覚えやすいURL → UTAGEの申し込みページへの転送（資料・名刺にはこちらを載せる。検索には出さない）
+SHORT_URLS = {'ai/tanaoroshi/': 'https://ut.exnet.biz/p/LtG9D4CdxCaH'}   # AI導入の棚卸し（オンライン30分・紹介用）。手順は design/utage/booking-tanaoroshi/README.md
+for _path, _to in SHORT_URLS.items():
+    os.makedirs(os.path.join(OUT, _path), exist_ok=True)
+    open(os.path.join(OUT, _path, 'index.html'), 'w').write(
+        f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>お申し込みページへ移動します</title>'
+        f'<meta http-equiv="refresh" content="0; url={_to}">'
+        f'<script>location.replace("{_to}"+location.search)</script></head>'
+        f'<body><p><a href="{_to}">お申し込みページへ移動します</a></p></body></html>\n')
 # IndexNow（Bing・ChatGPT検索などに更新を知らせる）の鍵。デプロイ後に .github/workflows から送信する
 INDEXNOW_KEY = '45fcc86aa1ac446187856ad617221133'
 open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
