@@ -1079,6 +1079,41 @@ doc('approach.html', '考え方', approach, 'approach')
 # ====================================================================
 # 会社情報
 # ====================================================================
+# お知らせ（新しい順に上へ足す）。
+# (日付, 本文, 外部リンク or None, llms.txt「外部での紹介」に載せる見出し or None, 媒体名)
+NEWS = [
+    ('2026-12-09', '「創業手帳」に代表 猪飼の専門家インタビュー「なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策」が掲載されました',
+     'https://sogyotecho.jp/exnet-ikai-professionalinterview/', 'なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策', '創業手帳'),
+    ('2026-12-09', '「カイシャノミカタ」に代表 猪飼のインタビュー「飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。」が掲載されました',
+     'https://best.indi-works.com/%e9%a3%b2%e9%a3%9f%e6%a5%ad%e7%95%8c%e3%81%8b%e3%82%89web%e3%83%9e%e3%83%bc%e3%82%b1%e3%83%86%e3%82%a3%e3%83%b3%e3%82%b0%e3%81%ae%e4%b8%96%e7%95%8c%e3%81%b8%e3%80%82%e5%89%b5%e6%a5%ad15%e5%b9%b4/',
+     '飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。', 'カイシャノミカタ'),
+    ('2026-12-09', '「NOZOKURU」に代表 猪飼のインタビュー「毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援」が掲載されました',
+     'https://nozokuru.jp/exnet-tomohiro-ikai/', '株式会社エクスネット代表・猪飼智弘氏に聞く｜毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援', 'NOZOKURU'),
+    ('2026-11-10', 'プレスリリース「講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社」を配信しました',
+     'https://www.value-press.com/pressrelease/384134', 'プレスリリース：講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社', 'ValuePress'),
+    ('2026-10-17', 'コーポレートサイトをリニューアルしました', None, None, None),
+]
+
+
+def news_list():
+    """お知らせの一覧。外部リンクは別タブで開く。"""
+    li = []
+    for d, text, url, _, _ in NEWS:
+        body = (f'<a class="ex-ul" href="{url}" target="_blank" rel="noopener">{text}</a>' if url else f'<span>{text}</span>')
+        li.append(f'<li><time datetime="{d}">{d.replace("-", ".")}</time>{body}</li>')
+    return '<ul class="ex-news">' + ''.join(li) + '</ul>'
+
+
+def news_llms():
+    """llms.txt の「外部での紹介」。"""
+    out = ''
+    for d, _, url, title, media in NEWS:
+        if url and title:
+            y, m, dd = d.split('-')
+            out += f'- [{title}]({url})（{int(y)}年{int(m)}月{int(dd)}日、{media}）\n'
+    return out
+
+
 company = f'''
 {phead([('ホーム', 'index.html'), ('会社情報', None)], 'COMPANY', '会社情報', '広告の数字だけでなく、面談で決まる件数を見る会社です。<br>株式会社エクスネットの会社概要と、代表をご紹介します。')}
 <section class="sec" style="padding-top:0"><div class="wrap">
@@ -1099,7 +1134,7 @@ company = f'''
 
 <section class="sec bg-alt" id="news"><div class="wrap">
 {rule('お知らせ', True)}
-<ul class="ex-news"><li><time datetime="2026-11-10">2026.11.10</time><a class="ex-ul" href="https://www.value-press.com/pressrelease/384134" target="_blank" rel="noopener">プレスリリース「講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社」を配信しました</a></li><li><time datetime="2026-10-17">2026.10.17</time><span>コーポレートサイトをリニューアルしました</span></li></ul>
+{news_list()}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -1580,6 +1615,6 @@ open(os.path.join(OUT, 'llms.txt'), 'w').write(
     '- 代表が毎週お会いできる数を超えてお引き受けしません。\n\n'
     '## 面談で聞かれたこと\n\n' +
     ''.join(f'- {strip_tags(q)} {strip_tags(a)}\n' for q, a in LLMS_FAQ) + '\n' +
-    '## 外部での紹介\n\n'
-    '- [プレスリリース：講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社](https://www.value-press.com/pressrelease/384134)（2026年11月10日、ValuePress）\n\n## ページ\n\n' +
+    '## 外部での紹介\n\n' +
+    news_llms() + '\n## ページ\n\n' +
     ''.join(f'- [{LLMS_NAMES.get(u.replace(BASE, "") or "index.html") or ("コラム：" + COLUMNS[u.replace(BASE, "")]["title"].split("｜")[0] if u.replace(BASE, "") in COLUMNS else u)}]({u})：{DESC.get(u.replace(BASE, "") or "index.html", "")}\n' for u in PAGES))
