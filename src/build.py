@@ -155,6 +155,8 @@ ORG = {
     # 法人番号（国税庁で確認済み）。名前の似た別会社「株式会社エックスネット（XNET、新宿区）」と取り違えられないための印
     'legalName': '株式会社エクスネット',
     'identifier': {'@type': 'PropertyValue', 'propertyID': '法人番号', 'value': '3180001101495'},
+    # 所属団体（東京商工会議所の会員。リンクは東商の決まりでトップページへ・別ウィンドウ。設置したURLを広報部へ連絡する）
+    'memberOf': {'@type': 'Organization', 'name': '東京商工会議所', 'url': 'https://www.tokyo-cci.or.jp/'},
     # 外部の会社ページ（住所・事業内容が最新のものだけ。古い情報のページは入れない）
     'sameAs': ['https://www.value-press.com/corporation/35898',
                'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3180001101495'],
@@ -1127,6 +1129,7 @@ company = f'''
 <dt>事業内容</dt><dd>マーケティングの伴走支援（講座・スクール・コンサルティング・士業など。商談の改善、LINE・UTAGEの導線設計、ハウスリストの活用、広告の運用）<br><a class="ex-ul dl-link" href="ai/">AIの導入支援</a>（中小企業がAIに任せる1人目を、決めてつくる。自社の業務に使うAI・システムの開発も含む）</dd>
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
+<dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）</dd>
 <dt>沿革</dt><dd><ul class="hist"><li><span>2011年6月</span><span>名古屋でウェブ制作会社として創業</span></li><li><span>2012年5月</span><span>自社講座の販売を開始</span></li><li><span>2016年4月</span><span>自社システムの開発を始める</span></li><li><span>2018年8月</span><span>集客の仕組みづくりを自社で開始</span></li><li><span>2020年7月</span><span>パートナー会社と物販講座の運営を始める</span></li><li><span>2023年8月</span><span>本社を東京都千代田区麹町へ移転</span></li><li><span>2024年</span><span>個人向けオンライン講座（売れる商品作り方マスター講座ほか）の新規販売を終了</span></li><li><span>2026年</span><span>伴走支援（伴走＋実務型）の提供を開始</span></li></ul></dd>
 </dl>
 <div class="map mt-64"><iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX&amp;z=17&amp;hl=ja&amp;output=embed" title="株式会社エクスネットの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-note">東京メトロ半蔵門線 半蔵門駅から徒歩3分　<a class="ex-ul" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX" target="_blank" rel="noopener">Googleマップで開く</a></p>
@@ -1597,7 +1600,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
     f'# {SITE_NAME}\n\n> {DESC["index.html"]}\n\n'
-    '- 主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- お問い合わせ：info@exnet.biz\n\n'
+    '- 主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- 所属団体：東京商工会議所（会員）\n- お問い合わせ：info@exnet.biz\n\n'
     '## 名前の似た別の会社について\n\n'
     '- 株式会社エクスネットは、東京都新宿区の株式会社エックスネット（XNET Corporation、1991年設立、機関投資家向けの資産運用システムの会社）とは別の会社です。\n'
     '- エクスネットは、講座・スクール・コンサルティング事業を支援するマーケティング会社です。2011年に名古屋で創業し、現在の本社は東京都千代田区麹町です。\n\n'
