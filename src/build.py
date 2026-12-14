@@ -709,7 +709,7 @@ ai = f'''
 <section class="sec bg-alt"><div class="wrap">
 {rule('進め方')}
 <p class="lead-c">多くの会社で、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
-<p class="lead-c" style="margin-top:var(--space-24)">経理の下書き（領収書・通帳から、試算表・資金繰り表まで）を1人目にすることもできます。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
+<p class="lead-c" id="shiwake" style="margin-top:var(--space-24)">経理から始める場合は、経理のAI導入支援<span style="white-space:nowrap">「シワケさん」</span>です。<br class="pc">領収書と通帳のデータから、仕訳と試算表の下書きまでをAIで回します。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
 <div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
 </div></section>
 
