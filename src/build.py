@@ -155,6 +155,8 @@ ORG = {
     # 法人番号（国税庁で確認済み）。名前の似た別会社「株式会社エックスネット（XNET、新宿区）」と取り違えられないための印
     'legalName': '株式会社エクスネット',
     'identifier': {'@type': 'PropertyValue', 'propertyID': '法人番号', 'value': '3180001101495'},
+    # 所属団体（東京商工会議所の会員。リンクは東商の決まりでトップページへ・別ウィンドウ。設置したURLを広報部へ連絡する）
+    'memberOf': {'@type': 'Organization', 'name': '東京商工会議所', 'url': 'https://www.tokyo-cci.or.jp/'},
     # 外部の会社ページ（住所・事業内容が最新のものだけ。古い情報のページは入れない）
     'sameAs': ['https://www.value-press.com/corporation/35898',
                'https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3180001101495'],
@@ -666,7 +668,7 @@ def ai_mail(subject, extra):
 AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした場（あれば）：')
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
 DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに任せる1人目を決めてつくる、'
-                                       '株式会社エクスネットのAIの導入支援です。1人目は、面談や打ち合わせの記録の係から始めます。開発会社の方からのご紹介も受けています。')
+                                       '株式会社エクスネットのAIの導入支援です。1人目は、面談や打ち合わせの記録の係や、経理の下書きの係から始めます。開発会社の方からのご紹介も受けています。')
 TITLES['ai/index.html'] = 'AIの導入支援｜中小企業がAIに任せる1人目を、決めてつくる'
 ai_steps = [
  ('01', '業務の棚卸し（30分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初の1人目を1つに決めます。'),
@@ -686,7 +688,7 @@ ai = f'''
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
 <p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
-<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに任せる「1人目」を決めて、使われるところまでつくります。1人目は、面談の約束と期日を朝に知らせる、記録の係です。</p>
+<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに任せる「1人目」を決めて、使われるところまでつくります。1人目は、面談の約束と期日を朝に知らせる記録の係や、経理の下書きの係です。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
 <div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>何を任せるかは、代表が一緒に決めます</p></div>
 </div></div>
@@ -706,16 +708,17 @@ ai = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 {rule('進め方')}
-<p class="lead-c">どの会社でも、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
+<p class="lead-c">多くの会社で、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
+<p class="lead-c" id="shiwake" style="margin-top:var(--space-24)">経理から始める場合は、経理のAI導入支援<span style="white-space:nowrap">「シワケさん」</span>です。<br class="pc">領収書と通帳のデータから、仕訳と試算表の下書きまでをAIで回します。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
 <div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
 {rule('AIの導入を行う理由')}
 <div class="wrap--article prose" style="margin:0 auto;padding:0">
-<p><b>1人目を面談の記録の係にしているのは、15年、面談で売る現場を見てきたからです。</b></p>
+<p><b>1人目に面談の記録の係をすすめているのは、15年、面談で売る現場を見てきたからです。</b></p>
 <p>エクスネットは2011年に創業し、いまは講座・スクール・コンサルティング事業を支援するマーケティング会社です。面談で決まる件数を見るとき、最初に確かめるのは、前回の面談で何を話し、何を約束したかです。記録が残っていれば、次に何をするかをすぐ決められます。</p>
-<p>弊社自身も、月次の請求、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。お客様には、自社で使って確かめたやり方をお渡しします。</p>
+<p>弊社自身も、経理の下書き、月次の請求、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。お客様には、自社で使って確かめたやり方をお渡しします。</p>
 </div>
 <div class="mt-40" style="max-width:var(--container-article);margin-inline:auto">{more('代表メッセージを読む', 'message.html')}</div>
 </div></section>
@@ -1127,6 +1130,7 @@ company = f'''
 <dt>事業内容</dt><dd>マーケティングの伴走支援（講座・スクール・コンサルティング・士業など。商談の改善、LINE・UTAGEの導線設計、ハウスリストの活用、広告の運用）<br><a class="ex-ul dl-link" href="ai/">AIの導入支援</a>（中小企業がAIに任せる1人目を、決めてつくる。自社の業務に使うAI・システムの開発も含む）</dd>
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
+<dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）</dd>
 <dt>沿革</dt><dd><ul class="hist"><li><span>2011年6月</span><span>名古屋でウェブ制作会社として創業</span></li><li><span>2012年5月</span><span>自社講座の販売を開始</span></li><li><span>2016年4月</span><span>自社システムの開発を始める</span></li><li><span>2018年8月</span><span>集客の仕組みづくりを自社で開始</span></li><li><span>2020年7月</span><span>パートナー会社と物販講座の運営を始める</span></li><li><span>2023年8月</span><span>本社を東京都千代田区麹町へ移転</span></li><li><span>2024年</span><span>個人向けオンライン講座（売れる商品作り方マスター講座ほか）の新規販売を終了</span></li><li><span>2026年</span><span>伴走支援（伴走＋実務型）の提供を開始</span></li></ul></dd>
 </dl>
 <div class="map mt-64"><iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX&amp;z=17&amp;hl=ja&amp;output=embed" title="株式会社エクスネットの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-note">東京メトロ半蔵門線 半蔵門駅から徒歩3分　<a class="ex-ul" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX" target="_blank" rel="noopener">Googleマップで開く</a></p>
@@ -1597,7 +1601,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
     f'# {SITE_NAME}\n\n> {DESC["index.html"]}\n\n'
-    '- 主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- お問い合わせ：info@exnet.biz\n\n'
+    '- 主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- 所属団体：東京商工会議所（会員）\n- お問い合わせ：info@exnet.biz\n\n'
     '## 名前の似た別の会社について\n\n'
     '- 株式会社エクスネットは、東京都新宿区の株式会社エックスネット（XNET Corporation、1991年設立、機関投資家向けの資産運用システムの会社）とは別の会社です。\n'
     '- エクスネットは、講座・スクール・コンサルティング事業を支援するマーケティング会社です。2011年に名古屋で創業し、現在の本社は東京都千代田区麹町です。\n\n'
