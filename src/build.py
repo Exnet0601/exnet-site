@@ -668,7 +668,7 @@ def ai_mail(subject, extra):
 AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした場（あれば）：')
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
 DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに任せる1人目を決めてつくる、'
-                                       '株式会社エクスネットのAIの導入支援です。1人目は、面談や打ち合わせの記録の係から始めます。開発会社の方からのご紹介も受けています。')
+                                       '株式会社エクスネットのAIの導入支援です。1人目は、面談や打ち合わせの記録の係や、経理の下書きの係から始めます。開発会社の方からのご紹介も受けています。')
 TITLES['ai/index.html'] = 'AIの導入支援｜中小企業がAIに任せる1人目を、決めてつくる'
 ai_steps = [
  ('01', '業務の棚卸し（30分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初の1人目を1つに決めます。'),
@@ -688,7 +688,7 @@ ai = f'''
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
 <p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
-<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに任せる「1人目」を決めて、使われるところまでつくります。1人目は、面談の約束と期日を朝に知らせる、記録の係です。</p>
+<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに任せる「1人目」を決めて、使われるところまでつくります。1人目は、面談の約束と期日を朝に知らせる記録の係や、経理の下書きの係です。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
 <div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>何を任せるかは、代表が一緒に決めます</p></div>
 </div></div>
@@ -708,16 +708,17 @@ ai = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 {rule('進め方')}
-<p class="lead-c">どの会社でも、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
+<p class="lead-c">多くの会社で、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
+<p class="lead-c" style="margin-top:var(--space-24)">経理の下書き（領収書・通帳から、試算表・資金繰り表まで）を1人目にすることもできます。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
 <div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
 {rule('AIの導入を行う理由')}
 <div class="wrap--article prose" style="margin:0 auto;padding:0">
-<p><b>1人目を面談の記録の係にしているのは、15年、面談で売る現場を見てきたからです。</b></p>
+<p><b>1人目に面談の記録の係をすすめているのは、15年、面談で売る現場を見てきたからです。</b></p>
 <p>エクスネットは2011年に創業し、いまは講座・スクール・コンサルティング事業を支援するマーケティング会社です。面談で決まる件数を見るとき、最初に確かめるのは、前回の面談で何を話し、何を約束したかです。記録が残っていれば、次に何をするかをすぐ決められます。</p>
-<p>弊社自身も、月次の請求、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。お客様には、自社で使って確かめたやり方をお渡しします。</p>
+<p>弊社自身も、経理の下書き、月次の請求、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。お客様には、自社で使って確かめたやり方をお渡しします。</p>
 </div>
 <div class="mt-40" style="max-width:var(--container-article);margin-inline:auto">{more('代表メッセージを読む', 'message.html')}</div>
 </div></section>
