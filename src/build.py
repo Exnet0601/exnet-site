@@ -713,6 +713,8 @@ ai = f'''
 {rule('進め方')}
 <p class="lead-c">多くの会社で、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
 <p class="lead-c" id="shiwake" style="margin-top:var(--space-24)">経理から始める場合は、経理のAI導入支援<span style="white-space:nowrap">「シワケさん」</span>です。<br class="pc">領収書と通帳のデータから、仕訳と試算表の下書きまでをAIで回します。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
+<div class="ai-video" style="margin-top:var(--space-24)"><video muted loop playsinline controls preload="none" poster="ai/shiwake-demo-poster.webp" width="1280" height="720" data-ai-shiwake-video><source src="ai/shiwake-demo.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
+<p class="ai-video__cap" style="font-size:12px;line-height:21px;margin-bottom:var(--space-60)">経理の係の動き（60秒・音は右下で出せます）。当社の経理で毎月動いている流れを、架空の数字で再現した画面です。</p>
 <div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
 </div></section>
 
@@ -757,7 +759,10 @@ ai = f'''
 </div></div></section>
 '''
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
-         "var v=document.querySelector('[data-ai-video]');if(v)v.addEventListener('play',function(){if(window.gtag)gtag('event','ai_video_play');},{once:true});})();</script>")
+         "var v=document.querySelector('[data-ai-video]');if(v)v.addEventListener('play',function(){if(window.gtag)gtag('event','ai_video_play');},{once:true});"
+         # シワケさんの動画（2本目）：画面に半分入ったら音なしで再生する。再生は別のイベント名で数える
+         "var s=document.querySelector('[data-ai-shiwake-video]');if(s){s.addEventListener('play',function(){if(window.gtag)gtag('event','ai_shiwake_video_play');},{once:true});"
+         "if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=s.play();if(p&&p.catch)p.catch(function(){});o.disconnect();}});},{threshold:0.5});o.observe(s);}}})();</script>")
 doc('ai/index.html', 'AIの導入支援', ai, simple=True, extra_js=AI_JS)
 
 # ── 商談歩留まり試算ツール（11-11 公開。トップ・サービス・コラムから案内する） ──
