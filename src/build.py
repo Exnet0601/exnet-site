@@ -668,6 +668,9 @@ def ai_mail(subject, extra):
     return ('mailto:info@exnet.biz?subject=' + urllib.parse.quote(subject) + '&body=' +
             urllib.parse.quote('会社名：\nお名前：\n' + extra + '\n\nご相談の内容：\n'))
 AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした場（あれば）：')
+# 申し込みは UTAGE の「AI導入の棚卸し（オンライン30分・無料）」ページ（日時を選んで、お名前・メール・会社名を入れるだけ）。
+# 12-17 代表「メール相談はハードルが高い。簡易的なフォームに」。メールは下に小さく残す。仕組みは design/utage/booking-tanaoroshi/README.md
+AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=referral'
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
 DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに最初に任せる仕事を決めてつくる、'
                                        '株式会社エクスネットのAIの導入支援です。たとえば経理の仕訳と試算表の下書きや、面談・打ち合わせの記録から始めます。開発会社の方からのご紹介も受けています。')
@@ -715,7 +718,7 @@ ai = f'''
 <p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
 <p class="fv4__lead">何から任せるか決まらない会社と一緒に、<br class="pc">最初の1つを決めて、使われるまでつくります。</p>
-</div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
+</div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料の棚卸し30分を申し込む<span class="ex-arrow">→</span></a></div>
 </div></div>
 </div>
 </section>
@@ -756,10 +759,10 @@ ai = f'''
 </div></section>
 
 <section class="sec" id="contact"><div class="wrap">
-{rule('お問い合わせ')}
-<div class="ex-dlbar"><div><h3>メールでのお問い合わせ</h3><p>ご相談の内容を一言添えていただければ、代表の猪飼がお返事します。ご紹介でお越しの方は、ご紹介者のお名前もお書きください。</p></div>
-<a class="ex-btn ex-btn--primary" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
-<p class="note mt-24" style="text-align:center">info@exnet.biz ／ 03-6262-1694</p>
+{rule('お申し込み')}
+<div class="ex-dlbar"><div><h3>業務の棚卸し30分（無料）</h3><p>オンラインで、AIに任せる最初の1つを一緒に決めます。日時を選んで、お名前・メール・会社名を入れるだけです。</p></div>
+<a class="ex-btn ex-btn--primary" href="{AI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
+<p class="note mt-24" style="text-align:center">メールでのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ 03-6262-1694</p>
 </div></section>
 
 <section class="sec bg-alt" id="faq"><div class="wrap wrap--article">
@@ -787,6 +790,7 @@ ai = f'''
 '''
 # 動画の切り替え：ボタン（冒頭・例のカード）で冒頭の1枠の動画を差し替える。再生は動画ごとに今までと同じイベント名で数える
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
+         "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_tanaoroshi_click');});});"
          # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
          "var V=" + json.dumps({k: {'src': os.path.basename(s), 'poster': os.path.basename(p), 'cap': c, 'ev': e} for k, _l, s, p, c, e in AI_VIDEOS}, ensure_ascii=False) + ";"
          "var v=document.querySelector('[data-ai-video]'),cap=document.querySelector('[data-ai-cap]'),cur='" + _v0[0] + "',sent={};if(!v)return;"
