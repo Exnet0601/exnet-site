@@ -663,7 +663,7 @@ AI_H1_OPTIONS = [   # 見出しの候補（12-17）。代表が選び直すと�
     'AIを入れたいけれど、何から？<br>経理か面談の記録から、<br class="pc">最初の1つを動かします',
     '試算表は翌月の半ば、<br>約束は社長の頭の中。<br>そこからAIに任せます',
 ]
-AI_H1 = AI_H1_OPTIONS[0]   # 仮置き：A（12-17 代表「冒頭は文字が多い」で短くした）
+AI_H1 = AI_H1_OPTIONS[0]   # A（12-17 代表が決定。「冒頭は文字が多い」で2行に短くした）。料金は載せない（12-17 代表）
 def ai_mail(subject, extra):
     return ('mailto:info@exnet.biz?subject=' + urllib.parse.quote(subject) + '&body=' +
             urllib.parse.quote('会社名：\nお名前：\n' + extra + '\n\nご相談の内容：\n'))
