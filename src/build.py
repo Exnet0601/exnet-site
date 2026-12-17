@@ -716,7 +716,7 @@ ai = f'''
 <h1 class="ai-top__title">{AI_H1}</h1>
 <p class="fv4__lead">何から任せるか決まらない会社と一緒に、最初の1つを決めて、使われるまでつくります。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
-<div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>代表が一緒に決めます</p></div>
+<div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>何を任せるか、一緒に決めます</p></div>
 </div></div>
 </div>
 </section>
