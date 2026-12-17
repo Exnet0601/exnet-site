@@ -650,48 +650,71 @@ course = f'''
 doc('course.html', '講座・スクール・コンサルティングの方へ', course, 'service')
 
 # ====================================================================
-# AIの導入支援（exnet.biz/ai/）。名刺のQRから来る人向けで、メニューには出さない（11-28 代表承認）
-# 主役は「AIを入れたいけれど、何から任せるか決まらない社長」。開発会社の方には最下段で紹介をお願いする
-# （開発会社がこのページをそのまま自分のお客様に転送できるように。会社情報・トップから来る社長にも届くように）。
-# 並びは 現状 → なりたい姿 → 1人目（記録の係）と動画 → なぜ集客の会社か → 相談 → 開発会社の方へ。
+# AIの導入支援（exnet.biz/ai/）。名刺のQR・ビジネスモール（#shiwake）から来る人向けで、メニューには出さない（11-28 代表承認）
+# 主役は「AIを入れたいけれど、何から任せるか決まらない社長」。12-17 木坂視点で一本道に組み直した：
+# 並びは「3つの確認」の順。冒頭の動画（経理／面談の記録の切り替え）→ 現状 → なりたい姿 → 最初に任せる仕事の例2つ
+# → 進め方 → 自社で回している → お問い合わせ → よくある質問 → 開発会社の方へ（最下段）。
+# 動画は冒頭の1枠だけ（12-17 代表「見て分かる動画を置く」）。最初に出すのは経理（ビジネスモールの #shiwake から来る人が多い前提）。
+# 「1人目」「係」は AI社員の前提がないと通じないので、見出し・本文では「最初に任せる仕事」と言う。
 # 料金は載せない（話の中で伝える）。「AI社員」を見出し・商品名にしない。会社の名乗り（AIO用）は変えない
 # ====================================================================
-AI_H1_OPTIONS = [   # 見出しの候補。代表が選び直すときは AI_H1 の番号を変える
-    'AIに任せる1人目を、<br>一緒に決めてつくります',
-    'AIを入れたいけれど、<br>何から任せるか<br class="sp">決まらない会社へ',
-    '1人目のAIは、<br>面談の記録の係から',
+AI_H1_OPTIONS = [   # 見出しの候補（12-17）。代表が選び直すときは AI_H1 の番号を変える
+    'AIに、何から任せるか。<br>最初の1つを一緒に決めて、<br class="pc">動くまでつくります',
+    'AIを入れたいけれど、何から？<br>経理か面談の記録から、<br class="pc">最初の1つを動かします',
+    '試算表は翌月の半ば、<br>約束は社長の頭の中。<br>そこからAIに任せます',
 ]
-AI_H1 = AI_H1_OPTIONS[0]   # 仮置き：①
+AI_H1 = AI_H1_OPTIONS[0]   # 仮置き：A
 def ai_mail(subject, extra):
     return ('mailto:info@exnet.biz?subject=' + urllib.parse.quote(subject) + '&body=' +
             urllib.parse.quote('会社名：\nお名前：\n' + extra + '\n\nご相談の内容：\n'))
 AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした場（あれば）：')
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
-DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに任せる1人目を決めてつくる、'
-                                       '株式会社エクスネットのAIの導入支援です。1人目は、面談や打ち合わせの記録の係や、経理の下書きの係から始めます。開発会社の方からのご紹介も受けています。')
-TITLES['ai/index.html'] = 'AIの導入支援｜中小企業がAIに任せる1人目を、決めてつくる'
+DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに最初に任せる仕事を決めてつくる、'
+                                       '株式会社エクスネットのAIの導入支援です。たとえば経理の仕訳と試算表の下書きや、面談・打ち合わせの記録から始めます。開発会社の方からのご紹介も受けています。')
+TITLES['ai/index.html'] = 'AIの導入支援｜中小企業がAIに最初に任せる仕事を、一緒に決めてつくる'
+# 冒頭の動画（切り替え）。key, ボタンの文字, 動画, 静止画, 下の説明, GA4 のイベント名（12-16までと同じ名前で数える）
+AI_VIDEOS = [
+ ('shiwake', '経理', 'ai/shiwake-demo.mp4', 'ai/shiwake-demo-poster.webp',
+  '経理の動き（60秒・音は右下で出せます）。弊社の経理で毎月動いている流れを、架空の数字で再現した画面です。', 'ai_shiwake_video_play'),
+ ('kiroku', '面談の記録', 'ai/karte-demo.mp4', 'ai/karte-demo-poster.webp',
+  '面談の記録の動き（68秒・音は右下で出せます）。弊社で使っている動きを架空の会社で再現した画面で、会社名・内容はすべて架空です。', 'ai_video_play'),
+]
+ai_switch = ''.join(
+    f'<button type="button" class="ex-btn ex-btn--panel {"ex-btn--primary" if i == 0 else "ex-btn--secondary"}" data-ai-show="{k}" aria-pressed="{"true" if i == 0 else "false"}">{lbl}</button>'
+    for i, (k, lbl, *_r) in enumerate(AI_VIDEOS))
+_v0 = AI_VIDEOS[0]
+ai_examples = [   # 最初に任せる仕事の例。id は外からのリンク先（ビジネスモールは #shiwake）
+ ('shiwake', '経理', '月次の数字を、月初に',
+  '経理のAI導入支援<span style="white-space:nowrap">「シワケさん」</span>です。領収書と通帳のデータから、仕訳と試算表の下書きまでをAIで素早く用意します。',
+  '仕訳の案、試算表の下書き', '確認と判断。税務の判断と申告は、顧問税理士の方が行います'),
+ ('kiroku', '面談の記録', '約束と期日を、朝に',
+  '面談や打ち合わせの記録を読み、約束と期日を覚えて、朝に知らせます。',
+  '約束と期日のお知らせ、見積書などの下書き', '送るかどうかを決め、お客様に会う'),
+]
 ai_steps = [
- ('01', '業務の棚卸し（30分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初の1人目を1つに決めます。'),
- ('02', '1人目をつくる', '面談・打ち合わせの記録の係', '1人目は、面談や打ち合わせの記録を読み、約束と期日を覚えて、朝に知らせる係から始めます。見積書などの下書きまでを作り、送るかどうかは人が決めます。'),
- ('03', '30日、一緒に直す', '使われ続けるところまで', '動き始めてから30日は、実際の使われ方を見ながら一緒に直します。2人目に何を任せるかは、1人目が残した記録を見て決めます。'),
+ ('01', '業務の棚卸し（30分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
+ ('02', '最初の1つをつくる', 'AIが毎日こなせる形に', '決めた仕事を、AIが毎日こなせる形につくります。AIが作るのは下書きまでで、送るかどうか、決めるかどうかは人が行います。'),
+ ('03', '30日、一緒に直す', '使われ続けるところまで', '動き始めてから30日は、実際の使われ方を見ながら一緒に直します。次に何を任せるかは、最初の1つが残した記録を見て決めます。'),
 ]
 # 交流会で実際に聞かれた質問から足したFAQ（12/8 の交流会で「どうやって提供されるのか」と聞かれた。LLMS_FAQ にも載せる）
-FAQ_AI_FLOW = ('AIの導入は、どんな形で進みますか。', '最初に業務の棚卸し（30分）を行い、御社の1週間の仕事を一緒に書き出して、AIに任せる1人目を1つに決めます。1人目をつくったあとの30日は、使われ方を見ながら一緒に直します。2人目に何を任せるかは、1人目が残した記録を見て一緒に考えます。')
+FAQ_AI_FLOW = ('AIの導入は、どんな形で進みますか。', '最初に業務の棚卸し（30分）を行い、御社の1週間の仕事を一緒に書き出して、AIに最初に任せる仕事を1つに決めます。つくったあとの30日は、使われ方を見ながら一緒に直します。次に何を任せるかは、最初の1つが残した記録を見て一緒に考えます。')
 ai_faq = [
  FAQ_AI_FLOW,
  ('AIに詳しい社員がいなくても、頼めますか。', 'はい。何を任せるかを決めるところから一緒に行い、動き始めてから30日は、使われ方を見ながら直します。'),
- ('費用はいくらですか。', '御社の業務と、任せる係の数によって変わるため、お話を伺ったうえでお伝えします。'),
- ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、1人目をつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
+ ('費用はいくらですか。', '御社の業務と、任せる仕事の数によって変わるため、お話を伺ったうえでお伝えします。'),
+ ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、最初の1つをつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
 ]
 ai = f'''
 <section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AIの導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
 <div class="fv4 ai-top__fv wrap wrap--fv">
-<div class="ai-top__media"><div class="ai-video"><video autoplay muted loop playsinline controls preload="auto" poster="ai/karte-demo-poster.webp" width="1280" height="720" data-ai-video><source src="ai/karte-demo.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
-<p class="ai-top__cap">記録の係の動き（68秒・音は右下で出せます）。弊社で使っている動きを架空の会社で再現した画面で、会社名・内容はすべて架空です。</p></div>
+<div class="ai-top__media">
+<div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます。見たい方を選んでください。</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
+<div class="ai-video"><video autoplay muted loop playsinline controls preload="auto" poster="{_v0[3]}" width="1280" height="720" data-ai-video><source src="{_v0[2]}" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
+<p class="ai-top__cap" data-ai-cap>{_v0[4]}</p></div>
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
 <p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
-<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに任せる「1人目」を決めて、使われるところまでつくります。1人目は、面談の約束と期日を朝に知らせる記録の係や、経理の下書きの係です。</p>
+<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに最初に任せる仕事を1つ決めて、社内で使われるところまでつくります。たとえば、経理の仕訳と試算表の下書きや、面談・打ち合わせの記録です。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
 <div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>何を任せるかは、代表が一緒に決めます</p></div>
 </div></div>
@@ -699,50 +722,45 @@ ai = f'''
 </section>
 
 <section class="sec"><div class="wrap">
-{rule('よくあるご相談')}
+{rule('こんなことはありませんか')}
 <ul class="issues" style="border:1px solid var(--line)">
-<li>AIを入れたいが、何を任せるか決まらない</li>
+<li>試算表を見るのは、翌月の半ばになってから</li>
 <li>前回の打ち合わせで何を約束したか、思い出すのに時間がかかる</li>
-<li>ツールは契約したが、使っているのは社長だけ</li>
+<li>AIのツールは契約したが、使っているのは社長だけ</li>
 </ul>
 <div class="wrap--article prose mt-40" style="margin-inline:auto;padding:0">
-<p>AIで何でもできると言われても、何から任せるかが決まらないと、手が止まってしまいます。弊社は、御社の1週間の仕事を一緒に書き出し、AIに任せる1人目を決めて、実際に使われるところまでをつくります。約束と期日を人が覚えていなくても、仕事が回るようにします。</p>
+<p>AIで何でもできると言われても、何から任せるかが決まらないと、手が止まってしまいます。</p>
+<p><b>目指すのは、月次の数字や、お客様との約束と期日を、毎朝AIが先にそろえておく会社です。</b>社長はそれを見て判断し、お客様と会う仕事に時間を使えます。</p>
 </div></div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-{rule('進め方')}
-<p class="lead-c">多くの会社で、1人目は面談や打ち合わせの記録の係です。<br class="pc">記録が残ると、2人目に何を任せるかも、その記録を見て決められます。</p>
-<p class="lead-c" id="shiwake" style="margin-top:var(--space-24)">経理から始める場合は、経理のAI導入支援<span style="white-space:nowrap">「シワケさん」</span>です。<br class="pc">領収書と通帳のデータから、仕訳と試算表の下書きまでをAIで回します。<br class="pc">税務の判断と申告は、顧問税理士の方が行います。</p>
-<div class="ai-video" style="margin-top:var(--space-24)"><video muted loop playsinline controls preload="none" poster="ai/shiwake-demo-poster.webp" width="1280" height="720" data-ai-shiwake-video><source src="ai/shiwake-demo.mp4" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
-<p class="ai-video__cap" style="font-size:12px;line-height:21px;margin-bottom:var(--space-60)">経理の係の動き（60秒・音は右下で出せます）。当社の経理で毎月動いている流れを、架空の数字で再現した画面です。</p>
-<div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
+{rule('最初に任せる仕事の例')}
+<p class="lead-c">何から任せるかは、御社の1週間の仕事を書き出してから決めます。<br class="pc">たとえば、次の2つです。</p>
+<div class="two mt-40">{''.join(f"""<div class="ai-two" id="{k}"><p class="ai-two__label">{lbl}</p><h3>{t}</h3><p>{d}</p>
+<dl class="ai-two__dl"><dt>AIがやること</dt><dd>{a}</dd><dt>人がやること</dt><dd>{h}</dd></dl>
+<button type="button" class="ex-more ai-two__more" data-ai-show="{k}" data-ai-scroll>冒頭の動画で見る{circle()}</button></div>""" for k, lbl, t, d, a, h in ai_examples)}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-{rule('AIの導入を行う理由')}
+{rule('進め方')}
+<div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
+</div></section>
+
+<section class="sec bg-alt"><div class="wrap">
+{rule('エクスネットが行う理由')}
 <div class="wrap--article prose" style="margin:0 auto;padding:0">
-<p><b>1人目に面談の記録の係をすすめているのは、15年、面談で売る現場を見てきたからです。</b></p>
-<p>エクスネットは2011年に創業し、いまは講座・スクール・コンサルティング事業を支援するマーケティング会社です。面談で決まる件数を見るとき、最初に確かめるのは、前回の面談で何を話し、何を約束したかです。記録が残っていれば、次に何をするかをすぐ決められます。</p>
-<p>弊社自身も、経理の下書き、月次の請求、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。お客様には、自社で使って確かめたやり方をお渡しします。</p>
+<p><b>お客様にお渡しするのは、弊社が自社で毎月使って確かめたやり方です。</b></p>
+<p>弊社自身も、経理の下書き、月次の請求、面談の記録、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。</p>
+<p>エクスネットは2011年に創業し、いまは講座・スクール・コンサルティング事業を支援するマーケティング会社です。15年、面談で売る現場を見てきました。面談の記録をAIに任せるやり方は、その現場から生まれたものです。</p>
 </div>
 <div class="mt-40" style="max-width:var(--container-article);margin-inline:auto">{more('代表メッセージを読む', 'message.html')}</div>
 </div></section>
 
-<section class="sec bg-alt" id="contact"><div class="wrap">
+<section class="sec" id="contact"><div class="wrap">
 {rule('お問い合わせ')}
-<div class="ex-dlbar ex-dlbar--on-alt"><div><h3>メールでのお問い合わせ</h3><p>ご相談の内容を一言添えていただければ、代表の猪飼がお返事します。ご紹介でお越しの方は、ご紹介者のお名前もお書きください。</p></div>
+<div class="ex-dlbar"><div><h3>メールでのお問い合わせ</h3><p>ご相談の内容を一言添えていただければ、代表の猪飼がお返事します。ご紹介でお越しの方は、ご紹介者のお名前もお書きください。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
 <p class="note mt-24" style="text-align:center">info@exnet.biz ／ 03-6262-1694</p>
-</div></section>
-
-<section class="sec" id="dev"><div class="wrap">
-{rule('開発会社の方へ')}
-<p class="lead-c">お客様から「AIで何かできない？」と聞かれたら、<br class="pc">このページをそのままお客様に送ってください。</p>
-<div class="two mt-40">
-<div class="ai-two"><h3>御社にAIの相談が来たら</h3><p>何を任せるかが決まっていない段階のご相談を、弊社にご紹介ください。1人目を決めてつくり、開発が必要なところは御社にお戻しします。</p></div>
-<div class="ai-two"><h3>弊社のお客様に開発が要るとき</h3><p>弊社のお客様で、システムの開発やつなぎ込みが必要になったときに、ご相談できる開発会社を探しています。</p></div>
-</div>
-<div class="mt-40" style="text-align:center">{more('紹介し合うご相談（メール）', AI_MAIL_DEV).replace('class="ex-more"', 'class="ex-more" data-ai-mail')}</div>
 </div></section>
 
 <section class="sec bg-alt" id="faq"><div class="wrap wrap--article">
@@ -750,7 +768,17 @@ ai = f'''
 {faq(ai_faq)}
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="dev"><div class="wrap">
+{rule('開発会社の方へ')}
+<p class="lead-c">お客様から「AIで何かできない？」と聞かれたら、<br class="pc">このページをそのままお客様に送ってください。</p>
+<div class="two mt-40">
+<div class="ai-two"><h3>御社にAIの相談が来たら</h3><p>何を任せるかが決まっていない段階のご相談を、弊社にご紹介ください。最初の1つを決めてつくり、開発が必要なところは御社にお戻しします。</p></div>
+<div class="ai-two"><h3>弊社のお客様に開発が要るとき</h3><p>弊社のお客様で、システムの開発やつなぎ込みが必要になったときに、ご相談できる開発会社を探しています。</p></div>
+</div>
+<div class="mt-40" style="text-align:center">{more('紹介し合うご相談（メール）', AI_MAIL_DEV).replace('class="ex-more"', 'class="ex-more" data-ai-mail')}</div>
+</div></section>
+
+<section class="sec bg-alt"><div class="wrap">
 {rule('エクスネットについて')}
 <p class="lead-c">マーケティングの伴走支援と、AIの導入支援を行っています。</p>
 <div class="rows rows--grid">
@@ -758,11 +786,18 @@ ai = f'''
 <a class="ex-row" href="message.html"><span>代表メッセージ<small>代表取締役 猪飼 智弘</small></span>{circle()}</a><a class="ex-row" href="column.html"><span>コラム<small>面談と記録の話</small></span>{circle()}</a>
 </div></div></section>
 '''
+# 動画の切り替え：ボタン（冒頭・例のカード）で冒頭の1枠の動画を差し替える。再生は動画ごとに今までと同じイベント名で数える
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
-         "var v=document.querySelector('[data-ai-video]');if(v)v.addEventListener('play',function(){if(window.gtag)gtag('event','ai_video_play');},{once:true});"
-         # シワケさんの動画（2本目）：画面に半分入ったら音なしで再生する。再生は別のイベント名で数える
-         "var s=document.querySelector('[data-ai-shiwake-video]');if(s){s.addEventListener('play',function(){if(window.gtag)gtag('event','ai_shiwake_video_play');},{once:true});"
-         "if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=s.play();if(p&&p.catch)p.catch(function(){});o.disconnect();}});},{threshold:0.5});o.observe(s);}}})();</script>")
+         # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
+         "var V=" + json.dumps({k: {'src': os.path.basename(s), 'poster': os.path.basename(p), 'cap': c, 'ev': e} for k, _l, s, p, c, e in AI_VIDEOS}, ensure_ascii=False) + ";"
+         "var v=document.querySelector('[data-ai-video]'),cap=document.querySelector('[data-ai-cap]'),cur='" + _v0[0] + "',sent={};if(!v)return;"
+         "v.addEventListener('play',function(){var e=V[cur].ev;if(!sent[e]){sent[e]=1;if(window.gtag)gtag('event',e);}});"
+         "function show(k){if(!V[k])return;"
+         "document.querySelectorAll('.ai-switch [data-ai-show]').forEach(function(b){var on=b.getAttribute('data-ai-show')===k;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('ex-btn--primary',on);b.classList.toggle('ex-btn--secondary',!on);});"
+         "if(k===cur)return;cur=k;v.poster=V[k].poster;v.querySelector('source').src=V[k].src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});cap.textContent=V[k].cap;}"
+         "document.querySelectorAll('[data-ai-show]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ai-show'));"
+         "if(b.hasAttribute('data-ai-scroll'))document.querySelector('.ai-switch').scrollIntoView({behavior:'smooth',block:'start'});});});"
+         "})();</script>")
 doc('ai/index.html', 'AIの導入支援', ai, simple=True, extra_js=AI_JS)
 
 # ── 商談歩留まり試算ツール（11-11 公開。トップ・サービス・コラムから案内する） ──

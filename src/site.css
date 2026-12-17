@@ -932,3 +932,17 @@ svg.logo { display: block; width: 104px; height: 22px; }
   .ai-top .ai-top__card { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-40); align-items: center; padding: var(--space-36) var(--space-40); }
   .ai-top__act .ai-top__who { margin-top: var(--space-24); }
 }
+/* /ai/ 冒頭の動画の切り替え（12-17）と、最初に任せる仕事の例のカード */
+.ai-switch { margin-bottom: var(--space-16); }
+.ai-switch__label { margin: 0 0 var(--space-8); color: var(--navy); font-size: 14px; line-height: 24.5px; font-weight: 500; }
+.ai-switch__btns { display: flex; gap: var(--space-8); }
+.ai-switch__btns .ex-btn { padding-left: var(--space-24); }
+.ai-two__label { margin: 0 0 var(--space-8); color: var(--navy); font-size: 14px; line-height: 24.5px; font-weight: 500; }
+.two .ai-two__label { flex: none; }
+.ai-two__dl { margin: var(--space-20) 0 0; padding-top: var(--space-16); border-top: 1px solid var(--line); font-size: 14px; line-height: 24.5px; }
+.ai-two__dl dt { color: var(--navy); font-weight: 700; }
+.ai-two__dl dd { margin: 0 0 var(--space-8); }
+.ai-two__more { margin-top: var(--space-16); align-self: flex-end; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+@media (max-width: 767px) {
+  .ai-switch__btns .ex-btn { flex: 1; min-width: 0; font-size: 14px; }
+}
