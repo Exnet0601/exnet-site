@@ -659,11 +659,11 @@ doc('course.html', '講座・スクール・コンサルティングの方へ', 
 # 料金は載せない（話の中で伝える）。「AI社員」を見出し・商品名にしない。会社の名乗り（AIO用）は変えない
 # ====================================================================
 AI_H1_OPTIONS = [   # 見出しの候補（12-17）。代表が選び直すときは AI_H1 の番号を変える
-    'AIに、何から任せるか。<br>最初の1つを一緒に決めて、<br class="pc">動くまでつくります',
+    'AIに任せる最初の1つを、<br>一緒に決めてつくります',
     'AIを入れたいけれど、何から？<br>経理か面談の記録から、<br class="pc">最初の1つを動かします',
     '試算表は翌月の半ば、<br>約束は社長の頭の中。<br>そこからAIに任せます',
 ]
-AI_H1 = AI_H1_OPTIONS[0]   # 仮置き：A
+AI_H1 = AI_H1_OPTIONS[0]   # 仮置き：A（12-17 代表「冒頭は文字が多い」で短くした）
 def ai_mail(subject, extra):
     return ('mailto:info@exnet.biz?subject=' + urllib.parse.quote(subject) + '&body=' +
             urllib.parse.quote('会社名：\nお名前：\n' + extra + '\n\nご相談の内容：\n'))
@@ -675,9 +675,9 @@ TITLES['ai/index.html'] = 'AIの導入支援｜中小企業がAIに最初に任�
 # 冒頭の動画（切り替え）。key, ボタンの文字, 動画, 静止画, 下の説明, GA4 のイベント名（12-16までと同じ名前で数える）
 AI_VIDEOS = [
  ('shiwake', '経理', 'ai/shiwake-demo.mp4', 'ai/shiwake-demo-poster.webp',
-  '経理の動き（60秒・音は右下で出せます）。弊社の経理で毎月動いている流れを、架空の数字で再現した画面です。', 'ai_shiwake_video_play'),
+  '経理の動き（60秒）。架空の数字で再現した画面です。', 'ai_shiwake_video_play'),
  ('kiroku', '面談の記録', 'ai/karte-demo.mp4', 'ai/karte-demo-poster.webp',
-  '面談の記録の動き（68秒・音は右下で出せます）。弊社で使っている動きを架空の会社で再現した画面で、会社名・内容はすべて架空です。', 'ai_video_play'),
+  '面談の記録の動き（68秒）。架空の会社で再現した画面です。', 'ai_video_play'),
 ]
 ai_switch = ''.join(
     f'<button type="button" class="ex-btn ex-btn--panel {"ex-btn--primary" if i == 0 else "ex-btn--secondary"}" data-ai-show="{k}" aria-pressed="{"true" if i == 0 else "false"}">{lbl}</button>'
@@ -708,15 +708,15 @@ ai = f'''
 <section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AIの導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
 <div class="fv4 ai-top__fv wrap wrap--fv">
 <div class="ai-top__media">
-<div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます。見たい方を選んでください。</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
+<div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
 <div class="ai-video"><video autoplay muted loop playsinline controls preload="auto" poster="{_v0[3]}" width="1280" height="720" data-ai-video><source src="{_v0[2]}" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
 <p class="ai-top__cap" data-ai-cap>{_v0[4]}</p></div>
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
 <p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
-<p class="fv4__lead">AIを入れたいけれど、何から任せるか決まらない。そんな会社と一緒に、AIに最初に任せる仕事を1つ決めて、社内で使われるところまでつくります。たとえば、経理の仕訳と試算表の下書きや、面談・打ち合わせの記録です。</p>
+<p class="fv4__lead">何から任せるか決まらない会社と一緒に、最初の1つを決めて、使われるまでつくります。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_MAIL}" data-ai-mail>メールで相談する<span class="ex-arrow">→</span></a></div>
-<div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>何を任せるかは、代表が一緒に決めます</p></div>
+<div class="ai-top__who"><img src="ikai.webp" alt="代表取締役 猪飼 智弘" width="48" height="48"><p><b>代表取締役　猪飼 智弘</b>代表が一緒に決めます</p></div>
 </div></div>
 </div>
 </section>
