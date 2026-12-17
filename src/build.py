@@ -794,10 +794,24 @@ AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEac
          # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
          "var V=" + json.dumps({k: {'src': os.path.basename(s), 'poster': os.path.basename(p), 'cap': c, 'ev': e} for k, _l, s, p, c, e in AI_VIDEOS}, ensure_ascii=False) + ";"
          "var v=document.querySelector('[data-ai-video]'),cap=document.querySelector('[data-ai-cap]'),cur='" + _v0[0] + "',sent={};if(!v)return;"
+         # スマホ（12-17 代表「ワンタップで横向きの全画面に」）：動画を1回タップすると、音ありの全画面にする。
+         # Android の Chrome は横向きに固定する。iPhone は画面の回転に任せる（Safari は向きを固定できない）。閉じたら音なしの繰り返しに戻す
+         "var sp=window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches,H=sp?' 動画をタップすると、横向きの全画面・音ありで見られます。':'';"
+         "function capOf(k){return V[k].cap+H;}"
+         "if(sp){v.removeAttribute('controls');v.style.cursor='pointer';cap.textContent=capOf(cur);"
+         "var fsEl=function(){return document.fullscreenElement||document.webkitFullscreenElement;};"
+         "var back=function(){v.controls=false;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});};"
+         "v.addEventListener('click',function(){if(fsEl())return;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});"
+         "if(window.gtag)gtag('event','ai_video_fullscreen',{video:cur});"
+         "if(v.requestFullscreen){v.requestFullscreen().then(function(){v.controls=true;if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){});})"
+         ".catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();});}"
+         "else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}});"
+         "document.addEventListener('fullscreenchange',function(){if(!fsEl()){try{screen.orientation.unlock();}catch(e){}back();}});"
+         "v.addEventListener('webkitendfullscreen',back);}"
          "v.addEventListener('play',function(){var e=V[cur].ev;if(!sent[e]){sent[e]=1;if(window.gtag)gtag('event',e);}});"
          "function show(k){if(!V[k])return;"
          "document.querySelectorAll('.ai-switch [data-ai-show]').forEach(function(b){var on=b.getAttribute('data-ai-show')===k;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('ex-btn--primary',on);b.classList.toggle('ex-btn--secondary',!on);});"
-         "if(k===cur)return;cur=k;v.poster=V[k].poster;v.querySelector('source').src=V[k].src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});cap.textContent=V[k].cap;}"
+         "if(k===cur)return;cur=k;v.poster=V[k].poster;v.querySelector('source').src=V[k].src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});cap.textContent=capOf(k);}"
          "document.querySelectorAll('[data-ai-show]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ai-show'));"
          "if(b.hasAttribute('data-ai-scroll'))document.querySelector('.ai-switch').scrollIntoView({behavior:'smooth',block:'start'});});});"
          "})();</script>")
