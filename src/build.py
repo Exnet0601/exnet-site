@@ -532,7 +532,7 @@ service = f'''
 
 <section class="sec"><div class="wrap wrap--article">
 {rule('関連するコラム')}
-{rel_cols(['column-before-ads.html', 'column-no-show.html', 'column-line-consult.html'], False)}
+{rel_cols(['column-before-ads.html', 'column-no-show.html', 'column-line-consult.html', 'column-consultant-marketing.html'], False)}
 </div></section>
 <aside class="side-toc" aria-label="このページの目次"><ol>
 <li><a href="#issues">よくある課題</a></li><li><a href="#steps">打ち手</a></li><li><a href="#ways">2つの入り方</a></li>
@@ -639,7 +639,7 @@ course = f'''
 
 <section class="sec"><div class="wrap wrap--article">
 {rule('関連するコラム')}
-{rel_cols(['column-closing-rate.html', 'column-line-consult.html', 'column-no-show.html', 'column-lost-deals.html'], False)}
+{rel_cols(['column-closing-rate.html', 'column-line-consult.html', 'column-no-show.html', 'column-lost-deals.html', 'column-consultant-marketing.html'], False)}
 </div></section>
 <aside class="side-toc" aria-label="このページの目次"><ol>
 <li><a href="#flow">最初に見るところ</a></li><li><a href="#numbers">数字</a></li><li><a href="#points">5つの確認点</a></li>
@@ -768,6 +768,7 @@ ai = f'''
 <section class="sec bg-alt" id="faq"><div class="wrap wrap--article">
 {rule('よくある質問')}
 {faq(ai_faq)}
+{rel_cols(['column-shigyo-ai.html', 'column-keiri-ai.html', 'column-ai-tasks.html'])}
 </div></section>
 
 <section class="sec" id="dev"><div class="wrap">
