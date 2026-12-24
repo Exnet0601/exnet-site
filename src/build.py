@@ -1617,7 +1617,8 @@ def col_fig(b):
     if t == 'stat':
         # 数字の強調：公開可の数字を1〜3つ大きく。items = [[数字, 単位, 何の数字か, いつ・何と比べたか], …]
         items = ''.join(f'<div class="col-stat__item"><b>{x[0]}<small>{x[1]}</small></b><span class="col-stat__what">{x[2]}</span>{f"<span class=\"col-stat__note\">{x[3]}</span>" if len(x) > 3 and x[3] else ""}</div>' for x in b['items'])
-        return f'<figure class="fig col-fig col-stat" aria-label="{E(cap)}">{cap_h}<div class="col-stat__grid" style="--n:{len(b["items"])}">{items}</div>{foot_h}</figure>'
+        n = len(b['items'])
+        return f'<figure class="fig col-fig col-stat" aria-label="{E(cap)}">{cap_h}<div class="col-stat__grid{" col-stat--2x2" if n == 4 else ""}" style="--n:{2 if n == 4 else n}">{items}</div>{foot_h}</figure>'
     if t == 'bars':
         # 棒で比べる：rows = [[ラベル, 数値（棒の長さ）, 表示する値, 強調], …]。主役の1本だけ navy、ほかは薄い面。軸の単位は unit に
         mx = max(float(r[1]) for r in b['rows']) or 1

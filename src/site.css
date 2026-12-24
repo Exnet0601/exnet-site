@@ -1038,6 +1038,9 @@ svg.logo { display: block; width: 104px; height: 22px; }
 .col-stat__grid { --n: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
 .col-stat__item { padding: var(--space-8) var(--space-24); text-align: center; }
 .col-stat__item + .col-stat__item { border-left: 1px solid var(--line); }
+.col-stat--2x2 .col-stat__item:nth-child(3) { border-left: 0; }
+.col-stat--2x2 .col-stat__item:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: var(--space-24); }
+.col-stat--2x2 .col-stat__item:nth-child(-n+2) { padding-bottom: var(--space-24); }
 .col-stat__item b { display: block; font-family: var(--font-numeral); font-size: 48px; line-height: 64px; font-weight: 500; color: var(--navy); white-space: nowrap; }
 .col-stat__item b small { margin-left: var(--space-4); font-family: var(--font-sans); font-size: 16px; line-height: 28px; font-weight: 700; }
 .col-stat__what { display: block; margin-top: var(--space-8); font-size: 15px; line-height: 26px; font-weight: 700; color: var(--ink); }
@@ -1045,7 +1048,7 @@ svg.logo { display: block; width: 104px; height: 22px; }
 
 /* 棒で比べる：主役の1本だけ navy の塗り、ほかは navy-20。値と単位を必ず出す */
 .col-bars__unit { margin: 0 0 var(--space-8) !important; font-size: 12px !important; line-height: 20px !important; color: var(--muted); text-align: right; }
-.col-bars__row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 6.5em; align-items: center; gap: var(--space-16); padding-block: var(--space-10); border-bottom: 1px solid var(--line); }
+.col-bars__row { display: grid; grid-template-columns: 13em minmax(0, 1fr) 6.5em; align-items: center; gap: var(--space-16); padding-block: var(--space-10); border-bottom: 1px solid var(--line); }
 .col-bars__row:first-of-type { border-top: 1px solid var(--line); }
 .col-bars__l { font-size: 14px; line-height: 24px; font-weight: 700; color: var(--navy); }
 .col-bars__track { display: block; height: var(--space-16); }
@@ -1073,7 +1076,7 @@ svg.logo { display: block; width: 104px; height: 22px; }
 /* 文面の見本：薄い灰色の面に、白い紙1枚 */
 .col-sample__sheet { position: relative; padding: var(--space-24); background: var(--surface-alt); }
 .col-sample__tag { position: absolute; top: calc(var(--space-24) + var(--space-10)); right: calc(var(--space-24) + var(--space-16)); padding: 0 var(--space-8); border: 1px solid var(--navy); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--navy); background: var(--surface); }
-.col-sample__meta { margin: 0; padding: var(--space-16) var(--space-24) var(--space-10); background: var(--surface); border: 1px solid var(--line); border-bottom: 0; }
+.col-sample__meta { margin: 0; padding: var(--space-16) var(--space-80) var(--space-10) var(--space-24); background: var(--surface); border: 1px solid var(--line); border-bottom: 0; }
 .col-sample__meta > div { display: grid; grid-template-columns: 4em 1fr; gap: var(--space-8); padding-block: var(--space-4); }
 .col-sample__meta dt { font-size: 12px; line-height: 22px; color: var(--muted); }
 .col-sample__meta dd { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink); }
@@ -1103,7 +1106,7 @@ svg.logo { display: block; width: 104px; height: 22px; }
   .col-points small { margin-top: var(--space-4); font-size: 13px; line-height: 22px; }
   .col-sample__sheet { padding: var(--space-16); }
   .col-sample__tag { top: calc(var(--space-16) + var(--space-10)); right: calc(var(--space-16) + var(--space-10)); }
-  .col-sample__meta { padding: var(--space-10) var(--space-16) var(--space-8); }
+  .col-sample__meta { padding: var(--space-10) var(--space-64) var(--space-8) var(--space-16); }
   .col-sample__text { padding: var(--space-16); }
   .col-sample__sheet:not(:has(.col-sample__meta)) .col-sample__text { padding-right: var(--space-64); }
   .ex-article .col-sample__text p, .col-sample__text p { font-size: 14px; line-height: 25px; }
