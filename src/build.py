@@ -1567,7 +1567,7 @@ AUTHOR_BOX = (f'<div class="col-author"><img src="ikai.webp" alt="猪飼 智弘"
 
 # ---------- コラムの写真・図解（素材は一次情報だけ。from に何をもとにしたかを書く） ----------
 def col_fig(b):
-    """secs の段落に dict を置くと図になる。type: photo / flow / compare / funnel / change"""
+    """secs の段落に dict を置くと図になる。type: photo / flow / compare / record / branch / stairs / roles / quote / timeline / funnel / change"""
     from html import escape as E
     t, cap, foot, src = b['type'], b.get('cap', ''), b.get('foot', ''), b.get('from', '')
     cap_h = f'<figcaption class="fig__cap">{cap}</figcaption>' if cap else ''
@@ -1588,6 +1588,32 @@ def col_fig(b):
     if t == 'record':
         rows = ''.join(f'<div{" class=\"is-key\"" if len(r) > 2 and r[2] else ""}><dt>{r[0]}</dt><dd>{r[1]}</dd></div>' for r in b['rows'])
         return f'<figure class="fig col-fig col-record" aria-label="{E(cap)}">{cap_h}<dl>{rows}</dl>{foot_h}</figure>'
+    if t == 'branch':
+        # 分かれ道：判断の問い1つと、答えごとの行き先（2〜3つ）。pre に問いの手前の段取りを短く並べられる
+        pre = ''.join(f'<li>{x}</li>' for x in b.get('pre', []))
+        ways = ''.join(f'<div class="col-branch__way{" is-key" if len(w) > 2 and w[2] else ""}"><span class="col-branch__if">{w[0]}</span><b>{w[1]}</b></div>' for w in b['ways'])
+        return (f'<figure class="fig col-fig col-branch" aria-label="{E(cap)}">{cap_h}<div class="col-branch__body">'
+                + (f'<ol class="col-branch__pre">{pre}</ol>' if pre else '')
+                + f'<p class="col-branch__q">{b["q"]}</p><div class="col-branch__ways" style="--n:{len(b["ways"])}">{ways}</div></div>{foot_h}</figure>')
+    if t == 'stairs':
+        # 階段：段が進むほど関係が深くなる・負担が大きくなる流れ（左が入口、右が奥）
+        n = len(b['steps'])
+        items = ''.join(f'<li style="--i:{i}"{" class=\"is-key\"" if len(s) > 2 and s[2] else ""}><span class="col-stairs__n">{i+1:02d}</span><b>{s[0]}</b>{f"<small>{s[1]}</small>" if len(s) > 1 and s[1] else ""}</li>' for i, s in enumerate(b['steps']))
+        ends = b.get('ends')
+        ends_h = f'<div class="col-stairs__ends"><span>{ends[0]}</span><span>{ends[1]}</span></div>' if ends else ''
+        return f'<figure class="fig col-fig col-stairs" aria-label="{E(cap)}">{cap_h}<div class="col-stairs__body"><ol style="--n:{n}">{items}</ol>{ends_h}</div>{foot_h}</figure>'
+    if t == 'roles':
+        # 役割の分担：誰が何をするか（2〜3列）。lanes = [[だれ, [すること…], 強調], …]
+        lanes = ''.join(f'<div class="col-roles__lane{" is-key" if len(l) > 2 and l[2] else ""}"><p class="col-roles__who">{l[0]}</p><ul>{"".join(f"<li>{x}</li>" for x in l[1])}</ul></div>' for l in b['lanes'])
+        return f'<figure class="fig col-fig col-roles" aria-label="{E(cap)}">{cap_h}<div class="col-roles__grid" style="--n:{len(b["lanes"])}">{lanes}</div>{foot_h}</figure>'
+    if t == 'quote':
+        # 言葉の抜き書き：面談や対話で実際に出た言葉だけ（言い換えない）。lines = [[話した人, 言葉, 強調], …]
+        lines = ''.join(f'<div{" class=\"is-key\"" if len(q) > 2 and q[2] else ""}><dt>{q[0]}</dt><dd>「{q[1]}」</dd></div>' for q in b['lines'])
+        return f'<figure class="fig col-fig col-quote" aria-label="{E(cap)}">{cap_h}<dl>{lines}</dl>{foot_h}</figure>'
+    if t == 'timeline':
+        # 時系列：日付や月がある出来事だけ。items = [[いつ, 何が, 補足, 強調], …]
+        items = ''.join(f'<li{" class=\"is-key\"" if len(x) > 3 and x[3] else ""}><span class="col-time__when">{x[0]}</span><b>{x[1]}</b>{f"<small>{x[2]}</small>" if len(x) > 2 and x[2] else ""}</li>' for x in b['items'])
+        return f'<figure class="fig col-fig col-time" aria-label="{E(cap)}">{cap_h}<ol style="--n:{len(b["items"])}">{items}</ol>{foot_h}</figure>'
     if t == 'funnel':
         return f'<div class="col-fig">{fig_funnel([tuple(x) for x in b["steps"]], cap)}{foot_h}</div>'
     if t == 'change':
