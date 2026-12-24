@@ -1567,7 +1567,7 @@ AUTHOR_BOX = (f'<div class="col-author"><img src="ikai.webp" alt="猪飼 智弘"
 
 # ---------- コラムの写真・図解（素材は一次情報だけ。from に何をもとにしたかを書く） ----------
 def col_fig(b):
-    """secs の段落に dict を置くと図になる。type: photo / flow / compare / record / branch / stairs / roles / quote / timeline / funnel / change"""
+    """secs の段落に dict を置くと図になる。type: photo / flow / compare / record / branch / stairs / roles / quote / timeline / stat / bars / beforeafter / points / sample / funnel / change"""
     from html import escape as E
     t, cap, foot, src = b['type'], b.get('cap', ''), b.get('foot', ''), b.get('from', '')
     cap_h = f'<figcaption class="fig__cap">{cap}</figcaption>' if cap else ''
@@ -1614,6 +1614,32 @@ def col_fig(b):
         # 時系列：日付や月がある出来事だけ。items = [[いつ, 何が, 補足, 強調], …]
         items = ''.join(f'<li{" class=\"is-key\"" if len(x) > 3 and x[3] else ""}><span class="col-time__when">{x[0]}</span><b>{x[1]}</b>{f"<small>{x[2]}</small>" if len(x) > 2 and x[2] else ""}</li>' for x in b['items'])
         return f'<figure class="fig col-fig col-time" aria-label="{E(cap)}">{cap_h}<ol style="--n:{len(b["items"])}">{items}</ol>{foot_h}</figure>'
+    if t == 'stat':
+        # 数字の強調：公開可の数字を1〜3つ大きく。items = [[数字, 単位, 何の数字か, いつ・何と比べたか], …]
+        items = ''.join(f'<div class="col-stat__item"><b>{x[0]}<small>{x[1]}</small></b><span class="col-stat__what">{x[2]}</span>{f"<span class=\"col-stat__note\">{x[3]}</span>" if len(x) > 3 and x[3] else ""}</div>' for x in b['items'])
+        return f'<figure class="fig col-fig col-stat" aria-label="{E(cap)}">{cap_h}<div class="col-stat__grid" style="--n:{len(b["items"])}">{items}</div>{foot_h}</figure>'
+    if t == 'bars':
+        # 棒で比べる：rows = [[ラベル, 数値（棒の長さ）, 表示する値, 強調], …]。主役の1本だけ navy、ほかは薄い面。軸の単位は unit に
+        mx = max(float(r[1]) for r in b['rows']) or 1
+        rows = ''.join(f'<div class="col-bars__row{" is-key" if len(r) > 3 and r[3] else ""}"><span class="col-bars__l">{r[0]}</span><span class="col-bars__track"><i style="--w:{max(float(r[1]) / mx * 100, 1.5):.1f}%"></i></span><b class="col-bars__v">{r[2]}</b></div>' for r in b['rows'])
+        unit = f'<p class="col-bars__unit">単位：{b["unit"]}</p>' if b.get('unit') else ''
+        return f'<figure class="fig col-fig col-bars" aria-label="{E(cap)}">{cap_h}<div class="col-bars__body">{unit}{rows}</div>{foot_h}</figure>'
+    if t == 'beforeafter':
+        # 以前といま：rows = [[何が, 以前, いま], …]。heads で見出しの言葉を変えられる（既定：以前／いま）
+        hb, ha = b.get('heads', ['以前', 'いま'])
+        rows = ''.join(f'<div class="col-ba__row"><span class="col-ba__l">{r[0]}</span><span class="col-ba__b">{r[1]}</span><i aria-hidden="true">→</i><span class="col-ba__a">{r[2]}</span></div>' for r in b['rows'])
+        return (f'<figure class="fig col-fig col-ba" aria-label="{E(cap)}">{cap_h}<div class="col-ba__body">'
+                f'<div class="col-ba__row col-ba__head"><span class="col-ba__l"></span><span class="col-ba__b">{hb}</span><i aria-hidden="true"></i><span class="col-ba__a">{ha}</span></div>{rows}</div>{foot_h}</figure>')
+    if t == 'points':
+        # 要点の3つ：番号円と見出し・説明。items = [[見出し, 説明], …]（2〜3つ）
+        items = ''.join(f'<li><span class="col-points__n">{i+1:02d}</span><b>{x[0]}</b>{f"<small>{x[1]}</small>" if len(x) > 1 and x[1] else ""}</li>' for i, x in enumerate(b['items']))
+        return f'<figure class="fig col-fig col-points" aria-label="{E(cap)}">{cap_h}<ol style="--n:{len(b["items"])}">{items}</ol>{foot_h}</figure>'
+    if t == 'sample':
+        # 文面の見本：メッセージや資料の1行など、そのまま使える例。meta = [[項目, 中身], …]（宛先・件名など）、body = [段落, …]
+        meta = ''.join(f'<div><dt>{m[0]}</dt><dd>{m[1]}</dd></div>' for m in b.get('meta', []))
+        body = ''.join(f'<p>{x}</p>' for x in b['body'])
+        return (f'<figure class="fig col-fig col-sample" aria-label="{E(cap)}">{cap_h}<div class="col-sample__sheet"><span class="col-sample__tag">{b.get("tag", "例")}</span>'
+                + (f'<dl class="col-sample__meta">{meta}</dl>' if meta else '') + f'<div class="col-sample__text">{body}</div></div>{foot_h}</figure>')
     if t == 'funnel':
         return f'<div class="col-fig">{fig_funnel([tuple(x) for x in b["steps"]], cap)}{foot_h}</div>'
     if t == 'change':
