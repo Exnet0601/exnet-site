@@ -946,59 +946,84 @@ svg.logo { display: block; width: 104px; height: 22px; }
 @media (max-width: 767px) {
   .ai-switch__btns .ex-btn { flex: 1; min-width: 0; font-size: 14px; }
 }
-/* 図解の型を増やす（2026-12-24）：分かれ道・階段・役割の分担・言葉の抜き書き・時系列。色は navy・ink・muted・line だけ、影なし */
-/* 分かれ道：問い1つ → 答えごとの行き先 */
-.col-branch__pre { list-style: none; margin: var(--space-16) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); font-size: 13px; line-height: 22px; color: var(--muted); }
-.col-branch__pre li + li::before { content: "→"; margin-right: var(--space-8); color: var(--navy); }
-.ex-article .col-branch__q, .col-branch__q { margin: var(--space-16) 0 0; padding: var(--space-10) var(--space-16); border: 1px solid var(--navy); text-align: center; font-size: 15px; line-height: 26px; font-weight: 700; color: var(--navy); }
-.col-branch__ways { --n: 2; position: relative; margin-top: var(--space-24); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--space-16); }
-.col-branch__ways::before { content: ""; position: absolute; top: calc(-1 * var(--space-24)); left: 50%; height: var(--space-10); border-left: 1px solid var(--navy); }
-.col-branch__ways::after { content: ""; position: absolute; top: calc(-1 * var(--space-24) + var(--space-10)); left: calc(50% / var(--n)); right: calc(50% / var(--n)); border-top: 1px solid var(--navy); }
-.col-branch__way { position: relative; border: 1px solid var(--line); padding: var(--space-10) var(--space-16); background: var(--surface); }
-.col-branch__way::before { content: ""; position: absolute; top: calc(-1 * var(--space-24) + var(--space-10) - 1px); left: 50%; height: calc(var(--space-24) - var(--space-10)); border-left: 1px solid var(--navy); }
+/* 図解の型を増やす（2026-12-24）：分かれ道・階段・役割の分担・言葉の抜き書き・時系列。色は navy・ink・muted・line だけ、影なし
+   余白の決まり：見出し線の下→中身 24 ／ 中身→「もとにしたもの」 24 ／ 箱の内側 16×20 ／ 箱どうし 16（列の間は 24） */
+.col-branch__body, .col-stairs__body, .col-roles__grid, .col-quote dl, .col-time ol { margin-top: var(--space-24); margin-bottom: var(--space-24); }
+.ex-article .col-fig .fig__foot + .fig__src { margin-top: var(--space-8); }
+.col-branch .fig__foot, .col-stairs .fig__foot, .col-roles .fig__foot, .col-quote .fig__foot, .col-time .fig__foot { margin-top: 0; }
+.col-branch .fig__src, .col-stairs .fig__src, .col-roles .fig__src, .col-quote .fig__src, .col-time .fig__src { margin-top: 0; }
+.col-branch .fig__foot + .fig__src, .col-stairs .fig__foot + .fig__src, .col-roles .fig__foot + .fig__src, .col-quote .fig__foot + .fig__src, .col-time .fig__foot + .fig__src { margin-top: var(--space-8); }
+
+/* 分かれ道：前提 → 問い → 答えごとの行き先 */
+.col-branch { --stem: var(--space-36); }
+.col-branch__pre { list-style: none; margin: 0 0 var(--space-16); padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-10); font-size: 14px; line-height: 24px; color: var(--ink); }
+.col-branch__pre li + li::before { content: "→"; margin-right: var(--space-10); color: var(--navy); }
+.ex-article .col-branch__q, .col-branch__q { margin: 0; padding: var(--space-16) var(--space-20); border: 1px solid var(--navy); text-align: center; font-size: 16px; line-height: 28px; font-weight: 700; color: var(--navy); }
+.col-branch__ways { --n: 2; --gap: var(--space-16); position: relative; margin-top: var(--stem); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
+.col-branch__ways::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--stem)); height: calc(var(--stem) / 2); border-left: 1px solid var(--navy); }
+.col-branch__ways::after { content: ""; position: absolute; top: calc(-1 * var(--stem) / 2); left: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n))); right: calc((100% - (var(--n) - 1) * var(--gap)) / (2 * var(--n))); border-top: 1px solid var(--navy); }
+.col-branch__way { position: relative; padding: var(--space-16) var(--space-20); border: 1px solid var(--line); background: var(--surface); }
+.col-branch__way::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--stem) / 2 - 1px); height: calc(var(--stem) / 2); border-left: 1px solid var(--navy); }
 .col-branch__if { display: block; font-size: 13px; line-height: 22px; color: var(--muted); }
-.col-branch__way b { display: block; font-size: 15px; line-height: 26px; color: var(--navy); }
+.col-branch__way b { display: block; margin-top: var(--space-4); font-size: 16px; line-height: 28px; color: var(--navy); }
 .col-branch__way.is-key { border-color: var(--navy); }
-/* 階段：左が入口、右へ行くほど深い */
-.col-stairs ol { --n: 3; list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--space-8); align-items: end; }
-.col-stairs li { min-height: calc(var(--space-80) + var(--i) * var(--space-40)); padding: var(--space-10) var(--space-16); border: 1px solid var(--line); border-bottom: 1px solid var(--navy); background: var(--surface); display: flex; flex-direction: column; justify-content: flex-start; }
+
+/* 階段：左が入口、右へ行くほど深い。段の上端だけが上がり、下端は1本の線にそろう */
+.col-stairs ol { --n: 3; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-10); align-items: end; border-bottom: 1px solid var(--navy); }
+.col-stairs li { min-height: calc(var(--space-100) + var(--i) * var(--space-36)); padding: var(--space-16) var(--space-20); border: 1px solid var(--line); border-bottom: 0; background: var(--surface); }
 .col-stairs li.is-key { border-color: var(--navy); }
-.col-stairs b { display: block; font-size: 15px; line-height: 26px; color: var(--navy); }
-.col-stairs small { display: block; font-size: 13px; line-height: 22px; color: var(--muted); }
+.col-stairs__n { display: block; font-family: var(--font-numeral); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.col-stairs li.is-key .col-stairs__n { color: var(--navy); }
+.col-stairs b { display: block; margin-top: var(--space-4); font-size: 16px; line-height: 28px; color: var(--navy); }
+.col-stairs small { display: block; margin-top: var(--space-4); font-size: 13px; line-height: 22px; color: var(--muted); }
 .col-stairs__ends { display: flex; justify-content: space-between; margin-top: var(--space-8); font-size: 12px; line-height: 20px; color: var(--muted); }
 .col-stairs__ends span:last-child::before { content: "→ "; color: var(--navy); }
-/* 役割の分担：誰が何をするか */
-.col-roles__grid { --n: 2; margin-top: var(--space-16); display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--space-16); }
-.ex-article .col-roles__who, .col-roles__who { margin: 0; padding-bottom: var(--space-8); border-bottom: 1px solid var(--navy); font-size: 15px; line-height: 26px; font-weight: 700; color: var(--navy); }
-.col-roles__lane.is-key .col-roles__who { padding-inline: var(--space-8); background: var(--navy); color: var(--on-navy); }
+
+/* 役割の分担：だれ（見出し）と、すること（線で区切った行） */
+.col-roles__grid { --n: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-24); align-items: start; }
+.ex-article .col-roles__who, .col-roles__who { margin: 0; padding: var(--space-8) var(--space-16); border: 1px solid var(--navy); font-size: 15px; line-height: 26px; font-weight: 700; color: var(--navy); }
+.col-roles__lane.is-key .col-roles__who { background: var(--navy); color: var(--on-navy); }
 .col-roles ul { list-style: none; margin: 0; padding: 0; }
-.col-roles li { padding: var(--space-8) 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 24px; }
-/* 言葉の抜き書き：実際の言葉をそのまま */
-.col-quote dl { margin: var(--space-8) 0 0; }
-.col-quote dl > div { padding-block: var(--space-16); border-bottom: 1px solid var(--line); }
-.col-quote dt { font-size: 12px; line-height: 21px; font-weight: 500; color: var(--muted); }
-.col-quote dd { margin: var(--space-4) 0 0; font-size: 16px; line-height: 28px; color: var(--ink); }
+.col-roles li { padding: var(--space-10) var(--space-16); border-bottom: 1px solid var(--line); font-size: 14px; line-height: 24px; }
+
+/* 言葉の抜き書き：話した人と、言葉そのまま。始めのかぎかっこは行頭にぶら下げる */
+.col-quote dl > div:first-child { padding-top: 0; }
+.col-quote dl > div { padding: var(--space-20) 0; border-bottom: 1px solid var(--line); }
+.col-quote dt { font-size: 12px; line-height: 20px; font-weight: 500; color: var(--muted); }
+.col-quote dd { margin: var(--space-8) 0 0; padding-left: 1em; text-indent: -1em; font-size: 16px; line-height: 28px; color: var(--ink); }
 .col-quote .is-key dt { color: var(--navy); font-weight: 700; }
 .col-quote .is-key dd { color: var(--navy); font-weight: 500; }
-/* 時系列：日付のある出来事。PCは横、スマホは縦 */
-.col-time ol { --n: 4; list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: var(--space-16); position: relative; }
-.col-time ol::before { content: ""; position: absolute; left: 0; right: 0; top: calc(21px + var(--space-8) + 4px); border-top: 1px solid var(--navy); }
+
+/* 時系列：日付 → 点と線 → 出来事。PCは横、スマホは縦 */
+.col-time { --dot: 9px; --when: 20px; }
+.col-time ol { --n: 4; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-24); position: relative; }
+.col-time ol::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--when) + var(--space-10) + var(--dot) / 2); border-top: 1px solid var(--navy); }
 .col-time li { position: relative; }
-.col-time li::before { content: ""; position: absolute; left: 0; top: calc(21px + var(--space-8)); width: 9px; height: 9px; border-radius: var(--radius-full); border: 1px solid var(--navy); background: var(--surface); }
+.col-time li::before { content: ""; position: absolute; left: 0; top: calc(var(--when) + var(--space-10)); width: var(--dot); height: var(--dot); box-sizing: border-box; border-radius: var(--radius-full); border: 1px solid var(--navy); background: var(--surface); }
 .col-time li.is-key::before { background: var(--navy); }
-.col-time__when { display: block; margin-bottom: calc(var(--space-8) * 2 + 9px); font-family: var(--font-numeral); font-size: 13px; line-height: 21px; font-weight: 500; color: var(--navy); white-space: nowrap; }
-.col-time b { display: block; font-size: 14px; line-height: 24px; color: var(--navy); }
-.col-time small { display: block; font-size: 13px; line-height: 22px; color: var(--muted); }
+.col-time__when { display: block; margin-bottom: calc(var(--space-10) * 2 + var(--dot)); font-family: var(--font-numeral); font-size: 13px; line-height: var(--when); font-weight: 500; color: var(--navy); white-space: nowrap; }
+.col-time b { display: block; font-size: 15px; line-height: 26px; color: var(--navy); }
+.col-time small { display: block; margin-top: var(--space-4); font-size: 13px; line-height: 22px; color: var(--muted); }
+
 @media (max-width: 767px) {
-  .col-branch__ways { grid-template-columns: 1fr; gap: var(--space-8); margin-top: var(--space-16); }
+  .col-branch { --stem: var(--space-24); }
+  .col-branch__pre { font-size: 13px; line-height: 22px; }
+  .ex-article .col-branch__q, .col-branch__q { padding: var(--space-10) var(--space-16); font-size: 15px; line-height: 26px; }
+  .col-branch__ways { grid-template-columns: 1fr; gap: var(--space-10); }
+  .col-branch__ways { margin-top: var(--space-16); }
   .col-branch__ways::before, .col-branch__ways::after, .col-branch__way::before { display: none; }
-  .col-stairs ol { grid-template-columns: 1fr; }
-  .col-stairs li { min-height: 0; margin-left: calc(var(--i) * var(--space-16)); }
+  .col-branch__way { padding: var(--space-10) var(--space-16); }
+  .col-branch__way b { font-size: 15px; line-height: 26px; }
+  .col-stairs ol { grid-template-columns: 1fr; gap: var(--space-8); border-bottom: 0; }
+  .col-stairs li { min-height: 0; margin-left: calc(var(--i) * var(--space-16)); padding: var(--space-10) var(--space-16); border: 1px solid var(--line); border-bottom: 1px solid var(--navy); }
+  .col-stairs li.is-key { border-color: var(--navy); }
+  .col-stairs b { font-size: 15px; line-height: 26px; margin-top: 0; }
   .col-stairs__ends { display: none; }
-  .col-roles__grid { grid-template-columns: 1fr; gap: var(--space-24); }
-  .col-time ol { grid-template-columns: 1fr; gap: var(--space-16); padding-left: var(--space-24); }
-  .col-time ol::before { left: 4px; right: auto; top: var(--space-8); bottom: var(--space-8); border-top: 0; border-left: 1px solid var(--navy); }
-  .col-time li { padding-top: 0; }
-  .col-time li::before { left: calc(-1 * var(--space-24)); top: 6px; }
-  .col-time__when { margin-bottom: 0; }
+  .col-roles__grid { grid-template-columns: 1fr; gap: var(--space-20); }
+  .col-quote dl > div { padding: var(--space-16) 0; }
+  .col-quote dd { font-size: 15px; line-height: 26px; }
+  .col-time ol { grid-template-columns: 1fr; gap: var(--space-20); padding-left: var(--space-24); }
+  .col-time ol::before { left: calc(var(--dot) / 2 - 0.5px); right: auto; top: var(--space-8); bottom: var(--space-8); border-top: 0; border-left: 1px solid var(--navy); }
+  .col-time li::before { left: calc(-1 * var(--space-24)); top: calc((var(--when) - var(--dot)) / 2); }
+  .col-time__when { margin-bottom: var(--space-4); }
 }
