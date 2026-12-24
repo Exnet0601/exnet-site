@@ -1027,3 +1027,84 @@ svg.logo { display: block; width: 104px; height: 22px; }
   .col-time li::before { left: calc(-1 * var(--space-24)); top: calc((var(--when) - var(--dot)) / 2); }
   .col-time__when { margin-bottom: var(--space-4); }
 }
+
+/* 図解の型をさらに5つ（2026-12-24）：数字の強調・棒で比べる・以前といま・要点の3つ・文面の見本。余白の決まりは上の5つと同じ */
+.col-stat__grid, .col-bars__body, .col-ba__body, .col-points ol, .col-sample__sheet { margin-top: var(--space-24); margin-bottom: var(--space-24); }
+.col-stat .fig__foot, .col-bars .fig__foot, .col-ba .fig__foot, .col-points .fig__foot, .col-sample .fig__foot,
+.col-stat .fig__src, .col-bars .fig__src, .col-ba .fig__src, .col-points .fig__src, .col-sample .fig__src { margin-top: 0; }
+.col-stat .fig__foot + .fig__src, .col-bars .fig__foot + .fig__src, .col-ba .fig__foot + .fig__src, .col-points .fig__foot + .fig__src, .col-sample .fig__foot + .fig__src { margin-top: var(--space-8); }
+
+/* 数字の強調：数字は Roboto、何の数字か・いつの数字かを必ず下に */
+.col-stat__grid { --n: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.col-stat__item { padding: var(--space-8) var(--space-24); text-align: center; }
+.col-stat__item + .col-stat__item { border-left: 1px solid var(--line); }
+.col-stat__item b { display: block; font-family: var(--font-numeral); font-size: 48px; line-height: 64px; font-weight: 500; color: var(--navy); white-space: nowrap; }
+.col-stat__item b small { margin-left: var(--space-4); font-family: var(--font-sans); font-size: 16px; line-height: 28px; font-weight: 700; }
+.col-stat__what { display: block; margin-top: var(--space-8); font-size: 15px; line-height: 26px; font-weight: 700; color: var(--ink); }
+.col-stat__note { display: block; margin-top: var(--space-4); font-size: 12px; line-height: 20px; color: var(--muted); }
+
+/* 棒で比べる：主役の1本だけ navy の塗り、ほかは navy-20。値と単位を必ず出す */
+.col-bars__unit { margin: 0 0 var(--space-8) !important; font-size: 12px !important; line-height: 20px !important; color: var(--muted); text-align: right; }
+.col-bars__row { display: grid; grid-template-columns: 9em minmax(0, 1fr) 6.5em; align-items: center; gap: var(--space-16); padding-block: var(--space-10); border-bottom: 1px solid var(--line); }
+.col-bars__row:first-of-type { border-top: 1px solid var(--line); }
+.col-bars__l { font-size: 14px; line-height: 24px; font-weight: 700; color: var(--navy); }
+.col-bars__track { display: block; height: var(--space-16); }
+.col-bars__track i { display: block; width: var(--w); height: 100%; background: var(--navy-20); }
+.col-bars__row.is-key .col-bars__track i { background: var(--navy); }
+.col-bars__v { font-family: var(--font-numeral); font-size: 15px; line-height: 26px; font-weight: 500; color: var(--navy); text-align: right; white-space: nowrap; }
+
+/* 以前といま：左の灰色が以前、右の紺がいま */
+.col-ba__row { display: grid; grid-template-columns: 9em minmax(0, 1fr) var(--space-24) minmax(0, 1fr); gap: var(--space-16); align-items: start; padding-block: var(--space-16); border-bottom: 1px solid var(--line); }
+.col-ba__head { padding-block: 0 var(--space-8); border-bottom: 1px solid var(--navy); }
+.col-ba__head span { font-size: 12px !important; line-height: 20px !important; font-weight: 500 !important; color: var(--muted) !important; }
+.col-ba__head .col-ba__a { color: var(--navy) !important; }
+.col-ba__l { font-size: 14px; line-height: 24px; font-weight: 700; color: var(--navy); }
+.col-ba__b { font-size: 14px; line-height: 24px; color: var(--muted); }
+.col-ba__row i { font-style: normal; font-size: 14px; line-height: 24px; color: var(--navy); text-align: center; }
+.col-ba__a { font-size: 15px; line-height: 24px; font-weight: 700; color: var(--navy); }
+
+/* 要点の3つ：番号円（線の円に Roboto の番号）と見出し */
+.col-points ol { --n: 3; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-24); }
+.col-points li { display: flex; flex-direction: column; align-items: flex-start; }
+.col-points__n { width: var(--space-64); height: var(--space-64); border-radius: var(--radius-full); border: 1px solid var(--navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-numeral); font-size: 18px; font-weight: 500; color: var(--navy); }
+.col-points b { display: block; margin-top: var(--space-16); font-size: 16px; line-height: 28px; color: var(--navy); }
+.col-points small { display: block; margin-top: var(--space-8); font-size: 14px; line-height: 24px; color: var(--ink); }
+
+/* 文面の見本：薄い灰色の面に、白い紙1枚 */
+.col-sample__sheet { position: relative; padding: var(--space-24); background: var(--surface-alt); }
+.col-sample__tag { position: absolute; top: calc(var(--space-24) + var(--space-10)); right: calc(var(--space-24) + var(--space-16)); padding: 0 var(--space-8); border: 1px solid var(--navy); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--navy); background: var(--surface); }
+.col-sample__meta { margin: 0; padding: var(--space-16) var(--space-24) var(--space-10); background: var(--surface); border: 1px solid var(--line); border-bottom: 0; }
+.col-sample__meta > div { display: grid; grid-template-columns: 4em 1fr; gap: var(--space-8); padding-block: var(--space-4); }
+.col-sample__meta dt { font-size: 12px; line-height: 22px; color: var(--muted); }
+.col-sample__meta dd { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink); }
+.col-sample__text { padding: var(--space-16) var(--space-24) var(--space-24); background: var(--surface); border: 1px solid var(--line); }
+.col-sample__meta + .col-sample__text { border-top: 1px dashed var(--line); }
+.ex-article .col-sample__text p, .col-sample__text p { margin: var(--space-10) 0 0; font-size: 15px; line-height: 27px; color: var(--ink); }
+.ex-article .col-sample__text p:first-child, .col-sample__text p:first-child { margin-top: 0; }
+.col-sample__sheet:not(:has(.col-sample__meta)) .col-sample__text { padding-right: var(--space-80); }
+
+@media (max-width: 767px) {
+  .col-stat__grid { grid-template-columns: 1fr; }
+  .col-stat__item { padding: var(--space-16) 0; }
+  .col-stat__item + .col-stat__item { border-left: 0; border-top: 1px solid var(--line); }
+  .col-stat__item b { font-size: 40px; line-height: 56px; }
+  .col-bars__row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-16); }
+  .col-bars__track { grid-column: 1 / -1; grid-row: 2; }
+  .col-ba__head { display: none; }
+  .col-ba__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-16); }
+  .col-ba__row:nth-child(2) { border-top: 1px solid var(--navy); }
+  .col-ba__b::before { content: "以前　"; font-size: 12px; color: var(--muted); }
+  .col-ba__a::before { content: "いま　"; font-size: 12px; font-weight: 500; color: var(--navy); }
+  .col-ba__row i { display: none; }
+  .col-points ol { grid-template-columns: 1fr; gap: var(--space-20); }
+  .col-points li { display: grid; grid-template-columns: var(--space-40) 1fr; column-gap: var(--space-16); align-items: start; }
+  .col-points__n { width: var(--space-40); height: var(--space-40); font-size: 14px; grid-row: span 2; }
+  .col-points b { margin-top: var(--space-4); font-size: 15px; line-height: 26px; }
+  .col-points small { margin-top: var(--space-4); font-size: 13px; line-height: 22px; }
+  .col-sample__sheet { padding: var(--space-16); }
+  .col-sample__tag { top: calc(var(--space-16) + var(--space-10)); right: calc(var(--space-16) + var(--space-10)); }
+  .col-sample__meta { padding: var(--space-10) var(--space-16) var(--space-8); }
+  .col-sample__text { padding: var(--space-16); }
+  .col-sample__sheet:not(:has(.col-sample__meta)) .col-sample__text { padding-right: var(--space-64); }
+  .ex-article .col-sample__text p, .col-sample__text p { font-size: 14px; line-height: 25px; }
+}
