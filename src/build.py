@@ -14,7 +14,7 @@ tokens = subprocess.run([sys.executable, os.path.join(HERE, 'tokens_css.py'), os
 bundle = open(os.path.join(HERE, 'bundle.css')).read()
 site = open(os.path.join(HERE, 'site.css')).read()
 import shutil
-for _f in ('ikai.webp', 'fv-pc.webp', 'fv-sp.webp', 'ogp.png', 'favicon.svg', 'apple-touch-icon.png', 'logo-square.png'): shutil.copy(os.path.join(HERE, _f), os.path.join(OUT, _f))
+for _f in ('ikai.webp', 'fv-pc.webp', 'fv-sp.webp', 'ogp.png', 'favicon.svg', 'apple-touch-icon.png', 'logo-square.png', 'security-action-2star.png'): shutil.copy(os.path.join(HERE, _f), os.path.join(OUT, _f))
 shutil.copytree(os.path.join(HERE, 'docs'), os.path.join(OUT, 'docs'), dirs_exist_ok=True)   # サービス資料のPDF
 shutil.copytree(os.path.join(HERE, 'ai'), os.path.join(OUT, 'ai'), dirs_exist_ok=True)   # /ai/ の動画と静止画（名刺のQRから来る人向け）
 if os.path.isdir(os.path.join(HERE, 'col-img')): shutil.copytree(os.path.join(HERE, 'col-img'), os.path.join(OUT, 'col-img'), dirs_exist_ok=True)   # コラムの写真（一次情報だけ）
@@ -1582,6 +1582,8 @@ security = f"""
 <h2 class="as-h3">9. お問い合わせの窓口</h2>
 <dl class="ex-dl"><dt>事業者</dt><dd>株式会社エクスネット</dd><dt>電話番号</dt><dd>03-6262-1694</dd><dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd></dl>
 <div class="sign">制定日：{SECURITY_DATE}<br>株式会社エクスネット<br>代表取締役<b>猪飼 智弘</b></div>
+<p style="margin-top:var(--space-40)">IPA（情報処理推進機構）の「SECURITY ACTION」二つ星を宣言しました（2026年12月）。</p>
+<img src="security-action-2star.png" width="120" height="120" alt="SECURITY ACTION 二つ星 セキュリティ対策自己宣言" loading="lazy" style="margin-top:var(--space-24)">
 </div></section>
 """
 doc('security.html', '情報セキュリティ基本方針', security, 'company')
