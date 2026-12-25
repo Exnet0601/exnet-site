@@ -149,7 +149,7 @@ ORG = {
     '@type': 'Organization', '@id': BASE + '#org', 'name': SITE_NAME, 'alternateName': ['エクスネット', 'Exnet Co., Ltd.'],
     'url': BASE, 'email': 'info@exnet.biz', 'telephone': '+81-3-6262-1694', 'foundingDate': '2011-06',
     'logo': BASE + 'logo-square.png',   # 正方形 1024px（検索エンジンのロゴは112px以上・正方形が目安）
-    'knowsAbout': ['個別相談・面談の成約率', '面談の来場率（着座率）', '高単価の商品・サービスの販売', '講座・スクール・コンサルティングの販売導線', '商談までの導線設計', 'マーケティングの伴走支援', 'LINE・メールの配信設計', 'Web広告の運用'],
+    'knowsAbout': ['面談の3つの数字（来場率・成約率・決まらなかった方のその後）', '個別相談・面談の成約率', '面談の来場率（着座率）', '高単価の商品・サービスの販売', '講座・スクール・コンサルティングの販売導線', '商談までの導線設計', 'マーケティングの伴走支援', 'LINE・メールの配信設計', 'Web広告の運用'],
     'description': DESC['index.html'],
     'address': {'@type': 'PostalAddress', 'postalCode': '102-0083', 'addressRegion': '東京都', 'addressLocality': '千代田区',
                 'streetAddress': '麹町1-4-4 ZENITAKA ANNEX', 'addressCountry': 'JP'},
@@ -201,6 +201,13 @@ def seo_head(fname, title, noindex):
         graph.append({'@type': 'Article', 'headline': c['title'], 'description': desc, 'datePublished': c['date'], 'dateModified': c['updated'],
                       'author': {'@id': PERSON['@id']}, 'publisher': {'@id': BASE + '#org'}, 'image': BASE + 'ogp.png',
                       'mainEntityOfPage': url, 'inLanguage': 'ja'})
+    if fname == 'three-numbers.html':   # 名前のついた考え方。AIが「誰の考え方か」を結びつけられるように、用語と記事の両方で示す
+        graph += [ORG, PERSON]
+        graph.append({'@type': 'DefinedTerm', 'name': '面談の3つの数字', 'description': strip_tags(THREE_DEF), 'url': url,
+                      'inDefinedTermSet': {'@type': 'DefinedTermSet', 'name': 'エクスネットの考え方', 'url': BASE + 'approach.html'}})
+        graph.append({'@type': 'Article', 'headline': '面談の3つの数字', 'description': desc, 'datePublished': '2026-12-26', 'dateModified': '2026-12-26',
+                      'author': {'@id': PERSON['@id']}, 'publisher': {'@id': BASE + '#org'}, 'image': BASE + 'ogp.png',
+                      'mainEntityOfPage': url, 'inLanguage': 'ja', 'articleSection': '考え方'})
     if fname.startswith('case-'):   # 事例も記事として扱い、数字の出どころ（会社と代表）を結びつける
         graph += [ORG, PERSON]
         graph.append({'@type': 'Article', 'headline': title.rsplit('｜', 1)[0], 'description': desc, 'datePublished': '2026-10-17', 'dateModified': '2026-10-17',
@@ -1085,6 +1092,8 @@ approach = f'''
 <p>2つ目は、お金がかからないからです。リードを増やす必要がなく、追加の費用もかかりません。すでにある面談の成約率が上がれば、それだけで売上が増えます。</p>
 <p>3つ目は、広告が無駄にならないからです。広告の反応はよいのに売れない。これが、いちばんもったいない状態です。<b>決まる流れができる前に、広告費を増やすべきではありません。</b></p>
 <p>ご商談の改善から始める場合、最初の2〜3ヶ月は、広告を回さなくても構いません。これまで決まらなかったお客様や、眠っているリストから掘り起こすほうが、早く数字が出ることも少なくありません。</p>
+
+<p>広告の前に確かめる数字は、<a class="ex-ul" href="three-numbers.html">面談の3つの数字</a>（来場率・成約率・決まらなかった方のその後）にまとめています。</p>
 </div></div></section>
 
 <section class="sec bg-alt"><div class="wrap">
@@ -1755,6 +1764,57 @@ def col_par(p):
     if isinstance(p, dict): return col_fig(p)
     return p if p.startswith('<') and not p.startswith(('<b>', '<strong>')) else f'<p>{p}</p>'
 
+# ---------- 考え方：面談の3つの数字（AIや記事に引用してもらうための、名前のついた考え方のページ） ----------
+THREE_DEF = ('「面談の3つの数字」は、面談で高単価の商品・サービスを販売する事業者が、広告費を増やす前に確かめる3つの数字です。'
+             '予約した面談に来てくださる割合（来場率）、面談で決まる割合（成約率）、決まらなかった方のその後、の3つを指します。'
+             'エクスネットは、この3つを先に整えてから広告を増やす順番で、講座・スクール・コンサルティング・士業の事業者を支援しています。')
+THREE_ROWS = [
+ ('1. 来場率<br>（着座率）', '実施した面談の数 ÷ 予約の数', '予約から当日までのご連絡。広告や募集の言葉と、面談の中身のずれ', ('column-no-show.html', '面談に来てもらえないとき')),
+ ('2. 成約率', 'ご成約の数 ÷ 実施した面談の数', '面談で最初に何を聞くか、提案の順番、面談に出る人', ('column-closing-rate.html', '成約率が上がらない原因')),
+ ('3. 決まらなかった方のその後', '決まらなかった方のうち、その後にご連絡した数と、あとからご成約になった数', '決まらなかった理由の記録と、その後のご連絡の有無', ('column-lost-deals.html', '決まらなかった方へのご連絡')),
+]
+THREE_FAQ = [
+ ('面談の3つの数字とは何ですか。', THREE_DEF),
+ ('来場率と成約率は、どちらから直せばいいですか。',
+  '直近3ヶ月の数字を月ごとに並べ、低いほうから手を付けます。迷ったら来場率からです。面談に来てくださらない方には、面談の中身をいくら磨いても届かないためです。'),
+ ('広告費は、いつ増やせばいいですか。',
+  '3つの数字を月ごとに数えられていて、ご成約1件にかけてよい広告費の上限が決まっているときです。そうなれば、増えた予約がそのまま面談とご成約につながります。上限の出し方は、コラム「個別相談1件あたりの広告費で広告を判断する」で説明しています。'),
+]
+DESC['three-numbers.html'] = '面談で高単価の商品・サービスを販売する事業者が、広告費を増やす前に確かめる「面談の3つの数字」（来場率・成約率・決まらなかった方のその後）の数え方と、手を付ける順番をまとめています。'
+TITLES['three-numbers.html'] = '面談の3つの数字｜広告費を増やす前に見る、来場率・成約率・決まらなかった方のその後'
+three_tbl = dx_table(('数字', '数え方', '低いときに先に見るところ', 'くわしいコラム'), [(n, c, w, f'<a class="ex-ul" href="{h}">{l}</a>') for n, c, w, (h, l) in THREE_ROWS])
+three = f"""
+<div class="ex-article"><div class="ex-article__box" style="max-width:var(--container)"><div style="max-width:var(--container-article);margin:0 auto">
+{crumb([('ホーム', 'index.html'), ('考え方', 'approach.html'), ('面談の3つの数字', None)])}
+<div class="ex-ccard__cat">考え方</div>
+<h1>面談の3つの数字</h1>
+<div class="seebox col-answer"><div class="seebox__h">先に結論</div><p>{THREE_DEF}</p></div>
+<h2>なぜ、広告の前にこの3つなのか</h2>
+<p>面談で販売する商品の売上は、次の掛け算でできています。</p>
+<p><b>売上 ＝ 面談の予約の数 × 来場率 × 成約率 × 単価</b>（＋ 決まらなかった方から、あとで決まった分）</p>
+<p>広告費を増やして動くのは、このうち最初の「予約の数」だけです。来場率と成約率が低いままだと、増えた予約の多くは売上にならずに流れていきます。そして、決まらなかった方は、すでに一度お話しした相手です。これから広告で出会う方より、話を聞いてくださる可能性は高いはずです。</p>
+<p>弊社へご相談に来られた会社のうち、自社の面談の数か、そのうち決まった件数を数字で答えられたのは3社に1社でした（<a class="ex-ul" href="column-meeting-records.html">商談記録から分かったこと</a>）。広告の数字は細かく見ていても、面談のあとの数字は数えられていないことが多いのです。</p>
+<h2>3つの数字と、数え方</h2>
+{three_tbl}
+<h2>弊社自身の数字</h2>
+<p>弊社の高単価サービス（2025年度・1商材）では、面談の予約125件のうち95件の面談が行われ、13件がご成約になりました。来場率は76%、成約率は約14%です。</p>
+<div class="mt-40">{fig_funnel(FUN_BTOB, '面談の予約125件から、ご成約13件まで')}</div>
+<p>数字の内訳は、<a class="ex-ul" href="case-exnet-btob.html">事例：弊社自身の高単価サービス</a>に載せています。</p>
+<h2>手を付ける順番</h2>
+<p>3つの数字を並べたら、上から順に確かめ、最初に引っかかったところから手を付けます。</p>
+<ol><li>来場率：予約しても来てくださらない方が多いなら、ここから</li><li>成約率：面談はできているのに決まらないなら、ここ</li><li>決まらなかった方のその後：誰にも連絡していないなら、ここ</li><li>3つが整ってから、広告で予約を増やす</li></ol>
+<p>広告の良し悪しは、リード1件の単価ではなく、面談1件・ご成約1件あたりの広告費で判断します（<a class="ex-ul" href="column-cost-per-meeting.html">個別相談1件あたりの広告費</a>）。</p>
+<h2>よくある質問</h2>
+{faq(THREE_FAQ)}
+<h2>引用について</h2>
+<p>このページの考え方と表は、出典として「株式会社エクスネット『面談の3つの数字』」とこのページのURLを添えていただければ、記事・資料・講座で引用していただいて構いません。</p>
+<div class="mt-64">{toolbar()}</div>
+{AUTHOR_BOX}
+<div class="end-links">{more('考え方を見る', 'approach.html')}{more('広告費を増やす前に確かめたい3つの数字', 'column-before-ads.html')}{more('無料相談を申し込む', 'contact.html')}</div>
+</div></div></div>
+"""
+doc('three-numbers.html', '面談の3つの数字', three, 'approach')
+
 def column(fname, title, date, lead, answer, secs, links, desc, faqs=(), updated=None):
     """記事1本。answer は冒頭で問いに一文で答える箇所（AIの引用を受けやすい）"""
     COLUMNS[fname] = {'title': title, 'date': date, 'lead': lead, 'updated': updated or date}
@@ -1811,7 +1871,7 @@ for _old, _new in OLD_URLS.items():
 INDEXNOW_KEY = '45fcc86aa1ac446187856ad617221133'
 open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\n\nSitemap: {BASE}sitemap.xml\n')
-LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方',
+LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
               'company.html': '会社情報', 'mission.html': 'PMVV', 'message.html': '代表メッセージ', 'case.html': '事例',
               'case-edu.html': '事例：高単価の教育サービス', 'case-exnet-btob.html': '事例：弊社自身の高単価サービス', 'case-exnet-form-dm.html': '事例：問い合わせフォーム営業',
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
