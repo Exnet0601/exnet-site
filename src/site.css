@@ -157,6 +157,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .tbl thead th { background: var(--surface-alt); color: var(--navy); font-weight: 700; }
 .tbl tbody th { font-weight: 700; width: 170px; }
 .tbl .num { font-family: var(--font-numeral); font-variant-numeric: tabular-nums; font-weight: 500; color: var(--navy); white-space: nowrap; }
+.dx-k { display: none; }
 .bg-alt .tbl thead th { background: var(--surface-tint); }
 .tbl--cmp { table-layout: fixed; }
 .tbl--cmp thead th:first-child, .tbl--cmp tbody th { width: 22%; }
@@ -441,6 +442,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .tbl--stack tbody th { width: auto; padding-top: var(--space-16); font-size: 16px; line-height: 28px; }
   .tbl--stack td { padding-bottom: var(--space-16); font-size: 16px; line-height: 28px; }
   .tbl--stack { border-bottom: 1px solid var(--line); background: transparent; }
+  .dx-k { display: block; font-size: 12px; line-height: 21px; font-weight: 500; color: var(--muted); }
   .tbl--cmp thead th:first-child, .tbl--cmp tbody th { white-space: normal; width: 30%; }
   .box { padding: var(--space-20) var(--space-16); }
   .two { grid-template-columns: 1fr; gap: var(--space-24); }
