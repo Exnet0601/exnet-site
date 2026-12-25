@@ -95,7 +95,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
-<div class="foot__legal"><a class="ex-ul" href="privacy.html">プライバシーポリシー</a><span>© Exnet Co., Ltd.</span></div>
+<div class="foot__legal"><span class="foot__links"><a class="ex-ul" href="privacy.html">プライバシーポリシー</a><a class="ex-ul" href="security.html">情報セキュリティ基本方針</a></span><span>© Exnet Co., Ltd.</span></div>
 </div></footer>'''
 
 MENU_JS = '''<script>
@@ -142,6 +142,7 @@ DESC = {
     'download.html': 'エクスネットのサービス資料のご請求ページです。サイトでご紹介しているサービス内容を、図解入りの1冊にまとめたPDFを、メールですぐにお送りします。',
     'contact.html': 'エクスネットの無料相談（オンライン45分）のお申し込みページです。お名前などをご入力のうえ日時を選ぶと、その場で予約が確定します。',
     'privacy.html': '株式会社エクスネットのプライバシーポリシーです。',
+    'security.html': '株式会社エクスネットの情報セキュリティ基本方針です。お客様からお預かりする面談の記録や数字、社内の情報をどう守るか、AIを使うときの扱い、事故が起きたときの対応を定めています。',
 }
 ORG = {
     '@type': 'Organization', '@id': BASE + '#org', 'name': SITE_NAME, 'alternateName': ['エクスネット', 'Exnet Co., Ltd.'],
@@ -1219,6 +1220,7 @@ company = f'''
 <div class="rows">
 <a class="ex-row" href="message.html"><span>代表メッセージ</span>{circle()}</a><a class="ex-row" href="mission.html"><span>PMVV</span>{circle()}</a>
 <a class="ex-row" href="#news"><span>お知らせ</span>{circle()}</a><a class="ex-row" href="privacy.html"><span>プライバシーポリシー</span>{circle()}</a>
+<a class="ex-row" href="security.html"><span>情報セキュリティ基本方針</span>{circle()}</a>
 </div></div></section>
 '''
 company = company.replace('<div class="rep">' + REP_BIO + '</div>', REP_BIO.replace('<ul>', '<ul class="list-dash">'))
@@ -1551,6 +1553,38 @@ privacy = f"""
 """
 doc('privacy.html', 'プライバシーポリシー', privacy, 'company')
 
+# ====================================================================
+# 情報セキュリティ基本方針（IPA「SECURITY ACTION」二つ星の宣言に、外部への公開が要る）
+# 個人情報の扱いはプライバシーポリシーに書き、ここには情報全般の守り方だけを書く。
+# 制定日は公開した日に合わせる。中身を変えたら改定日を足す
+# ====================================================================
+SECURITY_DATE = '2026年12月25日'
+SECURITY = [
+ ('1. 代表の責任', ['情報セキュリティの責任者は、代表取締役です。対策は代表が決め、守られているかを確かめます。'], None),
+ ('2. 守る情報', ['次の情報を、漏えい、紛失、改ざん、不正な利用から守ります。'],
+  ['お客様からお預かりする情報：商談の録画、トークスクリプト、資料、面談数・成約数などの数字、ご担当者様の連絡先',
+   'お客様の広告や配信システムの管理画面に入る権限と、その中にある顧客名簿などの情報',
+   'お申し込みやお問い合わせでいただいた情報',
+   '弊社の業務の情報：契約、請求、経理、打ち合わせの記録、各サービスのログイン情報']),
+ ('3. 体制とルール', ['情報に触れられる人を、その仕事に必要な人に限ります。重要な情報を置くサービスには2段階認証を設定し、失うと業務が止まる情報は控えを取ります。', 'お客様からいただいた管理画面の権限は、ご支援に必要な範囲で使い、ご支援が終わったらお返しします。', '業務の一部を外部に委託するときは、情報を適切に扱える相手かを確かめ、秘密保持を約束したうえでお願いします。'], None),
+ ('4. AIを使うときの扱い', ['弊社は、打ち合わせの記録の整理や、資料と文面の下書きにAIを使っています。AIに渡す情報は、その仕事に必要な範囲に限ります。', 'ご契約中やご相談中のお客様へ、弊社から個別にお送りする文面は、AIが下書きしたものも、弊社の担当者が読んで確かめてから送ります。'], None),
+ ('5. 業務に関わる人の取り組み', ['業務に関わる人は、この方針と社内のルールを守り、必要な知識を身につけます。詐欺メールや不正アクセスの新しい手口を知ったときは、社内で共有します。'], None),
+ ('6. 法令と契約の遵守', ['情報セキュリティに関わる法令と、お客様との契約で定めた秘密保持の約束を守ります。個人情報の扱いは、<a class="ex-ul" href="privacy.html">プライバシーポリシー</a>に定めています。'], None),
+ ('7. 違反や事故が起きたとき', ['法令や契約への違反、情報の事故、またはそのおそれに気づいたときは、被害が広がるのを止め、原因を調べます。影響を受ける方へ速やかにご連絡し、法令で定められた報告を行います。そのうえで、同じことを繰り返さないための対策をとります。'], None),
+ ('8. 見直し', ['年に1回と、業務の内容や使うサービスが変わったときに、この方針と対策を見直します。変更した内容は、このページに掲載します。'], None),
+]
+sec_body = ''.join(f'<h2 class="as-h3">{h}</h2>' + ''.join(f'<p>{t}</p>' for t in ps) + ('<ol class="items">' + ''.join(f'<li>{i}</li>' for i in li) + '</ol>' if li else '') for h, ps, li in SECURITY)
+security = f"""
+{phead([('ホーム', 'index.html'), ('会社情報', 'company.html'), ('情報セキュリティ基本方針', None)], 'SECURITY POLICY', '情報セキュリティ基本方針', 'お客様からお預かりする面談の記録や数字と、弊社の業務の情報を守るための方針です。', False)}
+<section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading policy">
+{sec_body}
+<h2 class="as-h3">9. お問い合わせの窓口</h2>
+<dl class="ex-dl"><dt>事業者</dt><dd>株式会社エクスネット</dd><dt>電話番号</dt><dd>03-6262-1694</dd><dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd></dl>
+<div class="sign">制定日：{SECURITY_DATE}<br>株式会社エクスネット<br>代表取締役<b>猪飼 智弘</b></div>
+</div></section>
+"""
+doc('security.html', '情報セキュリティ基本方針', security, 'company')
+
 # ---------- 404（旧サイトのURLや打ち間違いで来た方を、トップと主なページへ戻す） ----------
 notfound = f"""
 {phead([('ホーム', 'index.html'), ('ページが見つかりません', None)], 'NOT FOUND', 'ページが見つかりません', 'お探しのページは、移動したか削除された可能性があります。サイトを新しくしたため、以前のURLが変わっています。', False)}
@@ -1719,7 +1753,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
               'column-ad-fee.html': 'コラム：広告代理店の手数料と成果報酬の違い', 'column-lost-deals.html': 'コラム：決まらなかったお客様へのご連絡', 'column-platform-risk.html': 'コラム：広告やLINEが止まったときの備え', 'column-outsourcing.html': 'コラム：マーケティングの丸投げがうまくいかない理由',
               'column-no-show.html': 'コラム：予約した面談に来てもらえないとき', 'column-line-consult.html': 'コラム：LINEから個別相談の申し込みが来ないとき', 'column-cost-per-meeting.html': 'コラム：広告を面談1件あたりの広告費で見る',
-              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'ai/': 'AIの導入支援'}
+              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'ai/': 'AIの導入支援'}
 # 面談で実際に聞かれた質問から足したFAQ（2026-12-08〜）。各ページのFAQと同じ文を llms.txt にも載せる
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE, FAQ_AI_FLOW]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(

@@ -288,6 +288,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .foot__map ul { list-style: none; margin: var(--space-8) 0 0; padding: 0; font-size: 12px; line-height: 21px; }
 .foot__map li + li { margin-top: var(--space-4); }
 .foot__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-64); padding-top: var(--space-24); border-top: 1px solid var(--line); font-size: 10px; line-height: 17.5px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
 
 
 /* 写真の代わりの図版：白地に1pxの線、数字は Roboto。色は navy・ink・muted・line だけ */
