@@ -92,7 +92,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div><div class="foot__logo">{logo("lg-f")}</div><p class="foot__addr">株式会社エクスネット<br>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX<br>03-6262-1694</p></div>
 <div class="foot__map">
 <div><h4>サービス</h4><ul><li><a class="ex-ul" href="service.html">サービス</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
-<div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
+<div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
 <div class="foot__legal"><span class="foot__links"><a class="ex-ul" href="privacy.html">プライバシーポリシー</a><a class="ex-ul" href="security.html">情報セキュリティ基本方針</a></span><span>© Exnet Co., Ltd.</span></div>
@@ -142,6 +142,7 @@ DESC = {
     'download.html': 'エクスネットのサービス資料のご請求ページです。サイトでご紹介しているサービス内容を、図解入りの1冊にまとめたPDFを、メールですぐにお送りします。',
     'contact.html': 'エクスネットの無料相談（オンライン45分）のお申し込みページです。お名前などをご入力のうえ日時を選ぶと、その場で予約が確定します。',
     'privacy.html': '株式会社エクスネットのプライバシーポリシーです。',
+    'dx.html': '株式会社エクスネットのDX戦略です。社内の作業をデータとAIに任せ、空いた時間で人に会いに行くための、施策・体制・環境・指標をまとめています。',
     'security.html': '株式会社エクスネットの情報セキュリティ基本方針です。お客様からお預かりする面談の記録や数字、社内の情報をどう守るか、AIを使うときの扱い、事故が起きたときの対応を定めています。',
 }
 ORG = {
@@ -1221,7 +1222,7 @@ company = f'''
 <div class="rows">
 <a class="ex-row" href="message.html"><span>代表メッセージ</span>{circle()}</a><a class="ex-row" href="mission.html"><span>PMVV</span>{circle()}</a>
 <a class="ex-row" href="#news"><span>お知らせ</span>{circle()}</a><a class="ex-row" href="privacy.html"><span>プライバシーポリシー</span>{circle()}</a>
-<a class="ex-row" href="security.html"><span>情報セキュリティ基本方針</span>{circle()}</a>
+<a class="ex-row" href="dx.html"><span>DX戦略</span>{circle()}</a><a class="ex-row" href="security.html"><span>情報セキュリティ基本方針</span>{circle()}</a>
 </div></div></section>
 '''
 company = company.replace('<div class="rep">' + REP_BIO + '</div>', REP_BIO.replace('<ul>', '<ul class="list-dash">'))
@@ -1278,6 +1279,10 @@ msg = [
   'それ以来、私が毎週お会いできる数だけをお受けしています。担当者を付けたら新人だった、ということは弊社では起こりません。私も必ず入ります。']),
  ('AIに任せないこと', [
   '調べもの、分析、下書きの多くは、いまはAIに任せられます。弊社も使っています。けれど、どこを直すかを見極めて、そのご提案に責任を持つのは私です。']),
+ ('AIに任せて、人に会う時間をつくっています', [
+  '15年会社をやってきて、オンラインのことばかり考えてきました。人に会いに行ったほうがいいと分かっていながら、日々の業務に追われて、なかなか腰が上がりませんでした。2年前、3年前は、やりたくてもやれなかったことです。',
+  'この1年で、毎月の経理や、打ち合わせの記録の整理、文章の下書きをAIに任せられるようになりました。それで時間が空き、2026年になってようやく、経営者の交流会に出るようになりました。',
+  'これからの2年も、社内の作業をデータとAIに任せる仕組みを整え、空いた時間で人に会いに行きます。何をどう変えるかと、進み具合を確かめる数字は、<a class="ex-ul" href="dx.html">DX戦略</a>のページにまとめました。']),
  ('毎週、数字を見て直しています', [
   '15年この仕事を続けてきても、やってみなければ分からないことはあります。だから「必ずこうなります」とはお約束しません。お約束できないことは売らない、と決めています。',
   '毎週、数字を見て、詰まっている場所を一つ見つけ、直して、また数字を見ています。派手なことはしていません。それでも、すでにある商談で決まる件数が少し変わるだけで、売上は大きく変わります。',
@@ -1287,7 +1292,7 @@ message = f'''
 <section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading">
 {photo()}
 {''.join(f'<h2 class="as-h3">{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in msg)}
-<div class="sign">株式会社エクスネット<br>代表取締役／商談の伴走者<b>猪飼 智弘</b></div>
+<div class="sign">2026年12月25日 更新<br>株式会社エクスネット<br>代表取締役／商談の伴走者<b>猪飼 智弘</b></div>
 <div class="end-links">{more('考え方を見る', 'approach.html')}{more('料金と契約を見る', 'price.html')}{more('PMVV', 'mission.html')}</div>
 </div></section>
 '''
@@ -1588,6 +1593,62 @@ security = f"""
 """
 doc('security.html', '情報セキュリティ基本方針', security, 'company')
 
+# ====================================================================
+# DX戦略（DX認定の設問(1)〜(3)で公表が要る内容。申請書にはこのページの文をそのまま抜き出すので、
+# 申請から認定までの間は文を変えない。指標の数字は代表が公開を許可したものだけを載せる）
+# ====================================================================
+DX_DATE = '2026年12月25日'
+DX_PLAN = [
+ ('経理', '領収書、請求書、カードの明細、これまでの仕訳', 'AIが資料を集めて保存し、これまでの仕訳のルールに沿って、仕訳と試算表の下書きを作ります。代表がするのは、ログインと、できあがった試算表の確認です。', '月初に前月の数字の速報をそろえ、前の月から大きく動いた科目を見て、その月の打ち手を決めます。'),
+ ('面談と支援の記録', '打ち合わせの文字起こし、やり取りの記録、面談数・成約数', 'AIがお客様ごとに記録をまとめ、約束と期日を代表に知らせます。初めての方との面談の前には、下調べもします。', '記録から、面談のどこで決まらなくなるかを読み取り、次の提案を変えます。'),
+ ('集客と営業', '検索の数字、面談で聞かれた質問、過去の反応', 'AIが数字と質問をもとに、記事や連絡文の下書きを作ります。', '反応の記録をためて、力を入れる題材と届け先を数字で選びます。'),
+ ('代表の経験の引き継ぎ', '面談や打ち合わせでの代表の判断、仕組みをつくったときの記録', 'AIが毎週、代表の判断を記録から抜き出し、理由と一緒に一覧にためています。', '一覧を手順書にまとめ、代表が入る支援を、ほかの人も同じ手順で手伝えるようにします。'),
+]
+# 面談の件数は記録から数えた値。経理の時間は代表が確認した値
+DX_KPI = [
+ ('初めてお会いした方との面談', '14件<br>（2026年11月30日〜12月20日の3週間）', '作業の時間を増やさずに、この水準を続ける', '面談の記録から数えた件数（オンラインを含む）'),
+ ('毎月の経理に、代表が使う時間', '約10分<br>（AIに任せる前は、まる1日）', '10分以内を続ける', '代表がログインと確認に使った時間（代表の申告）'),
+ ('前月の試算表がそろう日', '毎月19日', '速報を毎月1日、確定を19日にそろえる（速報は2027年1月から）', 'AIが試算表を届けた日'),
+]
+def dx_table(head, rows):
+    return ('<div class="tbl-wrap"><table class="tbl tbl--stack"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>'
+            + ''.join('<tr><th>' + r[0] + '</th>' + ''.join(f'<td><span class="dx-k">{h}</span>{c}</td>' for h, c in zip(head[1:], r[1:])) + '</tr>' for r in rows) + '</tbody></table></div>')
+dx = f"""
+{phead([('ホーム', 'index.html'), ('会社情報', 'company.html'), ('DX戦略', None)], 'COMPANY', 'DX戦略', '社内の作業はデータとAIに任せ、空いた時間で人に会いに行く。そのために弊社が何をどう変えているかをまとめています。', False)}
+<section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading">
+<h2 class="part">経営ビジョンとDXの方向性</h2>
+<h3>社内の作業はデータとAIに任せ、空いた時間で、人に会いに行く会社になる</h3>
+<p>資料を集める、書き写す、下書きをする。こうした作業は、AIに任せられるようになりました。中小企業でも、記録と数字をためておけば、事務に取られていた時間をお客様のために使えます。一方で、AIを使って仕事を早く進める会社は増えています。弊社も、これまでのやり方を続けていては、その差が開いていきます。</p>
+<p>弊社の使命は「中小企業の可能性を引き出し、リスクを抑えながら成果を生み出す仕組みを共につくる」ことです。そのために、まず自社の仕事をデータとAIで進める形に変えます。空いた時間で経営者の方に会いに行き、伺ったことを支援に生かします。</p>
+<h3>ビジネスモデルの方向性</h3>
+<p>マーケティングの伴走支援では、面談の記録と数字を、どこを直すかを決める材料にします。代表が経験をもとに行ってきた判断を、記録と数字でも裏づけられるようにします。</p>
+<p>AIの導入支援では、自社で毎月使っている仕組みを、中小企業が使える形にしてお渡しします。自社の業務を変えた記録が、お客様への提案のもとになります。</p>
+<h2 class="part">DX戦略</h2>
+<h3>4つの仕事を、データとAIで変える</h3>
+{dx_table(('仕事', '使うデータ', 'いま', 'これから（2028年12月まで）'), DX_PLAN)}
+<h2 class="part">体制と人材</h2>
+<h3>代表が責任者になり、業務を知る人が仕組みをつくる</h3>
+<p>DXの責任者は代表取締役です。4つの仕事のすべてで、AIに任せる範囲を代表が決め、仕組みをつくり、毎週の記録を見て直しています。業務の流れを一番よく知っているのが代表だからです。</p>
+<p>経理では、AIが作った仕訳と試算表を代表が確認し、税務の判断と申告は顧問税理士が行います。</p>
+<h3>人材の育成と確保</h3>
+<p>代表自身が、AIに任せる仕組みをつくりながら使い方を学んでいます。2026年12月には、経営者の方とAIの使い方を学ぶ勉強会を開きました。</p>
+<p>つくった仕組みは、仕事ごとに、AIへの頼み方、確認するところ、間違えたときの直し方を手順書に残しています。新しく仕事をお願いするときは、AIを使って仕事を進められる方を選び、この手順書を渡して、AIに任せる仕事と自分で決める仕事の分け方を覚えてもらいます。</p>
+<h2 class="part">IT環境とデータの整備</h2>
+<h3>記録を1か所に集め、AIが読める形で残す</h3>
+<p>打ち合わせの文字起こし、契約、経理の資料、業務の記録は、クラウド（Google Workspace）に集め、AIが読める文字のデータで残します。その記録を生成AI（Claude）が読み、決めた時刻に整理や下書きを行います。</p>
+<p>仕組みが止まったときに気づけるよう、動いた記録を毎日確かめています。仕組みとサイトの変更は履歴を残し、前の状態に戻せるようにしています。使わなくなった仕組みは止めます。</p>
+<p>新しい道具を足すときは、先にいまある道具で足りないかを確かめ、かかる費用と減る時間を比べて決めます。</p>
+<p>情報の守り方は、<a class="ex-ul" href="security.html">情報セキュリティ基本方針</a>に定めています。</p>
+<h2 class="part">達成度を測る指標</h2>
+<h3>お会いした方の数と、経理の早さで確かめる</h3>
+{dx_table(('指標', 'いまの値', '2028年12月の目標', '数え方'), DX_KPI)}
+<p>数字は、代表が毎月の経理の報告と一緒に確かめて、任せる仕事とやり方を見直します。</p>
+<div class="sign">公表日：{DX_DATE}<br>株式会社エクスネット<br>代表取締役<b>猪飼 智弘</b></div>
+<div class="end-links">{more('代表メッセージを読む', 'message.html')}{more('AIの導入支援を見る', 'ai/')}</div>
+</div></section>
+"""
+doc('dx.html', 'DX戦略', dx, 'company')
+
 # ---------- 404（旧サイトのURLや打ち間違いで来た方を、トップと主なページへ戻す） ----------
 notfound = f"""
 {phead([('ホーム', 'index.html'), ('ページが見つかりません', None)], 'NOT FOUND', 'ページが見つかりません', 'お探しのページは、移動したか削除された可能性があります。サイトを新しくしたため、以前のURLが変わっています。', False)}
@@ -1756,7 +1817,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
               'column-ad-fee.html': 'コラム：広告代理店の手数料と成果報酬の違い', 'column-lost-deals.html': 'コラム：決まらなかったお客様へのご連絡', 'column-platform-risk.html': 'コラム：広告やLINEが止まったときの備え', 'column-outsourcing.html': 'コラム：マーケティングの丸投げがうまくいかない理由',
               'column-no-show.html': 'コラム：予約した面談に来てもらえないとき', 'column-line-consult.html': 'コラム：LINEから個別相談の申し込みが来ないとき', 'column-cost-per-meeting.html': 'コラム：広告を面談1件あたりの広告費で見る',
-              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'ai/': 'AIの導入支援'}
+              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'dx.html': 'DX戦略', 'ai/': 'AIの導入支援'}
 # 面談で実際に聞かれた質問から足したFAQ（2026-12-08〜）。各ページのFAQと同じ文を llms.txt にも載せる
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE, FAQ_AI_FLOW]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
