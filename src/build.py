@@ -1202,7 +1202,7 @@ company = f'''
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
 <dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）<br><a href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener" style="display:inline-block;margin-top:var(--space-12)"><img src="https://www.tokyo-cci.or.jp/link/img/banner200px.jpg" width="200" height="60" alt="東京商工会議所" loading="lazy"></a></dd>
-<dt>セキュリティ</dt><dd>IPA（情報処理推進機構）の「SECURITY ACTION」二つ星を宣言しました（2026年12月）<br><a class="ex-ul dl-link" href="security.html">情報セキュリティ基本方針</a><br><img src="security-action-2star.png" width="120" height="120" alt="SECURITY ACTION 二つ星 セキュリティ対策自己宣言" loading="lazy" style="margin-top:var(--space-12)"></dd>
+<dt>セキュリティ</dt><dd>IPA（情報処理推進機構）の「SECURITY ACTION」二つ星を宣言しました（2026年12月）<br><a class="ex-ul dl-link" href="security.html">情報セキュリティ基本方針</a></dd>
 <dt>沿革</dt><dd><ul class="hist"><li><span>2011年6月</span><span>名古屋でウェブ制作会社として創業</span></li><li><span>2012年5月</span><span>自社講座の販売を開始</span></li><li><span>2016年4月</span><span>自社システムの開発を始める</span></li><li><span>2018年8月</span><span>集客の仕組みづくりを自社で開始</span></li><li><span>2020年7月</span><span>パートナー会社と物販講座の運営を始める</span></li><li><span>2023年8月</span><span>本社を東京都千代田区麹町へ移転</span></li><li><span>2024年</span><span>個人向けオンライン講座（売れる商品作り方マスター講座ほか）の新規販売を終了</span></li><li><span>2026年</span><span>伴走支援（伴走＋実務型）の提供を開始</span></li></ul></dd>
 </dl>
 <div class="map mt-64"><iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX&amp;z=17&amp;hl=ja&amp;output=embed" title="株式会社エクスネットの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-note">東京メトロ半蔵門線 半蔵門駅から徒歩3分　<a class="ex-ul" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX" target="_blank" rel="noopener">Googleマップで開く</a></p>
@@ -1582,6 +1582,8 @@ security = f"""
 <h2 class="as-h3">9. お問い合わせの窓口</h2>
 <dl class="ex-dl"><dt>事業者</dt><dd>株式会社エクスネット</dd><dt>電話番号</dt><dd>03-6262-1694</dd><dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd></dl>
 <div class="sign">制定日：{SECURITY_DATE}<br>株式会社エクスネット<br>代表取締役<b>猪飼 智弘</b></div>
+<p style="margin-top:var(--space-40)">IPA（情報処理推進機構）の「SECURITY ACTION」二つ星を宣言しました（2026年12月）。</p>
+<img src="security-action-2star.png" width="120" height="120" alt="SECURITY ACTION 二つ星 セキュリティ対策自己宣言" loading="lazy" style="margin-top:var(--space-24)">
 </div></section>
 """
 doc('security.html', '情報セキュリティ基本方針', security, 'company')
