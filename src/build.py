@@ -1202,6 +1202,7 @@ company = f'''
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
 <dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）<br><a href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener" style="display:inline-block;margin-top:var(--space-12)"><img src="https://www.tokyo-cci.or.jp/link/img/banner200px.jpg" width="200" height="60" alt="東京商工会議所" loading="lazy"></a></dd>
+<dt>セキュリティ</dt><dd>IPA（情報処理推進機構）の「SECURITY ACTION」二つ星を宣言しました（2026年12月）<br><a class="ex-ul dl-link" href="security.html">情報セキュリティ基本方針</a></dd>
 <dt>沿革</dt><dd><ul class="hist"><li><span>2011年6月</span><span>名古屋でウェブ制作会社として創業</span></li><li><span>2012年5月</span><span>自社講座の販売を開始</span></li><li><span>2016年4月</span><span>自社システムの開発を始める</span></li><li><span>2018年8月</span><span>集客の仕組みづくりを自社で開始</span></li><li><span>2020年7月</span><span>パートナー会社と物販講座の運営を始める</span></li><li><span>2023年8月</span><span>本社を東京都千代田区麹町へ移転</span></li><li><span>2024年</span><span>個人向けオンライン講座（売れる商品作り方マスター講座ほか）の新規販売を終了</span></li><li><span>2026年</span><span>伴走支援（伴走＋実務型）の提供を開始</span></li></ul></dd>
 </dl>
 <div class="map mt-64"><iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX&amp;z=17&amp;hl=ja&amp;output=embed" title="株式会社エクスネットの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><p class="map-note">東京メトロ半蔵門線 半蔵門駅から徒歩3分　<a class="ex-ul" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E9%BA%B9%E7%94%BA1-4-4%20ZENITAKA%20ANNEX" target="_blank" rel="noopener">Googleマップで開く</a></p>
@@ -1536,7 +1537,7 @@ POLICY = [
   ['資料の送付、無料相談の日程調整と実施','ご契約にもとづく支援の提供、毎週の報告、月末のレビュー','料金のご請求と決済','お問い合わせへの回答','サービスやお知らせのご案内（ご不要の場合は、いつでも停止できます）','サービスの改善のための分析（個人を特定しない形で行います）']),
  ('4. 第三者への提供', ['弊社は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。'],
   ['法令にもとづく場合','人の生命、身体または財産の保護のために必要で、ご本人の同意を得ることが難しい場合','国の機関などが法令の定める事務を行うことに協力する必要がある場合']),
- ('5. 業務の委託', ['弊社は、利用目的の達成に必要な範囲で、個人情報の取り扱いを外部に委託することがあります（例：フォームとメール配信のシステム、決済、支援の実務を担う業務委託先）。委託先は、個人情報を適切に扱えることを確かめたうえで選び、必要な監督を行います。'], None),
+ ('5. 業務の委託', ['弊社は、利用目的の達成に必要な範囲で、個人情報の取り扱いを外部に委託することがあります（例：フォームとメール配信のシステム、決済、打ち合わせの記録の整理や文章の下書きに使うAIのサービス、支援の実務を担う業務委託先）。委託先は、個人情報を適切に扱えることを確かめたうえで選び、必要な監督を行います。'], None),
  ('6. 安全管理', ['弊社は、個人情報の漏えい、滅失または毀損を防ぐため、アクセスできる人の限定、パスワードの管理、委託先の監督など、必要で適切な措置をとります。お預かりした商談の録画や資料は、支援の目的以外には使いません。'], None),
  ('7. Cookie とアクセス解析', ['当サイトでは、利用状況を把握するため、Cookie を使ったアクセス解析を行う場合があります。取得する情報に、個人を特定するものは含まれません。Cookie は、ブラウザの設定で無効にできます。', '資料請求のフォームでは、機械による不正な送信を防ぐため、Google の reCAPTCHA を使っています。reCAPTCHA の利用には、Google のプライバシーポリシーと利用規約が適用されます。'], None),
  ('8. 開示・訂正・利用停止などのご請求', ['ご本人から、ご自身の個人情報の利用目的の通知、開示、訂正、追加、削除、利用停止、第三者への提供の停止を求められた場合は、ご本人であることを確かめたうえで、法令にもとづき速やかに対応します。ご請求は、下記の窓口までご連絡ください。'], None),
