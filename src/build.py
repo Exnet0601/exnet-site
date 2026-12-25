@@ -1780,8 +1780,8 @@ THREE_FAQ = [
  ('広告費は、いつ増やせばいいですか。',
   '3つの数字を月ごとに数えられていて、ご成約1件にかけてよい広告費の上限が決まっているときです。そうなれば、増えた予約がそのまま面談とご成約につながります。上限の出し方は、コラム「個別相談1件あたりの広告費で広告を判断する」で説明しています。'),
 ]
-DESC['three-numbers.html'] = '面談で高単価の商品・サービスを販売する事業者が、広告費を増やす前に確かめる「面談の3つの数字」（来場率・成約率・決まらなかった方のその後）の数え方と、手を付ける順番をまとめています。'
-TITLES['three-numbers.html'] = '面談の3つの数字｜広告費を増やす前に見る、来場率・成約率・決まらなかった方のその後'
+DESC['three-numbers.html'] = '個別相談・面談で高単価の商品・サービスを販売する事業者が、広告費を増やす前に確かめる「面談の3つの数字」（来場率・成約率・決まらなかった方のその後）の数え方と、手を付ける順番をまとめています。'
+TITLES['three-numbers.html'] = '面談の3つの数字｜広告費を増やす前に、個別相談で数える来場率・成約率・その後'
 three_tbl = dx_table(('数字', '数え方', '低いときに先に見るところ', 'くわしいコラム'), [(n, c, w, f'<a class="ex-ul" href="{h}">{l}</a>') for n, c, w, (h, l) in THREE_ROWS])
 three = f"""
 <div class="ex-article"><div class="ex-article__box" style="max-width:var(--container)"><div style="max-width:var(--container-article);margin:0 auto">
