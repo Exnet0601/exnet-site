@@ -806,7 +806,7 @@ AI_DM_JS = ("<script>(function(){var m=/^dm-[a-z0-9]{1,8}$/.exec(new URLSearchPa
             "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.href=" + json.dumps(AI_SHINDAN) + "+'?from='+m[0];a.removeAttribute('data-ai-book');"
             "a.firstChild.nodeValue=a.closest('#contact')?'無料で診断する':'経理のAI簡易診断を受ける';a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_shindan_click');});});"
             "var b=document.querySelector('#contact .ex-dlbar');b.querySelector('h3').textContent='経理のAI簡易診断（無料）';"
-            "b.querySelector('p').textContent='選択式の4つの質問にお答えいただくと、AIに任せられそうな経理の作業と、短縮できる時間の目安をメールでお届けします。';})();</script>")
+            "b.querySelector('p').textContent='選択式の4つの質問にお答えいただくと、AIに任せられる経理の作業と、短縮できる時間の目安をメールでお届けします。';})();</script>")
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
          "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_tanaoroshi_click');});});"
          # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
@@ -847,7 +847,7 @@ SD_PROMPT = '添付した領収書を表にしてください。列は、日付�
 def sd_row(name, ai_key, hu_key, ai_t='', hu_t=''):
     a = f' data-sd="{ai_key}"' if ai_key else ''
     h = f' data-sd="{hu_key}"' if hu_key else ''
-    return f'<tr><th>{name}</th><td data-l="AIに任せられそうなこと"><span{a}>{ai_t}</span></td><td data-l="人に残ること"><span{h}>{hu_t}</span></td></tr>'
+    return f'<tr><th>{name}</th><td data-l="AIに任せられること"><span{a}>{ai_t}</span></td><td data-l="人に残ること"><span{h}>{hu_t}</span></td></tr>'
 # 結果の1枚目は「代表からの手紙」（文は12-27 代表が書いたもの）。4つの答えで変わる3段落だけ src/shindan.js が入れる。画面とPDFで同じ文を使う
 def sd_letter(link):
     return f"""<p>経理のAI簡易診断にお答えいただき、ありがとうございます。<br>改めまして、株式会社エクスネット代表の猪飼と申します。</p>
@@ -883,13 +883,13 @@ SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, 
 <li>勘定科目が普段と違うものは、「会食は、社外の方が一緒なら交際費」のように決まりを書いて伝えます。その決まりを保存しておくと、翌月も同じ基準で頼めます。</li>
 </ol>
 <p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p>
-<p class="sdp-h">AIに任せられそうな作業と、人に残る作業</p>
-<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
+<p class="sdp-h">AIに任せられる作業と、人に残る作業</p>
+<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残ること</th></tr></thead><tbody>
 {sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
 </tbody></table>
 <p class="sdp-small">{SD_AUTO}</p>
 <div class="sdp-contact"><div><p class="sdp-h">30分の無料相談（オンライン）</p><p><a href="{SD_BOOK}">https://ut.exnet.biz/p/tanaoroshi</a></p><p>info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>""") + '</div>'
-DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられそうな経理の作業と、短縮できる時間の目安をお伝えします。'
+DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられる経理の作業と、短縮できる時間の目安をお伝えします。'
 SD_WEB_BOOK = AI_BOOK.replace('utm_source=exnet_ai', 'utm_source=keiri_shindan')
 shindan = f'''
 <section class="sec bg-alt sd-head"><div class="wrap wrap--article">
@@ -920,8 +920,8 @@ shindan = f'''
 </div></section>
 
 <section class="sec sd-sec sd-end"><div class="wrap wrap--article">
-<h2 class="sd-h">AIに任せられそうな作業と、人に残る作業</h2>
-<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
+<h2 class="sd-h">AIに任せられる作業と、人に残る作業</h2>
+<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残ること</th></tr></thead><tbody>
 {sd_row('書類を集める', 'c-ai', 'c-hu')}
 {sd_row('仕訳', 'e-ai', 'e-hu')}
 {sd_row('試算表', 't-ai', '', hu_t='思っていた数字とずれていないかを確かめる')}
