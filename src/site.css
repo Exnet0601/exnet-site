@@ -1127,3 +1127,88 @@ main p, main li { text-wrap: pretty; }
 .sheet-hero__eyebrow { word-break: auto-phrase; }
 .sheet-mock__kpis b { white-space: nowrap; }
 .map-note a { white-space: nowrap; }
+
+/* 経理のAI簡易診断の結果（ai/shindan.html） */
+.sd-head { padding-block: var(--space-60) var(--space-40); }
+.sd-brand { margin: 0; color: var(--navy); font-size: 14px; line-height: 24.5px; font-weight: 500; }
+.sd-title { margin: var(--space-8) 0 0; color: var(--navy); font-size: 36px; line-height: 54px; font-weight: 700; }
+.sd-edit { margin-top: var(--space-16); font-size: 14px; line-height: 24.5px; }
+.sd-edit summary { display: inline-block; padding: var(--space-4) 0; color: var(--navy); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sd-edit form { margin-top: var(--space-8); padding: var(--space-8) var(--space-30) var(--space-30); border: 1px solid var(--line); background: var(--surface); }
+.sd-edit .ex-field select { height: var(--button-height); font-size: 16px; }
+.sd-edit button { font: inherit; font-weight: 700; cursor: pointer; }
+.sd-sec { padding-block: var(--space-64); }
+.sd-h { margin: 0; color: var(--navy); font-size: 22px; line-height: 38.5px; font-weight: 700; }
+.sd-letter p { margin: 0; font-size: 16px; line-height: 32px; }
+.sd-letter p + p { margin-top: var(--space-24); }
+.sd-letter span[data-sd], .sdp-body p > span[data-sd] { display: block; text-wrap: pretty; }  /* 1文ごとに行を替える。最後の行に1〜2文字だけ残さない */
+.sd-letter .sd-sign { margin-top: var(--space-40); text-align: right; }
+.sd-tbl { margin-top: var(--space-16); table-layout: fixed; line-height: 28px; }
+.sd-tbl thead th:first-child, .sd-tbl tbody th { width: 170px; }
+.sd-steps { margin: var(--space-24) 0 0; padding: 0; list-style: none; counter-reset: sd; font-size: 16px; line-height: 28px; }
+.sd-steps li { position: relative; padding: 0 0 var(--space-24) var(--space-40); counter-increment: sd; }
+.sd-steps li::before { content: counter(sd); position: absolute; left: 0; top: 0; color: var(--navy); font-family: var(--font-numeral); font-size: 22px; line-height: 28px; font-weight: 500; }
+.sd-prompt { margin-top: var(--space-16); padding: var(--space-20) var(--space-24); border: 1px solid var(--line); background: var(--surface); }
+.sd-prompt p { margin: 0 0 var(--space-16); }
+.sd-note { margin: 0; color: var(--ink); }
+.sd-save { margin-top: var(--space-40); text-align: center; }
+@media (max-width: 767px) {
+  .sd-head { padding-block: var(--space-40) var(--space-24); }
+  .sd-title { font-size: 24px; line-height: 36px; }
+  .sd-edit form { padding: 0 var(--space-16) var(--space-24); }
+  .sd-tbl, .sd-tbl tbody, .sd-tbl tr, .sd-tbl tbody th, .sd-tbl td { display: block; width: auto; }
+  .sd-tbl thead { display: none; }
+  .sd-tbl tr { border: 1px solid var(--line); }
+  .sd-tbl tr + tr { margin-top: var(--space-16); }
+  .sd-tbl th, .sd-tbl td { border: 0; padding: var(--space-10) var(--space-16); }
+  .sd-tbl tbody th { background: var(--surface-alt); color: var(--navy); }
+  .sd-tbl td + td { padding-top: 0; }
+  .sd-tbl td::before { content: attr(data-l); display: block; color: var(--navy); font-size: 12px; line-height: 21px; font-weight: 700; }
+  .sd-letter p { font-size: 16px; line-height: 28px; }
+}
+/* PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。手紙として読めるよう、帯・色の面・囲みは使わない。
+   文字の大きさ・グレー・フッターは、会社の資料と同じ「EXNET 提案資料」のトークンの値。文字とロゴとリンクだけは、手紙らしく薄い黒（代表の指定）にする。画面のデザイン（サイトのトークン）とは分け、.sdp の中だけで使う */
+.sdp-all { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body.sd-on { margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.sd-on .lp-head, body.sd-on .foot, body.sd-on .sec { display: none !important; }
+  body.sd-on .sdp-all { display: block; }
+}
+.sdp { --p-ink: #333; --p-g050: #f2f2f2; --p-g300: #afafaf;
+  position: relative; box-sizing: border-box; width: 793px; height: 1121px; overflow: hidden; break-after: page; break-inside: avoid;
+  background: #fff; color: var(--p-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 400; line-break: strict; }
+.sdp:last-child { break-after: auto; }
+.sdp *, .sdp *::before { box-sizing: border-box; }
+.sdp p, .sdp li, .sdp td { text-wrap: pretty; }
+.sdp p, .sdp ol { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
+.sdp a { color: inherit; text-decoration: underline; }
+.sdp .sdp-title { position: absolute; inset: 64px 83.1px auto; padding-bottom: 16px; border-bottom: .5px solid var(--p-g300); font-size: 24px; line-height: 1.5; font-weight: 700; }
+.sdp-body { position: absolute; inset: 149px 83.1px 74.5px; }
+.sdp-body > * + p { margin-top: 18px; }
+.sdp--cover > div { position: absolute; inset: 460px 0 auto; text-align: center; }
+.sdp .sdp-cover__t { font-size: 36px; line-height: 1.5; font-weight: 700; }
+.sdp .sdp-cover__by { position: absolute; inset: auto 0 83.1px; text-align: center; }
+.sdp--1 .sdp-body { top: 83.1px; line-height: 1.9; }
+.sdp--1 .sdp-sign { margin-top: 40px; text-align: right; }
+.sdp--2 { font-size: 14px; line-height: 1.7; }
+.sdp .sdp-h { margin-top: 24px; font-size: 16px; font-weight: 700; }
+.sdp .sdp-small { margin-top: 12px; font-size: 12px; line-height: 1.5; }
+.sdp .sdp-steps { list-style: none; counter-reset: sdp; margin-top: 16px; }
+.sdp-steps li { position: relative; padding-left: 28.35px; counter-increment: sdp; }
+.sdp-steps li + li { margin-top: 12px; }
+.sdp-steps li::before { content: counter(sdp) "."; position: absolute; left: 0; top: 0; }
+.sdp .sdp-prompt { margin-top: 8.5px; padding: 12px 15.4px; background: var(--p-g050); }
+.sdp--2 .sdp-body > p:nth-of-type(2) { margin-top: 16px; }
+.sdp-tbl { width: 100%; margin-top: 8.5px; border-collapse: collapse; table-layout: fixed; line-height: 1.5; }
+.sdp-tbl th, .sdp-tbl td { padding: 8.5px 15.4px 8.5px 0; border-block: .5px solid var(--p-g300); text-align: left; vertical-align: top; font-weight: 400; }
+.sdp-tbl thead th { font-size: 12px; }
+.sdp-tbl thead th:first-child { width: 128px; }
+.sdp-contact { display: grid; grid-template-columns: 1fr 86px; align-items: center; margin-top: 24px; }
+.sdp .sdp-contact .sdp-h { margin-top: 0; }
+.sdp-qr svg { display: block; width: 86px; height: 86px; }
+.sdp-qr path { stroke: var(--p-ink); }
+.sdp-foot { position: absolute; inset: auto 0 0; height: 42.5px; background: var(--p-g050); font-size: 12px; line-height: 42.5px; }
+.sdp-foot .logo { position: absolute; left: 26.7px; top: 14.9px; width: 60px; height: 12.7px; color: inherit; }
+.sdp-foot a { position: absolute; left: 107.7px; }
+.sdp-foot span { position: absolute; right: 14.2px; font-size: 14px; }

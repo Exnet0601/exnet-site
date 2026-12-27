@@ -251,7 +251,7 @@ def analytics(fname):
 
 def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, simple=False):
     full_title = 'エクスネット｜講座・スクール・コンサルティング事業を支援するマーケティング会社' if fname == 'index.html' else f'{TITLES.get(fname, title)}｜{SITE_NAME}'
-    head = (f'<title>{full_title}</title>\n' + seo_head(fname, full_title, fname.startswith(('thanks-', 'test-')) or fname in ('404.html', 'material.html')) +
+    head = (f'<title>{full_title}</title>\n' + seo_head(fname, full_title, fname.startswith(('thanks-', 'test-')) or fname in ('404.html', 'material.html', 'ai/shindan.html')) +
             '\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="stylesheet" href="site.css?v=' + CSS_VER + '">')
     if not os.environ.get('SITE_ARTIFACT'): head += analytics(fname)   # プレビューでは計測しない
     if lp:
@@ -680,6 +680,13 @@ AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした�
 # 申し込みは UTAGE の「AI導入の棚卸し（オンライン30分・無料）」ページ（日時を選んで、お名前・メール・会社名を入れるだけ）。
 # 12-17 代表「メール相談はハードルが高い。簡易的なフォームに」。メールは下に小さく残す。仕組みは design/utage/booking-tanaoroshi/README.md
 AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=referral'
+# フォームDM（経理のAI簡易診断のご案内）の署名 https://exnet.biz/ai/?from=dm-a から来た方だけ、お願いをDMと同じ「簡易診断」にそろえる。
+# ほかの方（名刺・紹介・検索）は棚卸し30分のまま
+AI_SHINDAN = 'https://ut.exnet.biz/p/uTSHQGSeNGNA'
+# 診断の結果（PDFのフッター）から /ai/?from=shindan で来た方には、ボタンを経理の無料相談に替える（12-27 代表「替えてください」）
+# 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
+SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
+SD_BOOK_TO = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
 DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに最初に任せる仕事を決めてつくる、'
                                        '株式会社エクスネットのAIの導入支援です。たとえば経理の仕訳と試算表の下書きや、面談・打ち合わせの記録から始めます。開発会社の方からのご紹介も受けています。')
@@ -799,6 +806,13 @@ ai = f'''
 </div></div></section>
 '''
 # 動画の切り替え：ボタン（冒頭・例のカード）で冒頭の1枠の動画を差し替える。再生は動画ごとに今までと同じイベント名で数える
+AI_DM_JS = ("<script>(function(){var f=new URLSearchParams(location.search).get('from')||'',S=f==='shindan';if(!S&&!/^dm-[a-z0-9]{1,8}$/.test(f))return;"
+            "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.href=S?" + json.dumps(SD_BOOK_URL + '?utm_source=keiri_shindan_ai&utm_medium=referral') + ":" + json.dumps(AI_SHINDAN) + "+'?from='+f;a.removeAttribute('data-ai-book');var c=a.closest('#contact');"
+            "a.firstChild.nodeValue=S?(c?'日時を選ぶ':'経理のAI化 無料相談を申し込む'):(c?'無料で診断する':'経理のAI簡易診断を受ける');"
+            "a.addEventListener('click',function(){if(window.gtag)gtag('event',S?'keiri_soudan_click':'ai_shindan_click');});});"
+            "var b=document.querySelector('#contact .ex-dlbar');b.querySelector('h3').textContent=S?'経理のAI化 無料相談（オンライン30分）':'経理のAI簡易診断（無料）';"
+            "b.querySelector('p').textContent=S?'いまの経理の流れを伺いながら、AIに任せられる作業をお伝えします。デモンストレーションもご覧いただけます。日時を選んで、お名前・メール・会社名を入れるだけです。'"
+            ":'選択式の4つの質問にお答えいただくと、AIに任せられる経理の作業と、短縮できる時間の目安をメールでお届けします。';})();</script>")
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
          "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_tanaoroshi_click');});});"
          # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
@@ -825,7 +839,108 @@ AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEac
          "document.querySelectorAll('[data-ai-show]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ai-show'));"
          "if(b.hasAttribute('data-ai-scroll'))document.querySelector('.ai-switch').scrollIntoView({behavior:'smooth',block:'start'});});});"
          "})();</script>")
-doc('ai/index.html', 'AIの導入支援', ai, simple=True, extra_js=AI_JS)
+doc('ai/index.html', 'AIの導入支援', ai, simple=True, extra_js=AI_DM_JS + AI_JS)
+
+# ── 経理のAI簡易診断の結果（フォームDMの申し込みページ → 自動メールのリンクで開く。noindex、メニューには出さない） ──
+# 中身の出し分けは src/shindan.js。選択肢はUTAGEのフォームと同じ順番にする（design/utage/keiri-shindan/README.md）
+SD_QS = [
+ ('q1', '領収書や請求書は、どのように届きますか', ['ほとんど紙', 'メールやサイトからのデータが多い', '紙とデータが半々くらい']),
+ ('q2', '仕訳の入力は、主にどなたがされていますか', ['代表（ご自身）', '社員・スタッフ', '税理士事務所などに依頼']),
+ ('q3', '会計ソフトは、何をお使いですか', ['クラウド会計（freee・マネーフォワードなど）', 'パソコンに入れる会計ソフト（弥生会計など）', 'エクセルや手書き', 'わからない']),
+ ('q4', '経理の作業に、月にどのくらいかかっていますか', ['3時間未満', '3〜10時間', '10〜20時間', '20時間以上', 'わからない']),
+]
+SD_PROMPT = '添付した領収書を表にしてください。列は、日付、支払先、金額、内容、勘定科目の案の5つです。読み取れないところは推測で埋めず、「要確認」と書いてください。'
+def sd_row(name, ai_key, hu_key, ai_t='', hu_t=''):
+    a = f' data-sd="{ai_key}"' if ai_key else ''
+    h = f' data-sd="{hu_key}"' if hu_key else ''
+    return f'<tr><th>{name}</th><td data-l="AIに任せられること"><span{a}>{ai_t}</span></td><td data-l="人に残すこと"><span{h}>{hu_t}</span></td></tr>'
+# 結果の1枚目は「代表からの手紙」（文は12-27 代表が書いたもの）。4つの答えで変わる3段落だけ src/shindan.js が入れる。画面とPDFで同じ文を使う
+def sd_letter(link):
+    return f"""<p>経理のAI簡易診断にお答えいただき、ありがとうございます。<br>改めまして、株式会社エクスネット代表の猪飼と申します。</p>
+<p data-sd="l-now"></p>
+<p><span data-sd="l-first"></span><span data-sd="l-how"></span></p>
+<p><span data-sd="l-time"></span><span data-sd="l-basis"></span></p>
+<p>弊社も以前は、書類を集めて仕訳を整理するだけで1日がかりでした。</p>
+<p>今は資料集めから、仕訳、試算表の下書きまでをAIに任せていて、私の作業は月に10分ほどの確認だけに短縮されました。決算時の税務については、顧問の税理士に確認いただいています。</p>
+<p>{'このあと' if link == 'web' else '次のページ'}に、領収書10枚で試す手順を載せました。お試しいただき、貴社に合った具体的な経理自動化についてご相談されたい場合は、30分の無料相談でお伺いいたします。</p>
+<p>こちらの相談では、実際にAIで経理作業がどう変わるか、デモンストレーションもご覧いただけます。</p>"""
+SD_SIGN = '株式会社エクスネット<br>代表 猪飼 智弘'
+SD_AUTO = '前のページの作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
+# PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
+# 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
+SD_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan_pdf&utm_medium=referral'
+SD_QR = open(os.path.join(HERE, 'qr-keiri-soudan.svg')).read().strip()
+def sdp_page(no, title, body):
+    return (f'<div class="sdp sdp--{no}">' + (f'<p class="sdp-title">{title}</p>' if title else '') + f'<div class="sdp-body">{body}</div>'
+            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz/ai/?from=shindan">https://exnet.biz/ai/</a><span>{no}</span></div></div>')
+def sdp_row(name, ai, hu):
+    f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
+    return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
+SD_COVER = f'<div class="sdp sdp--cover"><div><p class="sdp-cover__t">経理のAI簡易診断<br>結果のご報告</p></div><p class="sdp-cover__by">株式会社エクスネット</p></div>'
+SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, '', f"""
+{sd_letter('pdf')}
+<p><a href="{SD_BOOK}">無料相談はこちら</a>（オンライン・30分）</p>
+<p class="sdp-sign">{SD_SIGN}</p>""") + sdp_page(2, '領収書10枚を、AIで一覧にする手順', f"""
+<p>お使いのAI（Claude、ChatGPTなど）で、先月の領収書からお試しいただけます。</p>
+<ol class="sdp-steps">
+<li>領収書を10枚選び、スマホで撮ります。データで届いているものは、PDFのままで構いません。</li>
+<li>AIに画像を添付し、次の文を送ります。<p class="sdp-prompt">{SD_PROMPT}</p></li>
+<li>できた表の日付と金額を、元の領収書と見比べます。</li>
+<li>勘定科目が普段と違うものは、「会食は、社外の方が一緒なら交際費」のように決まりを書いて伝えます。その決まりを保存しておくと、翌月も同じ基準で頼めます。</li>
+</ol>
+<p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p>
+<p class="sdp-h">AIに任せられる作業と、人に残す作業</p>
+<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残すこと</th></tr></thead><tbody>
+{sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
+</tbody></table>
+<p class="sdp-small">{SD_AUTO}</p>
+<div class="sdp-contact"><div><p class="sdp-h">経理のAI化 無料相談（オンライン30分）</p><p><a href="{SD_BOOK}">{SD_BOOK_URL}</a></p><p>info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>""") + '</div>'
+DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられる経理の作業と、短縮できる時間の目安をお伝えします。'
+SD_WEB_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan&utm_medium=referral'
+shindan = f'''
+<section class="sec bg-alt sd-head"><div class="wrap wrap--article">
+<p class="sd-brand">株式会社エクスネット　AIの導入支援</p>
+<h1 class="sd-title">経理のAI簡易診断の結果</h1>
+<details class="sd-edit" data-sd="edit"><summary>答えを選び直す</summary>
+<form data-sd-form>{''.join(f'<label class="ex-field" for="sd-{k}">{q}<select id="sd-{k}" name="{k}" required><option value="">選んでください</option>' + ''.join(f'<option value="{i}">{o}</option>' for i, o in enumerate(opts, 1)) + '</select></label>' for k, q, opts in SD_QS)}
+<button type="submit" class="ex-btn ex-btn--primary ex-btn--section mt-24">結果を見る<span class="ex-arrow">→</span></button></form></details>
+</div></section>
+
+<div data-sd="result" hidden>
+<section class="sec sd-sec"><div class="wrap wrap--article sd-letter">
+{sd_letter('web')}
+<p><a class="ex-btn ex-btn--primary ex-btn--section" href="{SD_WEB_BOOK}" data-sd="book">無料相談はこちら<span class="ex-arrow">→</span></a></p>
+<p class="sd-sign">{SD_SIGN}</p>
+</div></section>
+
+<section class="sec bg-alt sd-sec"><div class="wrap wrap--article">
+<h2 class="sd-h">領収書10枚を、AIで一覧にする手順</h2>
+<ol class="sd-steps">
+<li>先月の領収書を10枚選び、スマホで撮ります。データで届いているものは、PDFのままで構いません。</li>
+<li>お使いのAI（Claude、ChatGPTなど）に画像を添付し、次の文を貼り付けて送ります。
+<div class="sd-prompt"><p data-sd="prompt">{SD_PROMPT}</p><button type="button" class="sheet__tool" data-sd="copy">文をコピーする</button></div></li>
+<li>できた表の日付と金額を、元の領収書と見比べます。</li>
+<li>勘定科目が普段と違うものは、「会食は、社外の方が一緒なら交際費」のように決まりを書いて伝えます。その決まりを保存しておくと、翌月も同じ基準で頼めます。</li>
+</ol>
+<p class="note sd-note">カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p>
+</div></section>
+
+<section class="sec sd-sec sd-end"><div class="wrap wrap--article">
+<h2 class="sd-h">AIに任せられる作業と、人に残す作業</h2>
+<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残すこと</th></tr></thead><tbody>
+{sd_row('書類を集める', 'c-ai', 'c-hu')}
+{sd_row('仕訳', 'e-ai', 'e-hu')}
+{sd_row('試算表', 't-ai', '', hu_t='思っていた数字とずれていないかを確かめる')}
+{sd_row('税務の判断・申告', '', '', 'AIには任せない', '顧問税理士の方にお願いする')}
+</tbody></table>
+<p class="note mt-24">このページの作業と時間は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>
+<div class="sd-save"><button type="button" class="sheet__tool" data-sd="print">この結果をPDFで保存する・印刷する</button></div>
+</div></section>
+{SD_SHEETS}
+</div>
+'''
+SD_JS = '<script>' + open(os.path.join(HERE, 'shindan.js')).read() + '</script>'
+doc('ai/shindan.html', '経理のAI簡易診断の結果', shindan, simple=True, extra_js=SD_JS)
 
 # ── 商談歩留まり試算ツール（11-11 公開。トップ・サービス・コラムから案内する） ──
 # 計算はすべてブラウザの中だけ。数字は送信も保存もしない（GA4 にはイベント名だけ送る）
@@ -1865,6 +1980,14 @@ for _old, _new in OLD_URLS.items():
 # IndexNow（Bing・ChatGPT検索などに更新を知らせる）の鍵。デプロイ後に .github/workflows から送信する
 INDEXNOW_KEY = '45fcc86aa1ac446187856ad617221133'
 open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
+# 診断の結果のPDF・メールに載せる、無料相談の読めるURL（/ai/free-consultation）。?以降（utm など）を付けたまま転送する
+os.makedirs(os.path.join(OUT, 'ai', 'free-consultation'), exist_ok=True)
+open(os.path.join(OUT, 'ai', 'free-consultation', 'index.html'), 'w').write(
+    '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<meta name="robots" content="noindex"><title>経理のAI化 無料相談｜株式会社エクスネット</title>'
+    f'<script>location.replace("{SD_BOOK_TO}" + location.search)</script>'
+    f'<noscript><meta http-equiv="refresh" content="0; url={SD_BOOK_TO}"></noscript></head>'
+    f'<body><p><a href="{SD_BOOK_TO}">経理のAI化 無料相談のページへ進む</a></p></body></html>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\n\nSitemap: {BASE}sitemap.xml\n')
 LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
               'company.html': '会社情報', 'mission.html': 'PMVV', 'message.html': '代表メッセージ', 'case.html': '事例',
