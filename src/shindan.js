@@ -13,7 +13,7 @@
   var ENTRY = [
     ['これまでの仕訳の決まりに沿って、勘定科目の案を出す', '決まりを最初に書き出し、迷った科目を決める'],
     ['これまでの仕訳の決まりに沿って、勘定科目の案を出す', '担当の方が案を確かめ、迷った科目を決める'],
-    ['税理士事務所に渡す前に、日付・金額・用途を整理し、勘定科目の案を付ける', '社内で行う範囲を、税理士事務所と先に決める']
+    ['AIには任せない', '今までどおり税理士事務所に依頼する']
   ];
   var TRIAL = [
     '会計ソフトから書き出したデータをもとに、月次の試算表を下書きする',
@@ -21,6 +21,29 @@
     '整理した一覧から、月ごとの収支の表を下書きする',
     '会計ソフトのデータを書き出せる場合に、月次の試算表を下書きする'
   ];
+  // 仕訳を税理士事務所などに任せている方（2問目の3つ目）だけの文。並びは1問目（紙／データ／半々）
+  // 紙はまとめて渡すのがいちばん手間が少ないので、撮影はすすめない。AIに任せるのは、データの分を集める作業と、届いた試算表を読む作業
+  var KEEP = '紙の書類を、今までどおり税理士事務所に渡す';
+  var TAX = {
+    collect: [
+      ['メールやサイトで届く分があれば、集めて決まったフォルダに保存する', KEEP],
+      ['メールや各サイトから集め、税理士事務所と共有するフォルダに保存する', COLLECT[1][1]],
+      ['データで届く分を集め、税理士事務所と共有するフォルダに保存する', KEEP]
+    ],
+    trial: '届いた試算表を読み、前月から変わったところを整理する',
+    first: [
+      '紙の書類をまとめて税理士事務所に渡されている場合、渡し方は今のままでよいかと存じます。スマホで撮影して送る形に変えると、かえって手間が増えてしまいます。',
+      'この場合は、書類を集めて税理士事務所に渡すまでの作業から、AIに任せるのがよいかと存じます。',
+      'この場合は、データで届く書類を集める作業から、AIに任せるのがよいかと存じます。'
+    ],
+    how: [
+      'AIに任せるなら、税理士事務所から届いた試算表を読み、前月から変わったところを整理する作業がよいかと存じます。',
+      '最初にログインの許可を出していただければ、メールや各サイトから集めて、税理士事務所と共有するフォルダに保存するところまでをAIに任せられます。',
+      '最初にログインの許可を出していただければ、メールや各サイトから集めて、税理士事務所と共有するフォルダに保存するところまでをAIに任せられます。紙の書類は、撮影すると手間が増えますので、今の渡し方のままで構いません。'
+    ],
+    share: [null, [5, 7], [2, 3]],   // 弊社の仮の見積もり。紙の分は減らないので、半々は低くする
+    work: [null, '書類を集めて渡すまでの作業', 'データで届く書類を集める作業']
+  };
   // 手紙（1枚目）の、答えで変わる文。もとの文は代表が書いたもの（紙とデータが半々・代表が入力・月3〜10時間の場合）
   var ARRIVE = ['領収書や請求書はほとんどが紙で届き、', '領収書や請求書はメールやサイトからのデータが中心で、', '領収書や請求書は紙とデータが半々、'];
   var WHO = ['代表の方がご自身で', '社員・スタッフの方が'];
@@ -37,23 +60,28 @@
       (a[1] === 2 ? '仕訳の入力は税理士事務所などに依頼し、' + SOFT_TAX[a[2]] : WHO[a[1]] + SOFT[a[2]]) + SPENT[a[3]];
   }
   function first(a) {
-    return 'この場合は、' + (a[1] === 2 ? '税理士事務所に渡す前の書類の整理' : FIRST[a[0]]) + 'から、AIに任せるのがよいかと存じます。';
+    return a[1] === 2 ? TAX.first[a[0]] : 'この場合は、' + FIRST[a[0]] + 'から、AIに任せるのがよいかと存じます。';
   }
   function how(a) {
+    if (a[1] === 2) return TAX.how[a[0]];
     return (a[0] === 1 ? FETCH : PHOTO) +
-      (a[1] === 2 ? '整理した一覧があると、税理士事務所にも渡しやすくなります。'
-        : a[0] === 1 ? '書類がそろうことで、次の仕訳も進みやすくなります。' : 'この一覧がそろうことで、次の仕訳も進みやすくなります。');
+      (a[0] === 1 ? '書類がそろうことで、次の仕訳も進みやすくなります。' : 'この一覧がそろうことで、次の仕訳も進みやすくなります。');
   }
+  function share(a) { return (a[1] === 2 ? TAX.share : SHARE)[a[0]]; }
   function time(a) {
-    var s = SHARE[a[0]], h = HOURS[a[3]];
+    if (!share(a)) return '渡し方は変えないため、書類の作業で短縮できる時間はほとんどないかと存じます。';
+    var s = share(a), h = HOURS[a[3]];
     var lo = half(h[0] * s[0] / 10), hi = half(h[1] * s[1] / 10);
     if (a[3] === 0) return '短縮できる時間は、月に最大' + hi + '時間が目安です。';
     if (a[3] === 3) return '短縮できる時間は、月に' + lo + '時間以上が目安です。';
     return (a[3] === 4 ? '経理に月10時間かかっている場合、' : '') + '短縮できる時間は、月に' + lo + '〜' + hi + '時間が目安です。';
   }
   function basis(a) {
-    var s = SHARE[a[0]];   // \u2060：「4〜」と「6割」の間で改行させない
-    return '書類を集めて入力する作業が全体の' + s[0] + '\u2060〜\u2060' + s[1] + '割と仮定した計算ですので、実際の時間とは差が出ることもございます。';
+    if (!share(a)) return a[3] === 2 || a[3] === 3
+      ? '月に10時間以上かかっている場合は、請求書の発行や入金の確認など、ほかの作業に時間を取られている可能性があります。無料相談で内訳をお伺いできれば、AIに任せられる作業をお伝えいたします。'
+      : 'AIで減らせるのは、届いた試算表を読む手間です。';
+    var s = share(a);   // \u2060：「4〜」と「6割」の間で改行させない
+    return (a[1] === 2 ? TAX.work[a[0]] : '書類を集めて入力する作業') + 'が全体の' + s[0] + '\u2060〜\u2060' + s[1] + '割と仮定した計算ですので、実際の時間とは差が出ることもございます。';
   }
 
   function $(k) { return document.querySelector('[data-sd="' + k + '"]'); }
@@ -63,9 +91,13 @@
   function show(a) {
     keys.forEach(function (k, i) { form.elements[k].value = String(a[i] + 1); });
     set('l-now', now(a)); set('l-first', first(a)); set('l-how', how(a)); set('l-time', time(a)); set('l-basis', basis(a));
-    set('c-ai', COLLECT[a[0]][0]); set('c-hu', COLLECT[a[0]][1]);
+    var tax = a[1] === 2, c = (tax ? TAX.collect : COLLECT)[a[0]];
+    set('l-try', tax ? '届いた試算表をAIで読む手順' : '領収書10枚で試す手順');
+    set('try-h', tax ? '届いた試算表を、AIで読む手順' : '領収書10枚を、AIで一覧にする手順');
+    document.querySelectorAll('[data-sd-for]').forEach(function (e) { e.hidden = (e.getAttribute('data-sd-for') === 'tax') !== tax; });
+    set('c-ai', c[0]); set('c-hu', c[1]);
     set('e-ai', ENTRY[a[1]][0]); set('e-hu', ENTRY[a[1]][1]);
-    set('t-ai', TRIAL[a[2]]);
+    set('t-ai', tax ? TAX.trial : TRIAL[a[2]]);
     result.hidden = false; document.body.classList.add('sd-on');
   }
   function parse(v) {
@@ -86,10 +118,10 @@
     result.scrollIntoView({ block: 'start' });
   });
   $('print').addEventListener('click', function () { if (window.gtag) gtag('event', 'ai_shindan_print'); window.print(); });
-  $('copy').addEventListener('click', function () {
-    var b = this, t = $('prompt').textContent;
+  document.querySelectorAll('[data-sd-copy]').forEach(function (e) { e.addEventListener('click', function () {
+    var b = this, t = b.previousElementSibling.textContent;
     var done = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = '文をコピーする'; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
-  });
+  }); });
   $('book').addEventListener('click', function () { if (window.gtag) gtag('event', 'keiri_soudan_click'); });
 })();
