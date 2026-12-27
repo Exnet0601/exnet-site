@@ -1142,6 +1142,7 @@ main p, main li { text-wrap: pretty; }
 .sd-letter p { margin: 0; font-size: 16px; line-height: 32px; }
 .sd-letter p + p { margin-top: var(--space-24); }
 .sd-letter span[data-sd], .sdp-body p > span[data-sd] { display: block; text-wrap: pretty; }  /* 1文ごとに行を替える。最後の行に1〜2文字だけ残さない */
+.sd-letter span.sd-in[data-sd], .sdp-body p > span.sd-in[data-sd] { display: inline; }
 .sd-letter .sd-sign { margin-top: var(--space-40); text-align: right; }
 .sd-tbl { margin-top: var(--space-16); table-layout: fixed; line-height: 28px; }
 .sd-tbl thead th:first-child, .sd-tbl tbody th { width: 170px; }
@@ -1199,7 +1200,7 @@ main p, main li { text-wrap: pretty; }
 .sdp-steps li + li { margin-top: 12px; }
 .sdp-steps li::before { content: counter(sdp) "."; position: absolute; left: 0; top: 0; }
 .sdp .sdp-prompt { margin-top: 8.5px; padding: 12px 15.4px; background: var(--p-g050); }
-.sdp--2 .sdp-body > p:nth-of-type(2) { margin-top: 16px; }
+.sdp--2 [data-sd-for] > ol + p { margin-top: 16px; }
 .sdp-tbl { width: 100%; margin-top: 8.5px; border-collapse: collapse; table-layout: fixed; line-height: 1.5; }
 .sdp-tbl th, .sdp-tbl td { padding: 8.5px 15.4px 8.5px 0; border-block: .5px solid var(--p-g300); text-align: left; vertical-align: top; font-weight: 400; }
 .sdp-tbl thead th { font-size: 12px; }
