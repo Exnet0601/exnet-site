@@ -1778,7 +1778,9 @@ notfound = f"""
 doc('404.html', 'ページが見つかりません', notfound)
 # 404 は深い階層のURLでも表示されるので、相対リンクがサイトのルートを指すようにする
 _p = os.path.join(OUT, '404.html'); _h = open(_p, encoding='utf-8').read()
-open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head><base href="/">', 1))
+open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head><base href="/">'
+    # 診断のPDFのURLに番号が無いとき（メールの差し込みが空だったとき）は、答えを選び直すページへ
+    "<script>if(location.pathname.indexOf('/ai/keiri-shindan')===0)location.replace('/ai/shindan.html')</script>", 1))
 
 # ====================================================================
 # コラム（悩みの言葉で検索する方の入口）
@@ -1988,7 +1990,9 @@ open(os.path.join(OUT, 'ai', 'free-consultation', 'index.html'), 'w').write(
     f'<script>location.replace("{SD_BOOK_TO}" + location.search)</script>'
     f'<noscript><meta http-equiv="refresh" content="0; url={SD_BOOK_TO}"></noscript></head>'
     f'<body><p><a href="{SD_BOOK_TO}">経理のAI化 無料相談のページへ進む</a></p></body></html>\n')
-open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\n\nSitemap: {BASE}sitemap.xml\n')
+# 診断の結果のPDF（180通り）。メールから直接開く（/ai/keiri-shindan/3122.pdf）。文や見た目を直したら tools/make_shindan_pdf.js で作り直す
+shutil.copytree(os.path.join(HERE, 'keiri-shindan'), os.path.join(OUT, 'ai', 'keiri-shindan'), dirs_exist_ok=True)
+open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\nDisallow: /ai/keiri-shindan/\n\nSitemap: {BASE}sitemap.xml\n')
 LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
               'company.html': '会社情報', 'mission.html': 'PMVV', 'message.html': '代表メッセージ', 'case.html': '事例',
               'case-edu.html': '事例：高単価の教育サービス', 'case-exnet-btob.html': '事例：弊社自身の高単価サービス', 'case-exnet-form-dm.html': '事例：問い合わせフォーム営業',
