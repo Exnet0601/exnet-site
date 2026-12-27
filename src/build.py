@@ -856,21 +856,22 @@ def sd_letter(link):
 <p><span data-sd="l-time"></span><span data-sd="l-basis"></span></p>
 <p>弊社も以前は、書類を集めて仕訳を整理するだけで1日がかりでした。</p>
 <p>今は資料集めから、仕訳、試算表の下書きまでをAIに任せていて、私の作業は月に10分ほどの確認となりました。決算時の税務については、顧問の税理士に確認していただいています。</p>
-<p>{'このあと' if link == 'web' else '2枚目'}に、領収書10枚で試す手順を載せました。試してみて、貴社に合った具体的な経理自動化についてご相談されたい場合は、30分の無料相談でお伺いいたします。</p>
+<p>{'このあと' if link == 'web' else '次のページ'}に、領収書10枚で試す手順を載せました。試してみて、貴社に合った具体的な経理自動化についてご相談されたい場合は、30分の無料相談でお伺いいたします。</p>
 <p>こちらの相談では、実際にAIで経理作業がどう変わるか、デモンストレーションもご覧いただけます。</p>"""
 SD_SIGN = '株式会社エクスネット<br>代表 猪飼 智弘'
-SD_AUTO = '1枚目の作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
-# PDF・印刷用の2枚（A4縦）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
+SD_AUTO = '前のページの作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
+# PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
 # 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
 SD_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=keiri_shindan_pdf&utm_medium=referral'   # 変えたら src/qr-tanaoroshi.svg も作り直す
 SD_QR = open(os.path.join(HERE, 'qr-tanaoroshi.svg')).read().strip()
 def sdp_page(no, title, body):
-    return (f'<div class="sdp sdp--{no}"><p class="sdp-title">{title}</p><div class="sdp-body">{body}</div>'
+    return (f'<div class="sdp sdp--{no}">' + (f'<p class="sdp-title">{title}</p>' if title else '') + f'<div class="sdp-body">{body}</div>'
             f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz">https://exnet.biz</a><span>{no}</span></div></div>')
 def sdp_row(name, ai, hu):
     f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
     return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
-SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + sdp_page(1, '経理のAI簡易診断の結果', f"""
+SD_COVER = f'<div class="sdp sdp--cover"><div>{logo("lg-p0")}<p class="sdp-cover__t">経理のAI簡易診断<br>結果のご報告</p></div><p class="sdp-cover__by">株式会社エクスネット</p></div>'
+SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, '', f"""
 {sd_letter('pdf')}
 <p><a href="{SD_BOOK}">無料相談はこちら</a>（オンライン・30分）</p>
 <p class="sdp-sign">{SD_SIGN}</p>""") + sdp_page(2, '領収書10枚を、AIで一覧にする手順', f"""

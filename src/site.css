@@ -1166,7 +1166,7 @@ main p, main li { text-wrap: pretty; }
   .sd-tbl td::before { content: attr(data-l); display: block; color: var(--navy); font-size: 12px; line-height: 21px; font-weight: 700; }
   .sd-letter p { font-size: 16px; line-height: 28px; }
 }
-/* PDF・印刷用の2枚（A4縦）。1枚目は代表からの手紙なので、帯・色の面・囲みは使わない。
+/* PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。手紙として読めるよう、帯・色の面・囲みは使わない。
    色・文字の大きさ・フッターは、会社の資料と同じ「EXNET 提案資料」のトークンの値。画面のデザイン（サイトのトークン）とは分け、.sdp の中だけで使う */
 .sdp-all { display: none; }
 @media print {
@@ -1186,7 +1186,11 @@ main p, main li { text-wrap: pretty; }
 .sdp .sdp-title { position: absolute; inset: 64px 83.1px auto; padding-bottom: 16px; border-bottom: .5px solid var(--p-g300); font-size: 24px; line-height: 1.5; font-weight: 700; }
 .sdp-body { position: absolute; inset: 149px 83.1px 74.5px; }
 .sdp-body > * + p { margin-top: 18px; }
-.sdp--1 .sdp-body { line-height: 1.75; }
+.sdp--cover > div { position: absolute; inset: 384px 0 auto; text-align: center; }
+.sdp--cover .logo { display: block; margin-inline: auto; width: 170px; height: 36px; color: #191f4d; }
+.sdp .sdp-cover__t { margin-top: 40px; font-size: 36px; line-height: 1.5; font-weight: 700; }
+.sdp .sdp-cover__by { position: absolute; inset: auto 0 83.1px; text-align: center; }
+.sdp--1 .sdp-body { top: 83.1px; line-height: 1.9; }
 .sdp--1 .sdp-sign { margin-top: 40px; text-align: right; }
 .sdp--2 { font-size: 14px; line-height: 1.7; }
 .sdp .sdp-h { margin-top: 24px; font-size: 16px; font-weight: 700; }
