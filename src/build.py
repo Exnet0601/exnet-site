@@ -862,8 +862,10 @@ SD_SIGN = '株式会社エクスネット<br>代表 猪飼 智弘'
 SD_AUTO = '前のページの作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
 # PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
 # 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
-SD_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=keiri_shindan_pdf&utm_medium=referral'   # 変えたら src/qr-tanaoroshi.svg も作り直す
-SD_QR = open(os.path.join(HERE, 'qr-tanaoroshi.svg')).read().strip()
+# 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
+SD_BOOK_URL = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
+SD_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan_pdf&utm_medium=referral'
+SD_QR = open(os.path.join(HERE, 'qr-keiri-soudan.svg')).read().strip()
 def sdp_page(no, title, body):
     return (f'<div class="sdp sdp--{no}">' + (f'<p class="sdp-title">{title}</p>' if title else '') + f'<div class="sdp-body">{body}</div>'
             f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz">https://exnet.biz</a><span>{no}</span></div></div>')
@@ -888,9 +890,9 @@ SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, 
 {sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
 </tbody></table>
 <p class="sdp-small">{SD_AUTO}</p>
-<div class="sdp-contact"><div><p class="sdp-h">30分の無料相談（オンライン）</p><p><a href="{SD_BOOK}">https://ut.exnet.biz/p/tanaoroshi</a></p><p>info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>""") + '</div>'
+<div class="sdp-contact"><div><p class="sdp-h">経理のAI化 無料相談（オンライン30分）</p><p><a href="{SD_BOOK}">{SD_BOOK_URL}</a></p><p>info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>""") + '</div>'
 DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられる経理の作業と、短縮できる時間の目安をお伝えします。'
-SD_WEB_BOOK = AI_BOOK.replace('utm_source=exnet_ai', 'utm_source=keiri_shindan')
+SD_WEB_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan&utm_medium=referral'
 shindan = f'''
 <section class="sec bg-alt sd-head"><div class="wrap wrap--article">
 <p class="sd-brand">株式会社エクスネット　AIの導入支援</p>

@@ -91,5 +91,5 @@
     var done = function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = '文をコピーする'; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
   });
-  $('book').addEventListener('click', function () { if (window.gtag) gtag('event', 'ai_tanaoroshi_click'); });
+  $('book').addEventListener('click', function () { if (window.gtag) gtag('event', 'keiri_soudan_click'); });
 })();
