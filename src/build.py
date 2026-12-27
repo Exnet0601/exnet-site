@@ -870,7 +870,7 @@ def sdp_page(no, title, body):
 def sdp_row(name, ai, hu):
     f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
     return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
-SD_COVER = f'<div class="sdp sdp--cover"><div>{logo("lg-p0")}<p class="sdp-cover__t">経理のAI簡易診断<br>結果のご報告</p></div><p class="sdp-cover__by">株式会社エクスネット</p></div>'
+SD_COVER = f'<div class="sdp sdp--cover"><div><p class="sdp-cover__t">経理のAI簡易診断<br>結果のご報告</p></div><p class="sdp-cover__by">株式会社エクスネット</p></div>'
 SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, '', f"""
 {sd_letter('pdf')}
 <p><a href="{SD_BOOK}">無料相談はこちら</a>（オンライン・30分）</p>

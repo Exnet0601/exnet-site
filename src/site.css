@@ -1167,7 +1167,7 @@ main p, main li { text-wrap: pretty; }
   .sd-letter p { font-size: 16px; line-height: 28px; }
 }
 /* PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。手紙として読めるよう、帯・色の面・囲みは使わない。
-   色・文字の大きさ・フッターは、会社の資料と同じ「EXNET 提案資料」のトークンの値。画面のデザイン（サイトのトークン）とは分け、.sdp の中だけで使う */
+   文字の大きさ・グレー・フッターは、会社の資料と同じ「EXNET 提案資料」のトークンの値。文字とロゴとリンクだけは、手紙らしく薄い黒（代表の指定）にする。画面のデザイン（サイトのトークン）とは分け、.sdp の中だけで使う */
 .sdp-all { display: none; }
 @media print {
   @page { size: A4 portrait; margin: 0; }
@@ -1175,20 +1175,19 @@ main p, main li { text-wrap: pretty; }
   body.sd-on .lp-head, body.sd-on .foot, body.sd-on .sec { display: none !important; }
   body.sd-on .sdp-all { display: block; }
 }
-.sdp { --p-navy: #1b224c; --p-g050: #f2f2f2; --p-g300: #afafaf; --p-link: #0070c0;
+.sdp { --p-ink: #333; --p-g050: #f2f2f2; --p-g300: #afafaf;
   position: relative; box-sizing: border-box; width: 793px; height: 1121px; overflow: hidden; break-after: page; break-inside: avoid;
-  background: #fff; color: var(--p-navy); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 400; line-break: strict; }
+  background: #fff; color: var(--p-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 400; line-break: strict; }
 .sdp:last-child { break-after: auto; }
 .sdp *, .sdp *::before { box-sizing: border-box; }
 .sdp p, .sdp li, .sdp td { text-wrap: pretty; }
 .sdp p, .sdp ol { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
-.sdp a { color: var(--p-link); text-decoration: underline; }
+.sdp a { color: inherit; text-decoration: underline; }
 .sdp .sdp-title { position: absolute; inset: 64px 83.1px auto; padding-bottom: 16px; border-bottom: .5px solid var(--p-g300); font-size: 24px; line-height: 1.5; font-weight: 700; }
 .sdp-body { position: absolute; inset: 149px 83.1px 74.5px; }
 .sdp-body > * + p { margin-top: 18px; }
-.sdp--cover > div { position: absolute; inset: 384px 0 auto; text-align: center; }
-.sdp--cover .logo { display: block; margin-inline: auto; width: 170px; height: 36px; color: #191f4d; }
-.sdp .sdp-cover__t { margin-top: 40px; font-size: 36px; line-height: 1.5; font-weight: 700; }
+.sdp--cover > div { position: absolute; inset: 460px 0 auto; text-align: center; }
+.sdp .sdp-cover__t { font-size: 36px; line-height: 1.5; font-weight: 700; }
 .sdp .sdp-cover__by { position: absolute; inset: auto 0 83.1px; text-align: center; }
 .sdp--1 .sdp-body { top: 83.1px; line-height: 1.9; }
 .sdp--1 .sdp-sign { margin-top: 40px; text-align: right; }
@@ -1208,7 +1207,8 @@ main p, main li { text-wrap: pretty; }
 .sdp-contact { display: grid; grid-template-columns: 1fr 86px; align-items: center; margin-top: 24px; }
 .sdp .sdp-contact .sdp-h { margin-top: 0; }
 .sdp-qr svg { display: block; width: 86px; height: 86px; }
+.sdp-qr path { stroke: var(--p-ink); }
 .sdp-foot { position: absolute; inset: auto 0 0; height: 42.5px; background: var(--p-g050); font-size: 12px; line-height: 42.5px; }
-.sdp-foot .logo { position: absolute; left: 26.7px; top: 14.9px; width: 60px; height: 12.7px; color: #191f4d; }
+.sdp-foot .logo { position: absolute; left: 26.7px; top: 14.9px; width: 60px; height: 12.7px; color: inherit; }
 .sdp-foot a { position: absolute; left: 107.7px; }
 .sdp-foot span { position: absolute; right: 14.2px; font-size: 14px; }
