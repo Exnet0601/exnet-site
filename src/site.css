@@ -569,7 +569,7 @@ svg.logo { display: block; width: 104px; height: 22px; }
   .prose p, .feat .prose p, .two p, .step p, .wrap--article p, .box p, .ex-feature p, .rep__word, .fv2__word,
   .list-dash li, .issues li, .tbl--stack td, .policy ol.items, .ex-form__note, .sign, .calc { font-size: 14px; line-height: 24.5px; }
   .entry p { font-size: 14px; line-height: 24.5px; }
-  .ex-faq__a p { font-size: 16px; line-height: 28px; }
+  .ex-faq__q p, .ex-faq__a p { font-size: 16px; line-height: 28px; }  /* 12-27 質問が答えより小さくならないように */
   .fig-fee small, .fig-order small { font-size: 12px; line-height: 21px; }
 }
 
@@ -1121,3 +1121,9 @@ main p, main li { text-wrap: pretty; }
 /* 2026-12-27 2行になる見出しで、下の線が1行目の下にも引かれて2行目に重なっていた（スマホ）。線は見出しの下に1本だけにする */
 .ex-ctitle--rule span { display: inline-block; padding-bottom: 32px; margin-bottom: -32px; }  /* 線と本文の位置は今までどおり */
 @media (max-width: 767px) { .ex-ctitle--rule span { padding-bottom: 25px; margin-bottom: -25px; } }
+
+/* 12-27 別エージェントの再精査で見つかった表示の崩れ */
+.fit--static[hidden] { display: none; }  /* 試算ツールから来た人にだけ出す文が、誰にでも出ていた */
+.sheet-hero__eyebrow { word-break: auto-phrase; }
+.sheet-mock__kpis b { white-space: nowrap; }
+.map-note a { white-space: nowrap; }
