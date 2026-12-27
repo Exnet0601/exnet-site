@@ -848,6 +848,36 @@ def sd_row(name, ai_key, hu_key, ai_t='', hu_t=''):
     a = f' data-sd="{ai_key}"' if ai_key else ''
     h = f' data-sd="{hu_key}"' if hu_key else ''
     return f'<tr><th>{name}</th><td data-l="AIに任せられそうなこと"><span{a}>{ai_t}</span></td><td data-l="人に残ること"><span{h}>{hu_t}</span></td></tr>'
+# PDF・印刷用の2枚（A4横）。見た目は会社の資料と同じデザインシステム「EXNET 提案資料」（帯・中央タイトル・グレーのフッター）に合わせる。
+# 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）。data-sd の中身は画面と同じ値が入る
+SD_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=keiri_shindan_pdf&utm_medium=referral'   # 変えたら src/qr-tanaoroshi.svg も作り直す
+SD_QR = open(os.path.join(HERE, 'qr-tanaoroshi.svg')).read().strip()
+def sdp_page(no, label, title, lead, body):
+    return (f'<div class="sdp"><div class="sdp-head">{label}</div><p class="sdp-title">{title}</p><p class="sdp-lead">{lead}</p>'
+            f'<div class="sdp-body">{body}</div>'
+            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz">https://exnet.biz</a><span>{no}</span></div></div>')
+def sdp_row(name, ai, hu):
+    f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
+    return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
+SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + sdp_page(1, '経理のAI簡易診断の結果', 'AIに任せられそうな経理の作業', '4つの質問へのお答えをもとに、AIに任せられそうな作業と、短縮できる時間の目安をまとめました。', f'''
+<div class="sdp-top"><div class="sdp-time"><p>短縮できる時間の目安</p><p class="sdp-num"><span data-sd="pre"></span><b data-sd="num"></b><span data-sd="unit"></span></p></div>
+<div class="sdp-gray"><dl class="sdp-ans"><div><dt>書類の届き方</dt><dd data-sd="a1"></dd></div><div><dt>入力される方</dt><dd data-sd="a2"></dd></div><div><dt>会計ソフト</dt><dd data-sd="a3s"></dd></div><div><dt>月の経理時間</dt><dd data-sd="a4"></dd></div></dl><p class="sdp-small" data-sd="basis"></p></div></div>
+<table class="sdp-tbl"><thead><tr><th>作業</th><th class="is-teal">AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
+{sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
+</tbody></table>
+<div class="sdp-first"><span class="sdp-pill">最初に任せるなら</span><div><p class="sdp-h" data-sd="first"></p><p data-sd="why"></p></div></div>''') + sdp_page(2, '今からお試しできること', '領収書10枚を、AIで一覧にする', 'お使いのAI（Claude、ChatGPTなど）で、先月の領収書からお試しいただけます。', f'''
+<div class="sdp-cols"><ol class="sdp-steps">
+<li><p class="sdp-h">領収書を10枚選び、スマホで撮る</p><p>データで届いているものは、PDFのままで構いません。</p></li>
+<li><p class="sdp-h">AIに画像を添付し、次の文を送る</p><p class="sdp-prompt">{SD_PROMPT}</p></li>
+<li><p class="sdp-h">できた表を、元の領収書と見比べる</p><p>日付と金額が合っているかを確かめます。</p></li>
+<li><p class="sdp-h">勘定科目の決まりを書いて伝える</p><p>「会食は、社外の方が一緒なら交際費」のように書いて保存しておくと、翌月も同じ基準で頼めます。</p></li>
+</ol><div class="sdp-side">
+<div class="sdp-gray"><p class="sdp-h">弊社の場合</p><p>以前は、書類を集めて仕訳を整理するだけで<span style="white-space:nowrap">1日がかり</span>でした。現在は試算表の下書きまでをAIに任せ、毎月の作業は確認の10分だけです。税務については、顧問の税理士に確認していただいています。</p></div>
+<div class="sdp-note"><p class="sdp-h">お試しの前に</p><p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p></div>
+</div></div>
+<div class="sdp-contact"><div><p class="sdp-h">結果をもとに、最初の1つを決める30分（無料）</p><p>オンラインで御社の経理の流れを伺い、AIに任せる作業と、任せない作業を一緒に分けます。費用は、ご希望の場合にお伝えします。</p>
+<p class="sdp-small">お申し込み：<a href="{SD_BOOK}">https://ut.exnet.biz/p/tanaoroshi</a>　／　info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>
+<p class="sdp-small sdp-end">※4つの答えを弊社の基準に当てはめた、簡易的な結果です。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>''') + '</div>'
 DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられそうな経理の作業と、短縮できる時間の目安をお伝えします。'
 shindan = f'''
 <section class="sec bg-alt sd-head"><div class="wrap wrap--article">
@@ -894,10 +924,10 @@ shindan = f'''
 <section class="sec sd-sec sd-end"><div class="wrap wrap--article">
 <div class="ex-dlbar"><div><h3>結果をもとに、最初の1つを決める30分（無料）</h3><p>オンラインで御社の経理の流れを伺い、AIに任せる作業と、任せない作業を一緒に分けます。費用は、ご希望の場合にお伝えします。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_BOOK.replace('utm_source=exnet_ai', 'utm_source=keiri_shindan')}" data-sd="book">日時を選ぶ<span class="ex-arrow">→</span></a></div>
-<p class="sd-url">お申し込み：https://ut.exnet.biz/p/tanaoroshi　／　info@exnet.biz　／　03-6262-1694</p>
 <div class="sd-save"><button type="button" class="sheet__tool" data-sd="print">この結果をPDFで保存する・印刷する</button></div>
 <p class="note mt-24">この結果は、4つの答えを弊社の基準に当てはめて表示した簡易的なものです。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>
 </div></section>
+{SD_SHEETS}
 </div>
 '''
 SD_JS = '<script>' + open(os.path.join(HERE, 'shindan.js')).read() + '</script>'

@@ -44,7 +44,7 @@
     return ['月に', lo + '〜' + hi, '時間'];
   }
   function basis(a) {
-    var s = SHARE[a[0]], r = s[0] + '〜' + s[1] + '割';
+    var s = SHARE[a[0]], r = s[0] + '\u2060〜\u2060' + s[1] + '割';   // \u2060：「4〜」と「6割」の間で改行させない
     return (a[3] === 4
       ? '経理の時間は「わからない」とのことですので、月10時間かかっている場合で計算しました。'
       : 'お答えいただいた「月に' + Q.q4[a[3]] + '」をもとに計算しました。') +
@@ -52,11 +52,12 @@
   }
 
   function $(k) { return document.querySelector('[data-sd="' + k + '"]'); }
-  function set(k, v) { var e = $(k); if (e) e.textContent = v; }
+  function set(k, v) { document.querySelectorAll('[data-sd="' + k + '"]').forEach(function (e) { e.textContent = v; }); }   // 画面と、PDF用の2枚の両方に入れる
   var form = document.querySelector('[data-sd-form]'), result = $('result'), keys = ['q1', 'q2', 'q3', 'q4'];
 
   function show(a) {
     keys.forEach(function (k, i) { set('a' + (i + 1), Q[k][a[i]]); form.elements[k].value = String(a[i] + 1); });
+    set('a3s', Q.q3[a[2]].replace(/（.*）/, ''));   // PDFは幅が限られるので、かっこの中を省く
     var s = saving(a);
     set('pre', s[0]); set('num', s[1]); set('unit', s[2]); set('basis', basis(a));
     set('c-ai', COLLECT[a[0]][0]); set('c-hu', COLLECT[a[0]][1]);
@@ -64,7 +65,7 @@
     set('t-ai', TRIAL[a[2]]);
     var f = a[1] === 2 ? FIRST_TAX : FIRST[a[0]];
     set('first', f[0]); set('why', f[1]);
-    result.hidden = false; $('answers').hidden = false;
+    result.hidden = false; $('answers').hidden = false; document.body.classList.add('sd-on');
   }
   function parse(v) {
     var m = /^([1-3])([1-3])([1-4])([1-5])$/.exec(v || '');
