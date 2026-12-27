@@ -2007,14 +2007,16 @@ for _old, _new in OLD_URLS.items():
 # IndexNow（Bing・ChatGPT検索などに更新を知らせる）の鍵。デプロイ後に .github/workflows から送信する
 INDEXNOW_KEY = '45fcc86aa1ac446187856ad617221133'
 open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
-# 診断の結果のPDF・メールに載せる、無料相談の読めるURL（/ai/free-consultation）。?以降（utm など）を付けたまま転送する
-os.makedirs(os.path.join(OUT, 'ai', 'free-consultation'), exist_ok=True)
-open(os.path.join(OUT, 'ai', 'free-consultation', 'index.html'), 'w').write(
-    '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    '<meta name="robots" content="noindex"><title>経理のAI化 無料相談｜株式会社エクスネット</title>'
-    f'<script>location.replace("{SD_BOOK_TO}" + location.search)</script>'
-    f'<noscript><meta http-equiv="refresh" content="0; url={SD_BOOK_TO}"></noscript></head>'
-    f'<body><p><a href="{SD_BOOK_TO}">経理のAI化 無料相談のページへ進む</a></p></body></html>\n')
+# UTAGEの申し込みページへ転送する、読めるURL。?以降（from・utm など）を付けたまま転送する
+#   /ai/free-consultation … 診断の結果のPDF・メールに載せる無料相談　／　/ai/free-diagnosis … フォームDMに載せる簡易診断
+for _dir, _to, _name in [('free-consultation', SD_BOOK_TO, '経理のAI化 無料相談'), ('free-diagnosis', AI_SHINDAN, '経理のAI簡易診断')]:
+    os.makedirs(os.path.join(OUT, 'ai', _dir), exist_ok=True)
+    open(os.path.join(OUT, 'ai', _dir, 'index.html'), 'w').write(
+        '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<meta name="robots" content="noindex"><title>{_name}｜株式会社エクスネット</title>'
+        f'<script>location.replace("{_to}" + location.search)</script>'
+        f'<noscript><meta http-equiv="refresh" content="0; url={_to}"></noscript></head>'
+        f'<body><p><a href="{_to}">{_name}のページへ進む</a></p></body></html>\n')
 # 診断の結果のPDF（180通り）。メールから直接開く（/ai/keiri-shindan/3122.pdf）。文や見た目を直したら tools/make_shindan_pdf.js で作り直す
 shutil.copytree(os.path.join(HERE, 'keiri-shindan'), os.path.join(OUT, 'ai', 'keiri-shindan'), dirs_exist_ok=True)
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\nDisallow: /ai/keiri-shindan/\n\nSitemap: {BASE}sitemap.xml\n')
