@@ -866,7 +866,7 @@ def sd_letter(link):
     return f"""<p>経理のAI簡易診断をご利用いただき、ありがとうございます。<br>改めまして、株式会社エクスネット代表の猪飼と申します。</p>
 <p data-sd="l-now"></p>
 <p data-sd-for="tax">弊社も以前は税理士の先生と毎月の顧問契約を結んでおりましたが、今は書類集めから仕訳、試算表の下書きまでをAIに任せています。私の作業は月に10分ほどの確認だけで、税理士の先生への費用も決算時だけとなりました。</p>
-<p data-sd-for="tax"><span data-sd="l-fee"></span>顧問契約の見直しは、期中の税務相談も含めて、税理士の先生にご相談ください。</p>
+<p data-sd-for="tax"><span data-sd="l-fee"></span></p>
 <p><span data-sd="l-first"></span><span data-sd="l-how"></span></p>
 <p><span data-sd="l-time"></span><span data-sd="l-basis"></span></p>
 <p data-sd-for="self">弊社も以前は、書類を集めて仕訳を整理するだけで1日がかりでした。</p>
