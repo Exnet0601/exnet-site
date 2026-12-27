@@ -847,7 +847,7 @@ SD_PROMPT = '添付した領収書を表にしてください。列は、日付�
 def sd_row(name, ai_key, hu_key, ai_t='', hu_t=''):
     a = f' data-sd="{ai_key}"' if ai_key else ''
     h = f' data-sd="{hu_key}"' if hu_key else ''
-    return f'<tr><th>{name}</th><td data-l="AIに任せられること"><span{a}>{ai_t}</span></td><td data-l="人に残ること"><span{h}>{hu_t}</span></td></tr>'
+    return f'<tr><th>{name}</th><td data-l="AIに任せられること"><span{a}>{ai_t}</span></td><td data-l="人に残すこと"><span{h}>{hu_t}</span></td></tr>'
 # 結果の1枚目は「代表からの手紙」（文は12-27 代表が書いたもの）。4つの答えで変わる3段落だけ src/shindan.js が入れる。画面とPDFで同じ文を使う
 def sd_letter(link):
     return f"""<p>経理のAI簡易診断にお答えいただき、ありがとうございます。<br>改めまして、株式会社エクスネット代表の猪飼と申します。</p>
@@ -883,8 +883,8 @@ SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + SD_COVER + sdp_page(1, 
 <li>勘定科目が普段と違うものは、「会食は、社外の方が一緒なら交際費」のように決まりを書いて伝えます。その決まりを保存しておくと、翌月も同じ基準で頼めます。</li>
 </ol>
 <p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p>
-<p class="sdp-h">AIに任せられる作業と、人に残る作業</p>
-<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残ること</th></tr></thead><tbody>
+<p class="sdp-h">AIに任せられる作業と、人に残す作業</p>
+<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残すこと</th></tr></thead><tbody>
 {sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
 </tbody></table>
 <p class="sdp-small">{SD_AUTO}</p>
@@ -920,8 +920,8 @@ shindan = f'''
 </div></section>
 
 <section class="sec sd-sec sd-end"><div class="wrap wrap--article">
-<h2 class="sd-h">AIに任せられる作業と、人に残る作業</h2>
-<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残ること</th></tr></thead><tbody>
+<h2 class="sd-h">AIに任せられる作業と、人に残す作業</h2>
+<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられること</th><th>人に残すこと</th></tr></thead><tbody>
 {sd_row('書類を集める', 'c-ai', 'c-hu')}
 {sd_row('仕訳', 'e-ai', 'e-hu')}
 {sd_row('試算表', 't-ai', '', hu_t='思っていた数字とずれていないかを確かめる')}
