@@ -848,69 +848,66 @@ def sd_row(name, ai_key, hu_key, ai_t='', hu_t=''):
     a = f' data-sd="{ai_key}"' if ai_key else ''
     h = f' data-sd="{hu_key}"' if hu_key else ''
     return f'<tr><th>{name}</th><td data-l="AIに任せられそうなこと"><span{a}>{ai_t}</span></td><td data-l="人に残ること"><span{h}>{hu_t}</span></td></tr>'
-# PDF・印刷用の2枚（A4横）。見た目は会社の資料と同じデザインシステム「EXNET 提案資料」（帯・中央タイトル・グレーのフッター）に合わせる。
-# 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）。data-sd の中身は画面と同じ値が入る
+# 結果の1枚目は「代表からの手紙」（文は12-27 代表が書いたもの）。4つの答えで変わる3段落だけ src/shindan.js が入れる。画面とPDFで同じ文を使う
+def sd_letter(link):
+    return f"""<p>経理のAI簡易診断にお答えいただき、ありがとうございます。<br>改めまして、株式会社エクスネット代表の猪飼と申します。</p>
+<p data-sd="l-now"></p>
+<p><span data-sd="l-first"></span><span data-sd="l-how"></span></p>
+<p><span data-sd="l-time"></span><span data-sd="l-basis"></span></p>
+<p>弊社も以前は、書類を集めて仕訳を整理するだけで1日がかりでした。</p>
+<p>今は資料集めから、仕訳、試算表の下書きまでをAIに任せていて、私の作業は月に10分ほどの確認となりました。決算時の税務については、顧問の税理士に確認していただいています。</p>
+<p>{'このあと' if link == 'web' else '2枚目'}に、領収書10枚で試す手順を載せました。試してみて、貴社に合った具体的な経理自動化についてご相談されたい場合は、30分の無料相談でお伺いいたします。</p>
+<p>こちらの相談では、実際にAIで経理作業がどう変わるか、デモンストレーションもご覧いただけます。</p>"""
+SD_SIGN = '株式会社エクスネット<br>代表 猪飼 智弘'
+SD_AUTO = '1枚目の作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
+# PDF・印刷用の2枚（A4縦）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
+# 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
 SD_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=keiri_shindan_pdf&utm_medium=referral'   # 変えたら src/qr-tanaoroshi.svg も作り直す
 SD_QR = open(os.path.join(HERE, 'qr-tanaoroshi.svg')).read().strip()
-def sdp_page(no, label, title, lead, body):
-    return (f'<div class="sdp"><div class="sdp-head">{label}</div><p class="sdp-title">{title}</p><p class="sdp-lead">{lead}</p>'
-            f'<div class="sdp-body">{body}</div>'
+def sdp_page(no, title, body):
+    return (f'<div class="sdp sdp--{no}"><p class="sdp-title">{title}</p><div class="sdp-body">{body}</div>'
             f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz">https://exnet.biz</a><span>{no}</span></div></div>')
 def sdp_row(name, ai, hu):
     f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
     return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
-SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + sdp_page(1, '経理のAI簡易診断の結果', 'AIに任せられそうな経理の作業', '4つの質問へのお答えをもとに、AIに任せられそうな作業と、短縮できる時間の目安をまとめました。', f'''
-<div class="sdp-top"><div class="sdp-time"><p>短縮できる時間の目安</p><p class="sdp-num"><span data-sd="pre"></span><b data-sd="num"></b><span data-sd="unit"></span></p></div>
-<div class="sdp-gray"><dl class="sdp-ans"><div><dt>書類の届き方</dt><dd data-sd="a1"></dd></div><div><dt>入力される方</dt><dd data-sd="a2"></dd></div><div><dt>会計ソフト</dt><dd data-sd="a3s"></dd></div><div><dt>月の経理時間</dt><dd data-sd="a4"></dd></div></dl><p class="sdp-small" data-sd="basis"></p></div></div>
-<table class="sdp-tbl"><thead><tr><th>作業</th><th class="is-teal">AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
+SD_SHEETS = '<div class="sdp-all" aria-hidden="true">' + sdp_page(1, '経理のAI簡易診断の結果', f"""
+{sd_letter('pdf')}
+<p><a href="{SD_BOOK}">無料相談はこちら</a>（オンライン・30分）</p>
+<p class="sdp-sign">{SD_SIGN}</p>""") + sdp_page(2, '領収書10枚を、AIで一覧にする手順', f"""
+<p>お使いのAI（Claude、ChatGPTなど）で、先月の領収書からお試しいただけます。</p>
+<ol class="sdp-steps">
+<li>領収書を10枚選び、スマホで撮ります。データで届いているものは、PDFのままで構いません。</li>
+<li>AIに画像を添付し、次の文を送ります。<p class="sdp-prompt">{SD_PROMPT}</p></li>
+<li>できた表の日付と金額を、元の領収書と見比べます。</li>
+<li>勘定科目が普段と違うものは、「会食は、社外の方が一緒なら交際費」のように決まりを書いて伝えます。その決まりを保存しておくと、翌月も同じ基準で頼めます。</li>
+</ol>
+<p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p>
+<p class="sdp-h">AIに任せられそうな作業と、人に残る作業</p>
+<table class="sdp-tbl"><thead><tr><th>作業</th><th>AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
 {sdp_row('書類を集める', 'c-ai', 'c-hu')}{sdp_row('仕訳', 'e-ai', 'e-hu')}{sdp_row('試算表', 't-ai', '思っていた数字とずれていないかを確かめる')}{sdp_row('税務の判断・申告', 'AIには任せない', '顧問税理士の方にお願いする')}
 </tbody></table>
-<div class="sdp-first"><span class="sdp-pill">最初に任せるなら</span><div><p class="sdp-h" data-sd="first"></p><p data-sd="why"></p></div></div>''') + sdp_page(2, '今からお試しできること', '領収書10枚を、AIで一覧にする', 'お使いのAI（Claude、ChatGPTなど）で、先月の領収書からお試しいただけます。', f'''
-<div class="sdp-cols"><ol class="sdp-steps">
-<li><p class="sdp-h">領収書を10枚選び、スマホで撮る</p><p>データで届いているものは、PDFのままで構いません。</p></li>
-<li><p class="sdp-h">AIに画像を添付し、次の文を送る</p><p class="sdp-prompt">{SD_PROMPT}</p></li>
-<li><p class="sdp-h">できた表を、元の領収書と見比べる</p><p>日付と金額が合っているかを確かめます。</p></li>
-<li><p class="sdp-h">勘定科目の決まりを書いて伝える</p><p>「会食は、社外の方が一緒なら交際費」のように書いて保存しておくと、翌月も同じ基準で頼めます。</p></li>
-</ol><div class="sdp-side">
-<div class="sdp-gray"><p class="sdp-h">弊社の場合</p><p>以前は、書類を集めて仕訳を整理するだけで<span style="white-space:nowrap">1日がかり</span>でした。現在は試算表の下書きまでをAIに任せ、毎月の作業は確認の10分だけです。税務については、顧問の税理士に確認していただいています。</p></div>
-<div class="sdp-note"><p class="sdp-h">お試しの前に</p><p>カード番号や個人の住所が写る部分は、隠してから撮ってください。入力した内容をAIの学習に使わせない設定になっているかも、先にご確認ください。</p></div>
-</div></div>
-<div class="sdp-contact"><div><p class="sdp-h">結果をもとに、最初の1つを決める30分（無料）</p><p>オンラインで御社の経理の流れを伺い、AIに任せる作業と、任せない作業を一緒に分けます。費用は、ご希望の場合にお伝えします。</p>
-<p class="sdp-small">お申し込み：<a href="{SD_BOOK}">https://ut.exnet.biz/p/tanaoroshi</a>　／　info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>
-<p class="sdp-small sdp-end">※4つの答えを弊社の基準に当てはめた、簡易的な結果です。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>''') + '</div>'
+<p class="sdp-small">{SD_AUTO}</p>
+<div class="sdp-contact"><div><p class="sdp-h">30分の無料相談（オンライン）</p><p><a href="{SD_BOOK}">https://ut.exnet.biz/p/tanaoroshi</a></p><p>info@exnet.biz　／　03-6262-1694</p></div><a class="sdp-qr" href="{SD_BOOK}">{SD_QR}</a></div>""") + '</div>'
 DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せられそうな経理の作業と、短縮できる時間の目安をお伝えします。'
+SD_WEB_BOOK = AI_BOOK.replace('utm_source=exnet_ai', 'utm_source=keiri_shindan')
 shindan = f'''
 <section class="sec bg-alt sd-head"><div class="wrap wrap--article">
 <p class="sd-brand">株式会社エクスネット　AIの導入支援</p>
 <h1 class="sd-title">経理のAI簡易診断の結果</h1>
-<dl class="sd-ans" data-sd="answers" hidden>
-<div><dt>書類の届き方</dt><dd data-sd="a1"></dd></div><div><dt>入力される方</dt><dd data-sd="a2"></dd></div>
-<div><dt>会計ソフト</dt><dd data-sd="a3"></dd></div><div><dt>月の経理時間</dt><dd data-sd="a4"></dd></div></dl>
 <details class="sd-edit" data-sd="edit"><summary>答えを選び直す</summary>
 <form data-sd-form>{''.join(f'<label class="ex-field" for="sd-{k}">{q}<select id="sd-{k}" name="{k}" required><option value="">選んでください</option>' + ''.join(f'<option value="{i}">{o}</option>' for i, o in enumerate(opts, 1)) + '</select></label>' for k, q, opts in SD_QS)}
 <button type="submit" class="ex-btn ex-btn--primary ex-btn--section mt-24">結果を見る<span class="ex-arrow">→</span></button></form></details>
 </div></section>
 
 <div data-sd="result" hidden>
-<section class="sec sd-sec"><div class="wrap wrap--article">
-<div class="sd-time"><h2 class="sd-h">短縮できる時間の目安</h2>
-<p class="sd-num"><span data-sd="pre"></span><b data-sd="num"></b><span data-sd="unit"></span></p>
-<p class="sd-basis" data-sd="basis"></p></div>
-
-<h2 class="sd-h">AIに任せられそうな経理の作業</h2>
-<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
-{sd_row('書類を集める', 'c-ai', 'c-hu')}
-{sd_row('仕訳', 'e-ai', 'e-hu')}
-{sd_row('試算表', 't-ai', '', hu_t='思っていた数字とずれていないかを確かめる')}
-{sd_row('税務の判断・申告', '', '', 'AIには任せない', '顧問税理士の方にお願いする')}
-</tbody></table>
-
-<div class="sd-first"><p class="sd-first__label">最初に任せるなら</p><p class="sd-first__t" data-sd="first"></p><p class="sd-first__w" data-sd="why"></p></div>
-<p class="sd-own">弊社でも、以前は書類を集めて仕訳を整理するだけで1日がかりでした。現在は試算表の下書きまでをAIに任せ、毎月の作業は確認の10分だけです。税務については顧問の税理士に確認していただいています。</p>
+<section class="sec sd-sec"><div class="wrap wrap--article sd-letter">
+{sd_letter('web')}
+<p><a class="ex-btn ex-btn--primary ex-btn--section" href="{SD_WEB_BOOK}" data-sd="book">無料相談はこちら<span class="ex-arrow">→</span></a></p>
+<p class="sd-sign">{SD_SIGN}</p>
 </div></section>
 
 <section class="sec bg-alt sd-sec"><div class="wrap wrap--article">
-<h2 class="sd-h">今からお試しできること：領収書10枚を、AIで一覧にする</h2>
+<h2 class="sd-h">領収書10枚を、AIで一覧にする手順</h2>
 <ol class="sd-steps">
 <li>先月の領収書を10枚選び、スマホで撮ります。データで届いているものは、PDFのままで構いません。</li>
 <li>お使いのAI（Claude、ChatGPTなど）に画像を添付し、次の文を貼り付けて送ります。
@@ -922,10 +919,15 @@ shindan = f'''
 </div></section>
 
 <section class="sec sd-sec sd-end"><div class="wrap wrap--article">
-<div class="ex-dlbar"><div><h3>結果をもとに、最初の1つを決める30分（無料）</h3><p>オンラインで御社の経理の流れを伺い、AIに任せる作業と、任せない作業を一緒に分けます。費用は、ご希望の場合にお伝えします。</p></div>
-<a class="ex-btn ex-btn--primary" href="{AI_BOOK.replace('utm_source=exnet_ai', 'utm_source=keiri_shindan')}" data-sd="book">日時を選ぶ<span class="ex-arrow">→</span></a></div>
+<h2 class="sd-h">AIに任せられそうな作業と、人に残る作業</h2>
+<table class="tbl sd-tbl"><thead><tr><th>作業</th><th>AIに任せられそうなこと</th><th>人に残ること</th></tr></thead><tbody>
+{sd_row('書類を集める', 'c-ai', 'c-hu')}
+{sd_row('仕訳', 'e-ai', 'e-hu')}
+{sd_row('試算表', 't-ai', '', hu_t='思っていた数字とずれていないかを確かめる')}
+{sd_row('税務の判断・申告', '', '', 'AIには任せない', '顧問税理士の方にお願いする')}
+</tbody></table>
+<p class="note mt-24">このページの作業と時間は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>
 <div class="sd-save"><button type="button" class="sheet__tool" data-sd="print">この結果をPDFで保存する・印刷する</button></div>
-<p class="note mt-24">この結果は、4つの答えを弊社の基準に当てはめて表示した簡易的なものです。書類の量や会社ごとの決まりによって、実際の時間は変わります。</p>
 </div></section>
 {SD_SHEETS}
 </div>
