@@ -1190,7 +1190,7 @@ main p, main li { text-wrap: pretty; }
 .sdp--cover > div { position: absolute; inset: 460px 0 auto; text-align: center; }
 .sdp .sdp-cover__t { font-size: 36px; line-height: 1.5; font-weight: 700; }
 .sdp .sdp-cover__by { position: absolute; inset: auto 0 83.1px; text-align: center; }
-.sdp--1 .sdp-body { top: 83.1px; line-height: 1.9; }
+.sdp--1 .sdp-body { top: 83.1px; line-height: 1.9; word-break: auto-phrase; }  /* 「ます。」だけの行を残さない */
 .sdp--1 .sdp-sign { margin-top: 40px; text-align: right; }
 .sdp--2 { font-size: 14px; line-height: 1.7; }
 .sdp .sdp-h { margin-top: 24px; font-size: 16px; font-weight: 700; }
