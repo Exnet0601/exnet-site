@@ -1114,3 +1114,10 @@ svg.logo { display: block; width: 104px; height: 22px; }
   .col-sample__sheet:not(:has(.col-sample__meta)) .col-sample__text { padding-right: var(--space-64); }
   .ex-article .col-sample__text p, .col-sample__text p { font-size: 14px; line-height: 25px; }
 }
+
+/* 2026-12-27 見出しと本文の最後の行に1〜2文字だけ残らないようにする（スマホで「〜しま／す」「〜だ／け」になっていた） */
+main h1, main h2, main h3 { text-wrap: balance; word-break: auto-phrase; }
+main p, main li { text-wrap: pretty; }
+/* 2026-12-27 2行になる見出しで、下の線が1行目の下にも引かれて2行目に重なっていた（スマホ）。線は見出しの下に1本だけにする */
+.ex-ctitle--rule span { display: inline-block; padding-bottom: 32px; margin-bottom: -32px; }  /* 線と本文の位置は今までどおり */
+@media (max-width: 767px) { .ex-ctitle--rule span { padding-bottom: 25px; margin-bottom: -25px; } }
