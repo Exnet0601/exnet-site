@@ -683,6 +683,10 @@ AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=refe
 # フォームDM（経理のAI簡易診断のご案内）の署名 https://exnet.biz/ai/?from=dm-a から来た方だけ、お願いをDMと同じ「簡易診断」にそろえる。
 # ほかの方（名刺・紹介・検索）は棚卸し30分のまま
 AI_SHINDAN = 'https://ut.exnet.biz/p/uTSHQGSeNGNA'
+# 診断の結果（PDFのフッター）から /ai/?from=shindan で来た方には、ボタンを経理の無料相談に替える（12-27 代表「替えてください」）
+# 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
+SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
+SD_BOOK_TO = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
 DESC['ai/index.html'] = DESC['ai/'] = ('AIを入れたいけれど、何から任せるか決まらない中小企業と一緒に、AIに最初に任せる仕事を決めてつくる、'
                                        '株式会社エクスネットのAIの導入支援です。たとえば経理の仕訳と試算表の下書きや、面談・打ち合わせの記録から始めます。開発会社の方からのご紹介も受けています。')
@@ -802,11 +806,13 @@ ai = f'''
 </div></div></section>
 '''
 # 動画の切り替え：ボタン（冒頭・例のカード）で冒頭の1枠の動画を差し替える。再生は動画ごとに今までと同じイベント名で数える
-AI_DM_JS = ("<script>(function(){var m=/^dm-[a-z0-9]{1,8}$/.exec(new URLSearchParams(location.search).get('from')||'');if(!m)return;"
-            "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.href=" + json.dumps(AI_SHINDAN) + "+'?from='+m[0];a.removeAttribute('data-ai-book');"
-            "a.firstChild.nodeValue=a.closest('#contact')?'無料で診断する':'経理のAI簡易診断を受ける';a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_shindan_click');});});"
-            "var b=document.querySelector('#contact .ex-dlbar');b.querySelector('h3').textContent='経理のAI簡易診断（無料）';"
-            "b.querySelector('p').textContent='選択式の4つの質問にお答えいただくと、AIに任せられる経理の作業と、短縮できる時間の目安をメールでお届けします。';})();</script>")
+AI_DM_JS = ("<script>(function(){var f=new URLSearchParams(location.search).get('from')||'',S=f==='shindan';if(!S&&!/^dm-[a-z0-9]{1,8}$/.test(f))return;"
+            "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.href=S?" + json.dumps(SD_BOOK_URL + '?utm_source=keiri_shindan_ai&utm_medium=referral') + ":" + json.dumps(AI_SHINDAN) + "+'?from='+f;a.removeAttribute('data-ai-book');var c=a.closest('#contact');"
+            "a.firstChild.nodeValue=S?(c?'日時を選ぶ':'経理のAI化 無料相談を申し込む'):(c?'無料で診断する':'経理のAI簡易診断を受ける');"
+            "a.addEventListener('click',function(){if(window.gtag)gtag('event',S?'keiri_soudan_click':'ai_shindan_click');});});"
+            "var b=document.querySelector('#contact .ex-dlbar');b.querySelector('h3').textContent=S?'経理のAI化 無料相談（オンライン30分）':'経理のAI簡易診断（無料）';"
+            "b.querySelector('p').textContent=S?'いまの経理の流れを伺いながら、AIに任せられる作業をお伝えします。デモンストレーションもご覧いただけます。日時を選んで、お名前・メール・会社名を入れるだけです。'"
+            ":'選択式の4つの質問にお答えいただくと、AIに任せられる経理の作業と、短縮できる時間の目安をメールでお届けします。';})();</script>")
 AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_contact_mail');});});"
          "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event','ai_tanaoroshi_click');});});"
          # JS の中のパスは書き換えの対象外なので、/ai/ から見た形（ファイル名だけ）で渡す
@@ -862,14 +868,11 @@ SD_SIGN = '株式会社エクスネット<br>代表 猪飼 智弘'
 SD_AUTO = '前のページの作業と時間、上の表は、4つの答えを弊社の基準に当てはめて自動で表示しています。書類の量や会社ごとの決まりによって、実際の時間は変わります。'
 # PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
 # 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
-# 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
-SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
-SD_BOOK_TO = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
 SD_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan_pdf&utm_medium=referral'
 SD_QR = open(os.path.join(HERE, 'qr-keiri-soudan.svg')).read().strip()
 def sdp_page(no, title, body):
     return (f'<div class="sdp sdp--{no}">' + (f'<p class="sdp-title">{title}</p>' if title else '') + f'<div class="sdp-body">{body}</div>'
-            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz/ai/">https://exnet.biz/ai/</a><span>{no}</span></div></div>')
+            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz/ai/?from=shindan">https://exnet.biz/ai/</a><span>{no}</span></div></div>')
 def sdp_row(name, ai, hu):
     f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
     return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
