@@ -863,7 +863,8 @@ SD_AUTO = '前のページの作業と時間、上の表は、4つの答えを�
 # PDF・印刷用の3枚（A4縦。表紙・手紙・手順）。色・文字・フッターは会社の資料のデザインシステム「EXNET 提案資料」の値。手紙として読めるよう、帯・色の面・囲みは使わない。
 # 画面では隠し、印刷のときだけこちらを出す（site.css の末尾）
 # 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
-SD_BOOK_URL = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
+SD_BOOK_URL = 'https://exnet.biz/ai/consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
+SD_BOOK_TO = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
 SD_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan_pdf&utm_medium=referral'
 SD_QR = open(os.path.join(HERE, 'qr-keiri-soudan.svg')).read().strip()
 def sdp_page(no, title, body):
@@ -1976,6 +1977,14 @@ for _old, _new in OLD_URLS.items():
 # IndexNow（Bing・ChatGPT検索などに更新を知らせる）の鍵。デプロイ後に .github/workflows から送信する
 INDEXNOW_KEY = '45fcc86aa1ac446187856ad617221133'
 open(os.path.join(OUT, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
+# 診断の結果のPDF・メールに載せる、無料相談の読めるURL（/ai/consultation）。?以降（utm など）を付けたまま転送する
+os.makedirs(os.path.join(OUT, 'ai', 'consultation'), exist_ok=True)
+open(os.path.join(OUT, 'ai', 'consultation', 'index.html'), 'w').write(
+    '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<meta name="robots" content="noindex"><title>経理のAI化 無料相談｜株式会社エクスネット</title>'
+    f'<script>location.replace("{SD_BOOK_TO}" + location.search)</script>'
+    f'<noscript><meta http-equiv="refresh" content="0; url={SD_BOOK_TO}"></noscript></head>'
+    f'<body><p><a href="{SD_BOOK_TO}">経理のAI化 無料相談のページへ進む</a></p></body></html>\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\n\nSitemap: {BASE}sitemap.xml\n')
 LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
               'company.html': '会社情報', 'mission.html': 'PMVV', 'message.html': '代表メッセージ', 'case.html': '事例',
