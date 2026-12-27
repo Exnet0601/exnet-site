@@ -869,7 +869,7 @@ SD_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan_pdf&utm_medium=referral'
 SD_QR = open(os.path.join(HERE, 'qr-keiri-soudan.svg')).read().strip()
 def sdp_page(no, title, body):
     return (f'<div class="sdp sdp--{no}">' + (f'<p class="sdp-title">{title}</p>' if title else '') + f'<div class="sdp-body">{body}</div>'
-            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz">https://exnet.biz</a><span>{no}</span></div></div>')
+            f'<div class="sdp-foot">{logo(f"lg-p{no}")}<a href="https://exnet.biz/ai/">https://exnet.biz/ai/</a><span>{no}</span></div></div>')
 def sdp_row(name, ai, hu):
     f = lambda v: f'<span data-sd="{v}"></span>' if re.fullmatch(r'[a-z]-[a-z]{2}', v) else v
     return f'<tr><th>{name}</th><td>{f(ai)}</td><td>{f(hu)}</td></tr>'
