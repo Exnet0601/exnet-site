@@ -967,7 +967,7 @@ doc('ai/index.html', 'AIの導入支援', ai, 'ai', extra_js=AI_DM_JS + AI_JS)
 # ====================================================================
 AI_KEIEI_BOOK = AI_BOOK.replace('utm_source=exnet_ai&', 'utm_source=exnet_aikeiei&')   # このページからの申し込みを、/ai/ と分けて数える
 DESC['ai-keiei.html'] = ('株式会社エクスネットのAI経営改善は、日々の作業をAIに任せて経営者の時間をつくり、その時間を人と会うことや数字の判断に充てて、売上と利益の改善につなげるご支援です。'
-                         '行っている理由、AIの導入との違い、進め方をまとめました。')
+                         '行っている理由、AI導入との違い、進め方をまとめました。')
 TITLES['ai-keiei.html'] = 'AI経営改善｜経営者の時間を本来の仕事へ'
 KEIEI_MAIL = ai_mail('【AI経営改善】ご相談', 'ご紹介者・お会いした場（あれば）：')
 keiei_steps = [
@@ -1028,7 +1028,7 @@ keiei = f'''
 </div></section>
 
 <section class="sec" id="diff"><div class="wrap">
-{rule('AIの導入との違い')}
+{rule('AI導入との違い')}
 <p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道を決め、<br class="sp">残った記録を次の改善に使います。</p>
 <div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
 <thead><tr><th></th><th>AIの導入だけの場合</th><th>AI経営改善</th></tr></thead><tbody>
