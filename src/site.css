@@ -541,7 +541,12 @@ svg.logo { display: block; width: 104px; height: 22px; }
 .ex-article .ex-dlbar p { margin: 10px 0 0; font-size: 16px; line-height: 32px; }
 .ex-article .ex-dlbar a.ex-btn { color: var(--navy); }
 .ex-article .ex-dlbar a.ex-btn:hover { color: var(--on-navy); }
-@media (max-width: 767px) { .ex-dlbar--tool h3, .ex-article .ex-dlbar--tool h3 { font-size: 20px; line-height: 32px; } .ex-article .ex-dlbar p { font-size: 14px; line-height: 28px; } }
+/* 12-29 スマホの案内の箱（無料相談・資料・試算ツール）と下の紺の帯：ほかの本文と同じ、見出し20px・説明14px・ボタン14pxにそろえる */
+@media (max-width: 767px) {
+  .ex-dlbar h3, .ex-article .ex-dlbar h3 { font-size: 20px; line-height: 35px; }
+  .ex-dlbar p, .ex-article .ex-dlbar p, .ex-fcta p { font-size: 14px; line-height: 24.5px; }
+  .ex-dlbar .ex-btn { font-size: 14px; }
+}
 /* 768〜1099px（タブレット・小さいノートPC）：固定幅の部品を縮める */
 @media (min-width: 768px) and (max-width: 1099px) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; gap: var(--space-64) var(--space-24); }

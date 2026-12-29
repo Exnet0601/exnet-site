@@ -896,7 +896,7 @@ ai = f'''
 {rule('お申し込み')}
 <div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>オンラインで、AIに任せる最初の1つを一緒に決めます。日時を選んで、お名前・メール・会社名を入れるだけです。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
-<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
+<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a><span class="pc"> ／ </span><br class="sp"><span style="white-space:nowrap">03-6262-1694</span></p>
 </div></section>
 
 <section class="sec bg-alt" id="faq"><div class="wrap wrap--article">
@@ -1031,7 +1031,7 @@ keiei = f'''
 {dash('まずは、1週間のお仕事を<br class="sp">伺わせてください')}
 <div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>AIに任せる最初の1つを、一緒に決めます。日時を選んで、お名前・メール・会社名をご入力ください。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_KEIEI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
-<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{KEIEI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
+<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{KEIEI_MAIL}" data-ai-mail>info@exnet.biz</a><span class="pc"> ／ </span><br class="sp"><span style="white-space:nowrap">03-6262-1694</span></p>
 </div></section>
 '''
 KEIEI_JS = ("<script>(function(){[['[data-ai-mail]','ai_contact_mail'],['[data-ai-book]','ai_tanaoroshi_click']].forEach(function(x){document.querySelectorAll(x[0]).forEach(function(a){"
