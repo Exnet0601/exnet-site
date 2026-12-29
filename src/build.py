@@ -54,7 +54,7 @@ def rel_cols(fnames, h2=True):
 def btn(label, href, kind='primary', extra=''): return f'<a class="ex-btn ex-btn--{kind} {extra}" href="{href}">{label}<span class="ex-arrow">→</span></a>'
 
 # 2本柱をそのまま並べる（12-29 代表）。料金と契約はマーケティング支援だけのものなので、ナビには出さず、マーケティング支援のページ・トップの会社情報・フッターから入る
-NAV = [('ai', 'AI導入支援', 'ai/'), ('service', 'マーケティング支援', 'service.html'), ('case', '事例', 'case.html'),
+NAV = [('ai', 'AI経営改善', 'ai/'), ('service', 'マーケティング支援', 'service.html'), ('case', '事例', 'case.html'),
        ('approach', '考え方', 'approach.html'), ('company', '会社情報', 'company.html')]
 UTIL = [('コラム', 'column.html'), ('お知らせ', 'company.html#news'), ('代表メッセージ', 'message.html')]
 
@@ -102,7 +102,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div class="foot__in">
 <div><div class="foot__logo">{logo("lg-f")}</div><p class="foot__addr">株式会社エクスネット<br>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX<br>03-6262-1694</p></div>
 <div class="foot__map">
-<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
+<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
@@ -479,10 +479,10 @@ top = f'''
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>サービス</h2><p><span>AIの導入と、</span><span>マーケティング。</span><span>2つのご支援を</span><span>行っています。</span></p></div>
+<div class="ex-heading"><h2>サービス</h2><p><span>AI経営改善と、</span><span>マーケティング。</span><span>2つのご支援を</span><span>行っています。</span></p></div>
 <div class="panels">
-<a class="ex-panel" href="ai/"><div class="ex-panel__head"><h3>AI導入支援</h3>{circle()}</div>
-<dl><dt>ご相談の例</dt><dd>AIを使いたいが、何から始めればいいか決まらない</dd><dt>ご支援</dt><dd>AIに任せる仕事を一緒に決め、社内で使われ続けるところまでお手伝いします</dd></dl></a>
+<a class="ex-panel" href="ai/"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
+<dl><dt>ご相談の例</dt><dd>毎月の決まった仕事に、社長や社員の時間が取られている</dd><dt>ご支援</dt><dd>仕事の中身を一緒に見直し、AIに任せるものを決めて、社内で使われ続けるところまでお手伝いします</dd></dl></a>
 <a class="ex-panel" href="service.html"><div class="ex-panel__head"><h3>マーケティング支援</h3>{circle()}</div>
 <dl><dt>ご相談の例</dt><dd>面談はあるのに、決まる件数が安定しない</dd><dt>ご支援</dt><dd>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</dd></dl></a>
 </div>
@@ -801,14 +801,14 @@ ai_faq = [
  ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、最初の1つをつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
 ]
 ai = f'''
-<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
+<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
 <div class="fv4 ai-top__fv wrap wrap--fv">
 <div class="ai-top__media">
 <div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
 <div class="ai-video"><video autoplay muted loop playsinline controls preload="auto" poster="{_v0[3]}" width="1280" height="720" data-ai-video><source src="{_v0[2]}" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
 <p class="ai-top__cap" data-ai-cap>{_v0[4]}</p></div>
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
-<p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
+<p class="fv4__name">株式会社エクスネット　AI経営改善</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
 <p class="fv4__lead">経理の下書きや面談の記録など、毎週くり返す仕事から<br class="pc">1つを選び、使われるまでつくります。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料の棚卸し30分を申し込む<span class="ex-arrow">→</span></a></div>
@@ -876,7 +876,7 @@ ai = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 {rule('エクスネットについて')}
-<p class="lead-c">マーケティングの伴走支援と、AIの導入支援を行っています。</p>
+<p class="lead-c">AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。</p>
 <div class="rows rows--grid">
 <a class="ex-row" href="index.html"><span>トップページ<small>面談で決まる件数から見直す、マーケティングの伴走支援</small></span>{circle()}</a><a class="ex-row" href="company.html"><span>会社情報<small>会社概要・沿革・代表</small></span>{circle()}</a>
 <a class="ex-row" href="message.html"><span>代表メッセージ<small>代表取締役 猪飼 智弘</small></span>{circle()}</a><a class="ex-row" href="column.html"><span>コラム<small>面談と記録の話</small></span>{circle()}</a>
@@ -993,7 +993,7 @@ DESC['ai/shindan.html'] = '経理のAI簡易診断の結果です。AIに任せ�
 SD_WEB_BOOK = SD_BOOK_URL + '?utm_source=keiri_shindan&utm_medium=referral'
 shindan = f'''
 <section class="sec bg-alt sd-head"><div class="wrap wrap--article">
-<p class="sd-brand">株式会社エクスネット　AIの導入支援</p>
+<p class="sd-brand">株式会社エクスネット　AI経営改善</p>
 <h1 class="sd-title">経理のAI簡易診断の結果</h1>
 <details class="sd-edit" data-sd="edit"><summary>答えを選び直す</summary>
 <form data-sd-form>{''.join(f'<label class="ex-field" for="sd-{k}">{q}<select id="sd-{k}" name="{k}" required><option value="">選んでください</option>' + ''.join(f'<option value="{i}">{o}</option>' for i, o in enumerate(opts, 1)) + '</select></label>' for k, q, opts in SD_QS)}
@@ -1839,7 +1839,7 @@ doc('dx.html', 'DX戦略', dx, 'company')
 notfound = f"""
 {phead([('ホーム', 'index.html'), ('ページが見つかりません', None)], 'NOT FOUND', 'ページが見つかりません', 'お探しのページは、移動したか削除された可能性があります。サイトを新しくしたため、以前のURLが変わっています。', False)}
 <section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading">
-<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
+<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="ai/">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
 </div></section>
 """
 doc('404.html', 'ページが見つかりません', notfound)
@@ -2082,7 +2082,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'マーケティング�
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
               'column-ad-fee.html': 'コラム：広告代理店の手数料と成果報酬の違い', 'column-lost-deals.html': 'コラム：決まらなかったお客様へのご連絡', 'column-platform-risk.html': 'コラム：広告やLINEが止まったときの備え', 'column-outsourcing.html': 'コラム：マーケティングの丸投げがうまくいかない理由',
               'column-no-show.html': 'コラム：予約した面談に来てもらえないとき', 'column-line-consult.html': 'コラム：LINEから個別相談の申し込みが来ないとき', 'column-cost-per-meeting.html': 'コラム：広告を面談1件あたりの広告費で見る',
-              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'dx.html': 'DX戦略', 'ai/': 'AIの導入支援'}
+              'download.html': '資料請求', 'contact.html': '無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'dx.html': 'DX戦略', 'ai/': 'AI経営改善（AIの導入支援）'}
 # 面談で実際に聞かれた質問から足したFAQ（2026-12-08〜）。各ページのFAQと同じ文を llms.txt にも載せる
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE, FAQ_AI_FLOW]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
