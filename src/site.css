@@ -1331,3 +1331,4 @@ main p, main li { text-wrap: pretty; }
 .keiei-own .prose ul { margin: var(--space-16) 0; padding-left: 20px; }
 .keiei-own .prose li { font-size: 16px; line-height: 28px; }
 @media (max-width: 767px) { .keiei-own .prose li { font-size: 14px; line-height: 24.5px; } }
+@media (min-width: 768px) { .pc-line { display: inline-block; } }  /* PCだけ、この言葉の前で改行する */

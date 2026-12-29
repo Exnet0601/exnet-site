@@ -967,7 +967,7 @@ keiei = f'''
 <p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
 <div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
 <thead><tr><th></th><th>AIの導入</th><th>AI経営改善</th></tr></thead><tbody>
-<tr><th>目的</th><td>作業を早く終わらせる</td><td>経営者の時間をつくり、<span style="display:inline-block">売上や利益の改善につなげる</span></td></tr>
+<tr><th>目的</th><td>作業を早く終わらせる</td><td>経営者の時間をつくり、<span class="pc-line">売上や利益の改善につなげる</span></td></tr>
 <tr><th>最初に見るもの</th><td>AIに任せたい作業</td><td>1週間の仕事の全体</td></tr>
 <tr><th>最後に決めること</th><td>AIの使い方と、社内の担当</td><td>空いた時間を、何に使うか</td></tr>
 </tbody></table></div>
