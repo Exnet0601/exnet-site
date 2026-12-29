@@ -422,17 +422,7 @@ top = f'''
 <div class="fv__band-low"></div>
 </section>
 
-<section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>代表メッセージ</h2></div>
-<div class="top-msg">
-<div class="top-msg__who"><img src="ikai.webp" alt="" width="200" height="200"><p>代表取締役<b>猪飼 智弘</b></p></div>
-<div><p class="top-msg__lead">経営者の方に、<wbr>本当に必要な仕事へ<wbr>集中できる時間を<wbr>取り戻して<wbr>いただきたいと<wbr>考えています。</p>
-<p class="top-msg__body">その時間を経営者の方に取り戻していただくことが、私がこの仕事を続けている理由です。そのために弊社では、すでにある商談からのご成約を増やすご支援と、日々の作業をAIに任せる仕組みづくりを行っています。</p></div>
-</div>
-<div class="btn-row">{btn('代表メッセージを読む', 'message.html', 'secondary', 'ex-btn--section')}</div>
-</div></section>
-
-<section class="sec--lg bg-alt"><div class="wrap">
+<section class="sec--lg"><div class="wrap">
 <div class="ex-heading"><h2>考え方</h2><p><span>お客様とご一緒するうえで、</span><span>弊社が決めていることです。</span></p></div>
 <div class="features">
 {top_feature('01', '最終の決定は<br>お客様にお願いする')}
@@ -442,6 +432,13 @@ top = f'''
 <div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
+<section class="sec bg-alt"><div class="wrap">
+<div class="ex-heading"><h2>お取引のご案内</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報を</span><span>まとめています。</span></p></div>
+<div class="rows rows--grid">
+{top_row('会社概要', 'company.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('料金と契約', 'price.html')}{top_row('DX戦略', 'dx.html')}
+</div></div></section>
+
 <section class="sec"><div class="wrap">
 <div class="ex-heading"><h2>新着情報</h2></div>
 {top_news()}
@@ -449,11 +446,14 @@ top = f'''
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>お取引のご案内</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報を</span><span>まとめています。</span></p></div>
-<div class="rows rows--grid">
-{top_row('会社概要', 'company.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
-{top_row('料金と契約', 'price.html')}{top_row('DX戦略', 'dx.html')}
-</div></div></section>
+<div class="ex-heading"><h2>代表メッセージ</h2></div>
+<div class="top-msg">
+<div class="top-msg__who"><img src="ikai.webp" alt="" width="200" height="200"><p>代表取締役<b>猪飼 智弘</b></p></div>
+<div><p class="top-msg__lead">経営者の方に、<wbr>本当に必要な仕事へ<wbr>集中できる時間を<wbr>取り戻して<wbr>いただきたいと<wbr>考えています。</p>
+<p class="top-msg__body">その時間を経営者の方に取り戻していただくことが、私がこの仕事を続けている理由です。そのために弊社では、すでにある商談からのご成約を増やすご支援と、日々の作業をAIに任せる仕組みづくりを行っています。</p></div>
+</div>
+<div class="btn-row">{btn('代表メッセージを読む', 'message.html', 'secondary', 'ex-btn--section')}</div>
+</div></section>
 '''
 doc('index.html', '', top)
 
