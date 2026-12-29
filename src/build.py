@@ -61,6 +61,9 @@ UTIL = [('コラム', 'column.html'), ('お知らせ', 'company.html#news'), ('�
 def header(cur):
     cta = '<a class="ex-btn ex-btn--secondary ex-btn--header" href="download.html">資料請求</a><a class="ex-btn ex-btn--primary ex-btn--header" href="contact.html">無料相談</a>'
     mcta = '<a href="download.html">資料請求</a><a href="contact.html">無料相談（オンライン45分）</a>'
+    if cur in ('top', 'company'):   # 会社全体のページは、2つの相談の窓口が並ぶ下の帯へ送る
+        cta = cta.replace('contact.html', '#inquiry')
+        mcta = '<a href="download.html">資料請求</a><a href="#inquiry">無料相談（オンライン45分）</a>'
     if cur == 'ai':   # 資料請求と無料相談（45分）はマーケティング支援のものなので、AI導入支援のページではAI経営改善の無料相談（45分）の申し込みだけにする
         cta = f'<a class="ex-btn ex-btn--primary ex-btn--header" href="{AI_BOOK}" data-ai-book>AI経営改善の相談</a>'
         mcta = f'<a href="{AI_BOOK}" data-ai-book>AI経営改善の無料相談（オンライン45分）</a>'
@@ -104,7 +107,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div class="foot__map">
 <div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai-keiei.html">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
-<div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
+<div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="ai-keiei.html#contact">AI経営改善の無料相談</a></li><li><a class="ex-ul" href="contact.html">マーケティングの無料相談</a></li></ul></div>
 </div></div>
 <div class="foot__legal"><span class="foot__links"><a class="ex-ul" href="privacy.html">プライバシーポリシー</a><a class="ex-ul" href="security.html">情報セキュリティ基本方針</a></span><span>© Exnet Co., Ltd.</span></div>
 </div></footer>'''
@@ -113,6 +116,7 @@ MENU_JS = '''<script>
 (function(){var m=document.getElementById('mmenu'),o=document.getElementById('menu-open'),c=document.getElementById('menu-close');
 if(!m||!o)return;function s(v){m.hidden=!v;o.setAttribute('aria-expanded',v?'true':'false');document.body.style.overflow=v?'hidden':'';if(v)c.focus();else o.focus();}
 o.addEventListener('click',function(){s(true)});c.addEventListener('click',function(){s(false)});
+m.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.getAttribute('href').charAt(0)==='#')s(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)s(false)});})();
 </script>'''
 
@@ -147,7 +151,7 @@ DESC = {
     'mission.html': 'エクスネットが何を大事にし、どう判断する会社か。広告を増やす前にいまある商談から見直す理由と、仕事で守っている4つの価値観をまとめています。',
     'message.html': '株式会社エクスネット代表取締役 猪飼智弘のメッセージです。経営者の方に、本当に必要な仕事へ集中できる時間を取り戻していただきたいと考える理由を、自分の事業での経験からお話しします。',
     'case.html': 'エクスネットのお客様の事例と、弊社自身の取り組みの記録です。経理をAIに任せて減った時間、面談に来てくださった割合やご成約の数などを、実数で掲載しています。',
-    'case-edu.html': '高単価の教育サービスの事例です。6ヶ月のご支援で、予約した面談に来てくださる割合が31.3%から63.2%になり、売上は1,206万円になりました。',
+    'case-edu.html': '高単価の教育サービスの事例です。6ヶ月のご支援で、予約した面談に来てくださる割合が31.3%から63.2%になりました。6ヶ月の売上の合計は1,206万円です。',
     'case-exnet-btob.html': 'エクスネット自身の高単価サービスの数字です。2025年度、1つの商品で面談95件からご成約13件、売上1,602万円になった流れを公開しています。',
     'case-exnet-form-dm.html': 'エクスネット自身の営業の記録です。843通の問い合わせフォーム営業から、面談11件・ご成約2件につながった流れと数字を公開しています。',
     'download.html': 'エクスネットのサービス資料のご請求ページです。マーケティング支援の進め方と、料金・契約の条件を図解入りの1冊にまとめたPDFを、メールですぐにご案内します。',
@@ -244,7 +248,7 @@ TITLES = {
     'course.html': '講座・スクールの販売導線を、個別相談の成約率から見直すマーケティング支援',
     'price.html': 'マーケティング支援の料金と契約｜月額と成果報酬',
     'approach.html': '考え方｜高単価の商品・サービスは、広告より先に個別相談・商談から',
-    'case.html': '事例｜高単価の商品・サービスで、面談と成約が増えた記録',
+    'case.html': '事例｜経理のAI化と、面談・ご成約の数字の記録',
     'case-edu.html': '面談に来てくださる割合が倍に｜高単価の教育サービスの事例',
     'case-exnet-btob.html': '面談95件からご成約13件・売上1,602万円｜高単価サービスの事例',
     'case-exnet-form-dm.html': '問い合わせフォーム営業の効果｜843通から面談11件・ご成約2件',
@@ -272,7 +276,7 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
     elif simple:   # 診断の結果（/ai/shindan.html）：ヘッダーはロゴだけ、下は通常のフッター（会社の住所とサイトマップ）
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{extra_js}'
     else:
-        inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{TOP_CTA if fname == 'index.html' else foot_cta(fcta_skip)}\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
+        inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{TOP_CTA if fname == 'index.html' else TOP_CTA.replace('utm_source=exnet_top', 'utm_source=exnet_company') if cur == 'company' else foot_cta(fcta_skip)}\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
     if fname == 'index.html' and os.environ.get('SITE_ARTIFACT'):   # Artifact 公開用：doctype などは公開時に付く
         html = head + '\n' + inner
     else:
@@ -362,7 +366,7 @@ def case_cards(tag, n=4):
         ('column-keiri-ai.html', fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '毎月の経理に、代表が使う時間', ('以前', 'いま')), 'AI経営改善', own,
          '毎月の経理をAIに任せ、代表が使う時間がまる1日から約10分に', '時点：2026年12月（時間は代表の申告）<br>代表の作業：ログインと、試算表の確認'),
         # トップは月間ROASを見せる（12-29 代表の指示）。面談に来てくださる割合は、事例一覧と事例のページに載せる
-        ('case-edu.html', fig_change('90', '466', '%', '月間ROAS（広告費に対する売上）'), 'マーケティング', 'お客様の事例',
+        ('case-edu.html', fig_change('90', '466', '%', '月間ROAS（広告費に対する売上）', ('開始時', '最も高かった月')), 'マーケティング', 'お客様の事例',
          '高単価BtoC教育サービスで、<span style="white-space:nowrap">月間ROASを</span>90%から466%まで大幅改善', '期間：6ヶ月<br>面談に来てくださる割合：31.3%から63.2%に') if n == 3 else
         ('case-edu.html', fig_change('31.3', '63.2', '%', '予約した面談に、来てくださった割合'), 'マーケティング', 'お客様の事例',
          '高単価の教育サービスで、面談に来てくださる割合が31.3%から63.2%に', '期間：6ヶ月<br>売上：1,206万円（ご成約17件）'),
@@ -387,6 +391,7 @@ def dlbar():
             '<a class="ex-btn ex-btn--primary" href="download.html">資料をダウンロード<span class="ex-arrow">→</span></a></div>')
 
 REP_BIO = '''<ul>
+<li>自社の経理や記録の作業をAIに任せた経験をもとに、中小企業のAI経営改善を支援</li>
 <li>講座・スクール、コンサルティング、士業など、面談で高単価の商品・サービスを販売する事業者を、集客から成約まで伴走支援</li>
 <li>自社講座の販売、パートナーと物販講座の集客と運営に携わる</li>
 <li>2011年、名古屋でウェブ制作会社として株式会社エクスネットを創業</li>
@@ -493,6 +498,7 @@ top = f'''
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>事例</h2><p><span>お客様の事例と、</span><span>弊社自身の</span><span>取り組みの記録です。</span></p></div>
 <div class="cards mt-64 top-cases">{case_cards("h3", 3)}</div>
+<p class="note mt-40">数字は各事例の実績で、同じ成果をお約束するものではありません。</p>
 <div class="btn-row">{btn('事例一覧', 'case.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
@@ -527,7 +533,7 @@ top = f'''
 {top_row('DX戦略', 'dx.html')}{top_row('お知らせ', 'company.html#news')}
 </div></div></section>
 '''
-doc('index.html', '', top)
+doc('index.html', '', top, 'top')
 
 # ====================================================================
 # サービス
@@ -540,7 +546,7 @@ steps = [('01', 'ご商談の改善', 'すでにあるご面談の成約率を�
 FAQ_BTOC = ('お客様が個人の方（BtoC）の事業でも、頼めますか。', 'はい。<a href="case-edu.html">事例</a>でご紹介している高単価の教育サービスも、個人のお客様向けの事業です。御社のお客様が法人か個人かより、面談で販売する高単価の商品・サービスかどうかを見ています。')
 svc_faq = [
  ('依頼してから始めるまで、どのくらいかかりますか。', 'ご契約後、最初の2週間でご商談の確認と設計を行い、1ヶ月目から実施します。LPやUTAGEを新しく作る場合は、その制作期間が加わります。'),
- ('最初の2週間で、何をもらえますか。', '3つあります。現在のご商談（録画・トークスクリプト・資料のいずれか）を拝見してお渡しする、改善点3つまでの書面。受け皿（LINE登録など）の設計。そして、成果報酬の対象になる経路（弊社が担当する経路）と直近3ヶ月の数字を、一緒に確かめた記録です。'),
+ ('最初の2週間で、何をもらえますか。', '3つあります。現在のご商談（録画・トークスクリプト・資料のいずれか）を拝見してお渡しする、改善点3つまでの書面。受け皿（LINE登録など）の設計。そして、ご契約の前に書面で決めた成果報酬の対象になる経路（弊社が担当する経路）と、直近3ヶ月の数字を、改めて一緒に確かめた記録です。'),
  ('毎週の報告では、何を教えてもらえますか。', '毎週15分、オンラインでお会いして、仮説、試したこと、数字、分かったこと、次にやること、お約束の状況の6つをお伝えします。月末には代表の猪飼から30分、今月分かったこと、来月の最優先、続ける・変えるの判断をお伝えします。'),
  ('約束したことが間に合わないときは、どうなりますか。', '弊社がお約束したことは、期限と状況を毎週の報告に書きます。間に合わない・できないと分かった場合は、その時点でお知らせします。'),
  ('広告の予算が少なくても、引き受けてもらえますか。', 'はい。弊社はまず、すでにあるご商談の改善から入ります。広告を使わずに始める「ご商談から」の範囲もご用意しています。'),
@@ -793,7 +799,7 @@ ai_examples = [   # 最初に任せる仕事の例。id は外からのリンク
 ai_steps = [
  ('01', '無料相談<span data-ai-min>（45分）</span>', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
  ('02', '最初の1つをつくる', 'AIが毎日こなせる形に', '決めた仕事を、AIが毎日こなせる形につくります。AIが作るのは下書きまでで、送るかどうか、決めるかどうかは人が行います。'),
- ('03', '30日、一緒に直す', '使われ続けるところまで', '動き始めてから30日は、実際の使われ方を見ながら一緒に直します。次に何を任せるかは、最初の仕事で残った記録を見て決めます。'),
+ ('03', '30日、一緒に直す', '使われ続けるところまで', '動き始めてから30日は、実際の使われ方を見ながら一緒に直します。30日後にお打ち合わせ（30分）をして、空いた時間の使い道と、次に任せる仕事を決めます。'),
 ]
 # 交流会で実際に聞かれた質問から足したFAQ（12/8 の交流会で「どうやって提供されるのか」と聞かれた。LLMS_FAQ にも載せる）
 FAQ_AI_FLOW = ('AIの導入は、どんな形で進みますか。', '最初に無料相談<span data-ai-min>（45分）</span>で、御社の1週間の仕事を一緒に書き出して、AIに最初に任せる仕事を1つに決めます。つくったあとの30日は、使われ方を見ながら一緒に直します。次に何を任せるかは、最初の1つが残した記録を見て一緒に考えます。')
@@ -1201,7 +1207,7 @@ sheet = f'''
 </div>
 </div></section>
 
-<section class="sec bg-alt" id="result" data-sheet-result hidden><div class="wrap wrap--article">
+<section class="sec bg-alt" id="result" data-sheet-result data-clarity-mask="true" hidden><div class="wrap wrap--article">
 <h2 class="sheet__h">結果</h2>
 <div class="sheet-loss mt-24">
 <div class="sheet-loss__box"><p class="sheet-loss__label">面談に至らなかった予約</p><p class="sheet-loss__num"><b data-r="noshow"></b>件</p><p class="sheet-loss__w">1件あたり <b data-r="perMeet"></b> の売上機会</p></div>
@@ -1319,6 +1325,7 @@ price = f'''
 <thead><tr><th></th><th>伴走型</th><th>伴走＋実務型</th></tr></thead><tbody>
 <tr><th>月額（税込）</th><td class="num">44,000円</td><td class="num">99,000円</td></tr>
 <tr><th>日々の実務をするのは</th><td>御社のご担当者様</td><td>弊社の実務担当者</td></tr>
+<tr><th>弊社が行う作業の目安</th><td>月4時間まで</td><td>月約15時間まで</td></tr>
 <tr><th>原稿</th><td>最初の2ヶ月は弊社が用意し、3ヶ月目からは御社の原稿を添削</td><td>弊社が作成</td></tr>
 <tr><th>広告の運用</th><td>御社が運用し、弊社が設計と数字の判断</td><td>弊社が運用（別料金なし）</td></tr>
 <tr><th>公式LINEで面談につなぐ仕組み</th><td>含みます</td><td>含みます</td></tr>
@@ -1410,7 +1417,7 @@ approach = f'''
 <div class="prose"><p>最初の2週間で、現在のご商談（録画・トークスクリプト・資料のいずれか）を拝見し、改善点を3つまで書面でお渡しします。リードを増やさずに売上を変えられる余地が、まずそこにあることが多いからです。</p></div>
 {more('サービスの進め方を見る', 'service.html#flow')}</div></div>
 <div class="feat feat--rev"><div class="feat__media">{fig_fee()}</div><div>{numh('02', '特長②', '増えた売上からだけ、<br>成果報酬をいただく', 'h2')}
-<div class="prose"><p>広告運用の対価を「広告費の◯%」でいただく形にすると、運用する側は「広告費を上げてください」としか言えなくなります。月額のほかは、弊社が担当した経路から増えた売上の一部だけをいただきます。御社だけがリスクを負う形にはしたくないと考えているためです。</p>
+<div class="prose"><p>広告運用の対価を「広告費の◯%」でいただく形にすると、運用する側は「広告費を上げてください」と言いやすくなります。月額のほかは、弊社が担当した経路から増えた売上の一部だけをいただきます。御社だけがリスクを負う形にはしたくないと考えているためです。</p>
 <p>一方で、完全な成果報酬にはしていません。そうすると、最短で数字が出る施策しか打てなくなり、リストの育成のように時間のかかる打ち手が後回しになるためです。月額の運用費は、その時間のかかる仕事にも取り組むためのものです。</p></div>
 {more('マーケティング支援の料金と契約', 'price.html')}</div></div>
 <div class="feat"><div class="feat__media">{fig_record()}</div><div>{numh('03', '特長③', 'やり方が御社に残る', 'h2')}
@@ -1736,6 +1743,7 @@ contact = f'''<div class="lp">
 <ul class="list-dash"><li>0〜10分：予約・面談・ご成約の数字を一緒に確かめます</li><li>10〜30分：取りこぼしの多い段階の中身を見ます（予約後の連絡文、面談の流れなど）</li><li>30〜40分：最初に試すことを1つと、来月の数え方を決めます</li><li>40〜45分：弊社の支援が合うかどうかをお伝えします</li></ul>
 <p class="note">数字は、<a class="ex-ul" href="sheet.html">商談歩留まり試算ツール</a>で先に出しておくこともできます。</p>
 <p class="note">事前にご用意いただけると助かるもの：直近のご商談の録画、トークスクリプト、提案資料のいずれか1つ。なくてもご相談いただけます。</p>
+<p class="note">ご相談は、記録のために録画させていただくことがあります。差し支える場合は、当日お申し付けください。</p>
 <h2>別の窓口</h2><p style="margin-top:var(--space-8)">まずは資料で確かめたい方は</p>{more('資料請求へ', 'download.html')}
 <p style="margin-top:var(--space-24)">AIに任せる最初の仕事を決めたい方は</p>{more('AI経営改善の無料相談へ', 'ai-keiei.html#contact')}
 <p class="note">その他のお問い合わせ（取材・協業など）：<a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></p>
@@ -1766,7 +1774,7 @@ contact2 = contact[:-len("</div>")] + f'''<div class="book" data-book>
 </div></div>'''
 BOOK2_JS = open(os.path.join(os.path.dirname(__file__), 'book2.js')).read().replace('%SRC%', BOOK_SRC)
 FROM_SHEET_JS = '<script>(function(){if(!/[?&]from=sheet\\b/.test(location.search))return;var t=document.getElementById("b-topic"),n=document.querySelector("[data-from-sheet]");if(t)t.value="商談で決まる件数";if(n)n.hidden=false;})();</script>'
-doc('contact.html', '無料相談', contact2, lp=True, extra_js=BOOK2_JS + FROM_SHEET_JS)
+doc('contact.html', 'マーケティングの無料相談（オンライン45分）', contact2, lp=True, extra_js=BOOK2_JS + FROM_SHEET_JS)
 
 def thanks(fname, h1, body, links, skip):
     b = f'''{phead([('ホーム', 'index.html'), (h1, None)], 'THANK YOU', h1, body, False)}
@@ -1805,11 +1813,12 @@ thanks('thanks-contact.html', 'お申し込みありがとうございます', '
 POLICY = [
  ('1. 基本方針', ['株式会社エクスネット（以下「当社」）は、お客様からお預かりする個人情報の大切さを認識し、個人情報の保護に関する法律その他の法令を守り、以下の方針にもとづいて適切に取り扱います。'], None),
  ('2. 取得する個人情報', ['当社は、次の場面で、必要な範囲の個人情報を取得します。'],
-  ['資料請求・無料相談のお申し込み：お名前、メールアドレス、電話番号、会社名、商品・サービスの単価、集客の経路、ご相談の内容など',
+  ['資料請求・無料相談のお申し込み：お名前、メールアドレス、電話番号、会社名、商品・サービスの単価、ご相談の内容、オンライン相談の録画と文字起こしなど',
+   '経理のAI簡易診断のお申し込み：お名前、メールアドレス、診断の質問へのご回答',
    'ご契約とご支援：ご担当者様の連絡先、請求に必要な情報、ご提供いただく商談の録画・トークスクリプト・資料、面談数・成約数などの数字',
    'お問い合わせ：お名前、ご連絡先、お問い合わせの内容']),
  ('3. 利用目的', ['取得した個人情報は、次の目的の範囲で利用します。'],
-  ['資料の送付、無料相談の日程調整と実施','ご契約にもとづく支援の提供、毎週の報告、月末のレビュー','料金のご請求と決済','お問い合わせへの回答','サービスやお知らせのご案内（ご不要の場合は、いつでも停止できます）','サービスの改善のための分析（個人を特定しない形で行います）']),
+  ['資料の送付、無料相談の日程調整と実施','ご契約にもとづく支援の提供、毎週の報告、月末のレビュー','料金のご請求と決済','お問い合わせへの回答','サービスやお知らせのご案内（ご不要の場合は、いつでも停止できます）','サービスの改善のための分析と、集計した結果の公表（個人や会社を特定しない形で行います）']),
  ('4. 第三者への提供', ['当社は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。'],
   ['法令にもとづく場合','人の生命、身体または財産の保護のために必要で、ご本人の同意を得ることが難しい場合','国の機関などが法令の定める事務を行うことに協力する必要がある場合']),
  ('5. 業務の委託', ['当社は、利用目的の達成に必要な範囲で、個人情報の取り扱いを外部に委託することがあります（例：フォームとメール配信のシステム、決済、打ち合わせの記録の整理や文章の下書きに使うAIのサービス、支援の実務を担う業務委託先）。委託先は、個人情報を適切に扱えることを確かめたうえで選び、必要な監督を行います。'], None),
@@ -1941,7 +1950,7 @@ open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head><base href="/"
 # ====================================================================
 AUTHOR_BOX = (f'<div class="col-author"><img src="ikai.webp" alt="猪飼 智弘" width="88" height="88" loading="lazy">'
               '<div><span class="col-author__label">この記事を書いた人</span><b>猪飼 智弘</b><span class="col-author__role">株式会社エクスネット 代表取締役／商談の伴走者</span>'
-              '<p>2011年に名古屋で創業。自社でも講座の販売や広告の運用を続けながら、面談で販売する高単価の商品・サービスの売上を、商談と導線から伸ばす伴走支援をしています。</p>'
+              '<p>2011年に名古屋で創業。自社で講座の販売や広告の運用をしてきた経験をもとに、面談で販売する高単価の商品・サービスの売上を、商談と導線から伸ばす伴走支援をしています。</p>'
               f'{more("代表メッセージ", "message.html")}</div></div>')
 
 # ---------- コラムの写真・図解（素材は一次情報だけ。from に何をもとにしたかを書く） ----------
@@ -2182,7 +2191,7 @@ open(os.path.join(OUT, 'llms.txt'), 'w').write(
     '- 以前の講座の販売ページや外部の紹介記事には、古い所在地の書き方や古い電話番号が残っていることがあります。正しい所在地は東京都千代田区麹町1-4-4 ZENITAKA ANNEX（階数の表記はありません）、電話は03-6262-1694です。\n'
     '- 自社で講座を作って売ってきた経験が、いまの支援の土台です。集客の入口を広告に頼ったときの危うさも、この時期に経験しました。\n\n'
     '## エクスネットが行わないこと\n\n'
-    '- LINE公式アカウントやUTAGEの構築だけを請け負う会社ではありません。構築のみのご依頼は、伴走支援とは別にお見積りします。\n'
+    '- LINE公式アカウントやUTAGEの構築を中心に請け負う会社ではありません。構築だけのご依頼も、伴走支援とは別のお見積りでお受けします。\n'
     '- 広告費の何%という形で報酬をいただくことはしません。\n'
     '- 完全成果報酬の契約はしません。成果報酬は、エクスネットが担当した経路のご成約だけが対象です。\n'
     '- 作業をすべてお預かりする丸投げのご依頼は受けません。やり方が御社に残る形で進めます。\n'
