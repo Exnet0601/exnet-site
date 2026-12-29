@@ -402,7 +402,7 @@ def top_card(c):
     '''カードの画像は、文字だけで組む（アイコンやイラストは使わない）。題名の「｜」の後ろにある「」の言葉を出す。お客様の事例と読み違えられないよう、他社の名前は画像に出さない。'''
     t, _, sub = c['title'].partition('｜')
     q = re.search('「(.+?)」', sub); no = series_no(c)
-    return (f'<a class="top-card" href="{c["fname"]}"><div class="top-card__img" aria-hidden="true"><span class="top-card__no">連載{f" <b>#{no:02d}</b>" if no else ""}</span><p>{q[1] if q else t}</p>{logo("lg-card" + str(TOP_CARDS.index(c)))}</div>'
+    return (f'<a class="top-card" href="{c["fname"]}"><div class="top-card__img" aria-hidden="true"><span class="top-card__no">連載{f" <b>#{no:02d}</b>" if no else ""}</span><p>{q[1] if q else t}</p>{logo("lg-card" + str(TOP_CARDS.index(c)))}{circle()}</div>'
             f'<div class="top-card__body"><div class="top-card__meta"><span class="ex-pill ex-pill--on-navy">{TOP_SERIES}</span><time datetime="{col_day(c)}">{col_day(c).replace("-", ".")}</time></div><h2>{t}</h2></div></a>')
 def top_cols():
     '''コラムの新しい3件（連載は最初の画面のカードに出すので除く）。題名は「｜」の前を見出し、後ろを補足にする。'''
