@@ -954,7 +954,7 @@ keiei = f'''
 <section class="sec" id="own"><div class="wrap">
 {rule('弊社で起きたこと')}
 <div class="feat keiei-own mt-64"><div class="feat__media">{fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '毎月の経理に、代表が使う時間', ('以前', 'いま'))}</div><div>
-<h3>空いた時間で、経営者の交流会に出るようになりました</h3>
+<h3>空いた時間で、経営者との交流に出掛けるようになりました</h3>
 <div class="prose"><p>弊社ではこの1年で、毎月の経理や、打ち合わせの記録の整理をAIに任せられるようになりました。経理で代表が行うのは、ログインと試算表の確認だけです。</p>
 <p>それで時間が空き、2026年から、代表が経営者の交流会に出ています。以前は、やりたくてもできなかったことです。</p></div>
 {more('経理をAIに任せた記録を読む', 'column-keiri-ai.html')}
