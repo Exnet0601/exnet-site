@@ -1213,3 +1213,37 @@ main p, main li { text-wrap: pretty; }
 .sdp-foot .logo { position: absolute; left: 26.7px; top: 14.9px; width: 60px; height: 12.7px; color: inherit; }
 .sdp-foot a { position: absolute; left: 107.7px; }
 .sdp-foot span { position: absolute; right: 14.2px; font-size: 14px; }
+
+/* トップ：代表メッセージ・新着情報 */
+.top-msg { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-60); align-items: start; max-width: var(--container-article); margin: var(--space-64) auto 0; }
+.top-msg__who img { display: block; width: 200px; height: 200px; object-fit: cover; }
+.top-msg__who p { margin: var(--space-16) 0 0; font-size: 12px; line-height: 21px; }
+.top-msg__who b { display: block; color: var(--navy); font-size: 18px; line-height: 31.5px; font-weight: 500; }
+.top-msg__lead { margin: 0; color: var(--navy); font-size: 24px; line-height: 36px; font-weight: 700; word-break: keep-all; }
+.top-msg__body { margin: var(--space-24) 0 0; font-size: 16px; line-height: 32px; word-break: auto-phrase; }
+.top-news { margin-top: var(--space-64); }
+.ex-news.top-news .top-news__cat { flex: none; width: 64px; box-sizing: content-box; margin-left: var(--space-16); padding: var(--space-24) 0; font-size: 12px; line-height: 24px; font-weight: 500; white-space: nowrap; }
+.top-news a { flex: 1; min-width: 0; padding-left: 0; line-height: 28px; word-break: auto-phrase; }
+.top-news__btn { gap: var(--space-24); }
+#inquiry p, .entry p { word-break: auto-phrase; }
+@media (max-width: 1099px) and (min-width: 768px) {   /* タブレット：「マーケティング支援」がカードからはみ出さない */
+  .entry { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); }
+  .entry a { padding: var(--space-20) var(--space-16); }
+  .entry h2 { font-size: 16px; line-height: 28px; }
+  .entry p { font-size: 14px; line-height: 24.5px; }
+  .entry .ex-circle { width: 28px; height: 28px; }
+}
+@media (max-width: 767px) {
+  .top-msg { grid-template-columns: 1fr; gap: var(--space-24); margin-top: var(--space-40); }
+  .top-msg__who { display: flex; align-items: center; gap: var(--space-20); }
+  .top-msg__who img { width: 120px; height: 120px; }
+  .top-msg__who p { margin: 0; }
+  .top-msg__lead { font-size: 20px; line-height: 35px; }
+  .top-msg__body { margin-top: var(--space-16); font-size: 14px; line-height: 24.5px; }
+  .top-news { margin-top: var(--space-40); }
+  .top-news li { display: flex; flex-wrap: wrap; align-items: center; }
+  .ex-news.top-news .top-news__cat { padding: 0; line-height: 21px; }
+  .top-news a { flex: 0 0 100%; }
+  .top-news__btn { flex-direction: column; align-items: center; gap: var(--space-20); }
+}
+@media (max-width: 899px) and (min-width: 768px) { .fv4__title { font-size: 20px; line-height: 35px; padding-inline: var(--space-24); } }   /* 見出しの右端がカードに隠れない */

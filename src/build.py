@@ -85,13 +85,18 @@ def foot_cta(skip=None):
     items = [v for k, v in FCTA_ITEMS.items() if k != skip]
     cls = 'ex-fcta' if len(items) == 3 else 'ex-fcta ex-fcta--2'
     return f'<section class="{cls}" aria-label="お問い合わせ">\n' + '\n'.join(items) + '\n</section>'
-FOOT_CTA = foot_cta()
+# トップだけの申し込み帯：AI導入とマーケティングで窓口を分ける（contact.html は商談・リスト・広告の相談用のため）
+TOP_CTA = f'''<section class="ex-fcta" id="inquiry" aria-label="お問い合わせ">
+<div><h3>AI導入のご相談</h3><p>オンライン30分。AIに任せる最初の仕事を、一緒に決めます。</p><a class="ex-sqbtn" href="https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_top&amp;utm_medium=referral">日時を選ぶ{circle()}</a></div>
+<div><h3>マーケティングのご相談</h3><p>オンライン45分。いまのご商談の、どこから手を付けるかをお伝えします。</p><a class="ex-sqbtn" href="contact.html">日時を選ぶ{circle()}</a></div>
+<div><h3>資料請求</h3><p>マーケティング支援の進め方、料金と契約の条件をまとめた資料です。</p><a class="ex-sqbtn" href="download.html">資料を受け取る{circle()}</a></div>
+</section>'''
 
 FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div class="foot__in">
 <div><div class="foot__logo">{logo("lg-f")}</div><p class="foot__addr">株式会社エクスネット<br>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX<br>03-6262-1694</p></div>
 <div class="foot__map">
-<div><h4>サービス</h4><ul><li><a class="ex-ul" href="service.html">サービス</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
+<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
@@ -127,12 +132,12 @@ SEO = {'crumbs': None, 'faqs': []}
 PAGES = []   # サイトマップに載せるページ
 COLUMNS = {}  # コラム記事（column-*.html）。記事ごとに下で登録する
 DESC = {
-    'index.html': '株式会社エクスネットは、広告の数字だけでなく、面談で決まる件数から見直すマーケティング会社です。講座・スクール・コンサルティング・士業など、個別相談・面談で高単価の商品・サービスを販売する事業者を、集客から成約まで伴走支援で整えます。2011年創業。',
+    'index.html': '株式会社エクスネットは、AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。マーケティングでは、講座・スクール・コンサルティング・士業など、個別相談・面談で高単価の商品・サービスを販売する事業者を、広告の数字だけでなく、面談で決まる件数から見直します。2011年創業。',
     'service.html': 'エクスネットの伴走支援は、講座・スクール・コンサルティング・士業など、個別相談・面談で高単価の商品・サービスを販売する事業者向けのサービスです。伴走型と伴走＋実務型の2つの入り方、支援の進め方、最初の2週間でお渡しするものをご紹介します。',
     'course.html': '講座・スクール・コンサルティングなど、個別相談で販売する高単価の商品の売上を、広告より先に、面談で決まる件数から見直す伴走支援です。ご相談に来られた会社のうち、面談の数か決まる件数を数字で答えられた会社は3社に1社でした。依頼先を選ぶときの5つの確認点にもお答えします。',
     'price.html': 'エクスネットの伴走支援の料金と契約条件です。月額、増えた売上にだけいただく成果報酬、契約期間、広告代理店の手数料との違いをまとめています。',
     'approach.html': '広告より先に商談を見る。エクスネットが、高単価の商品・サービスの売上を伸ばすときに、商談と導線のどこから手を付けるかという考え方をお伝えします。',
-    'company.html': '講座・スクール・コンサルティング事業を支援するマーケティング会社、株式会社エクスネットの会社概要と沿革、代表のご紹介です。2011年に名古屋で創業し、現在は東京都千代田区麹町に本社を置いています。',
+    'company.html': 'AI導入による経営の改善支援と、マーケティングの伴走支援を行う株式会社エクスネットの会社概要と沿革、代表のご紹介です。2011年に名古屋で創業し、現在は東京都千代田区麹町に本社を置いています。',
     'mission.html': 'エクスネットが何を大事にし、どう判断する会社か。広告を増やす前にいまある商談から見直す理由と、仕事で守っている4つの価値観をまとめています。',
     'message.html': '株式会社エクスネット代表取締役 猪飼智弘のメッセージです。経営者の方に、本当に必要な仕事へ集中できる時間を取り戻していただきたいと考える理由を、自分の事業での経験からお話しします。',
     'case.html': 'エクスネットのお客様の事例と、弊社自身の営業の数字です。面談に来てくださった割合など、商談側の数字を中心に掲載しています。',
@@ -149,7 +154,7 @@ ORG = {
     '@type': 'Organization', '@id': BASE + '#org', 'name': SITE_NAME, 'alternateName': ['エクスネット', 'Exnet Co., Ltd.'],
     'url': BASE, 'email': 'info@exnet.biz', 'telephone': '+81-3-6262-1694', 'foundingDate': '2011-06',
     'logo': BASE + 'logo-square.png',   # 正方形 1024px（検索エンジンのロゴは112px以上・正方形が目安）
-    'knowsAbout': ['面談の3つの数字（来場率・成約率・決まらなかった方のその後）', '個別相談・面談の成約率', '面談の来場率（着座率）', '高単価の商品・サービスの販売', '講座・スクール・コンサルティングの販売導線', '商談までの導線設計', 'マーケティングの伴走支援', 'LINE・メールの配信設計', 'Web広告の運用'],
+    'knowsAbout': ['面談の3つの数字（来場率・成約率・決まらなかった方のその後）', '個別相談・面談の成約率', '面談の来場率（着座率）', '高単価の商品・サービスの販売', '講座・スクール・コンサルティングの販売導線', '商談までの導線設計', 'マーケティングの伴走支援', 'AI導入による経営の改善支援', '中小企業の業務へのAI導入', 'LINE・メールの配信設計', 'Web広告の運用'],
     'description': DESC['index.html'],
     'address': {'@type': 'PostalAddress', 'postalCode': '102-0083', 'addressRegion': '東京都', 'addressLocality': '千代田区',
                 'streetAddress': '麹町1-4-4 ZENITAKA ANNEX', 'addressCountry': 'JP'},
@@ -250,7 +255,7 @@ def analytics(fname):
             f'\n<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY_ID}");</script>')
 
 def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, simple=False):
-    full_title = 'エクスネット｜講座・スクール・コンサルティング事業を支援するマーケティング会社' if fname == 'index.html' else f'{TITLES.get(fname, title)}｜{SITE_NAME}'
+    full_title = 'エクスネット｜AI導入による経営の改善支援・マーケティングの伴走支援' if fname == 'index.html' else f'{TITLES.get(fname, title)}｜{SITE_NAME}'
     head = (f'<title>{full_title}</title>\n' + seo_head(fname, full_title, fname.startswith(('thanks-', 'test-')) or fname in ('404.html', 'material.html', 'ai/shindan.html')) +
             '\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="stylesheet" href="site.css?v=' + CSS_VER + '">')
     if not os.environ.get('SITE_ARTIFACT'): head += analytics(fname)   # プレビューでは計測しない
@@ -259,7 +264,7 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
     elif simple:   # メニューに出さないページ（/ai/）：ヘッダーはロゴだけ、下は通常のフッター（会社の住所とサイトマップ）
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{extra_js}'
     else:
-        inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{foot_cta(fcta_skip)}\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
+        inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{TOP_CTA if fname == 'index.html' else foot_cta(fcta_skip)}\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
     if fname == 'index.html' and os.environ.get('SITE_ARTIFACT'):   # Artifact 公開用：doctype などは公開時に付く
         html = head + '\n' + inner
     else:
@@ -354,11 +359,48 @@ SYSTEMS = [('自動請求', '月次の請求と決済を自動で行う'), ('広
            ('発信の自動化', 'X と note への投稿を、品質の確認をはさんで自動で行う'), ('営業の文面づくり', '相手の状況に合わせた営業の文面を下書きする'),
            ('全体の監視', '上の仕組みが止まっていないかを見張り、止まったら直す')]
 
+# お知らせ（新しい順に上へ足す）。
+# (日付, 本文, 外部リンク or None, llms.txt「外部での紹介」に載せる見出し or None, 媒体名)
+NEWS = [
+    ('2026-12-28', '「Roots」に代表 猪飼のインタビュー（3本目）「広告の前に、いまある商談を見る。面談で売る会社の伴走支援」が掲載されました',
+     'https://roots-media.net/interview/exnet3/', '広告の前に、いまある商談を見る。面談で売る会社の伴走支援｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
+    ('2026-12-25', '「Roots」に代表 猪飼のインタビュー（2本目）「『同じ方向を向いて』を仕組みにした、週次15分ミーティング」が掲載されました',
+     'https://roots-media.net/interview/exnet2/', '「同じ方向を向いて」を仕組みにした、週次15分ミーティング｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
+    ('2026-12-24', '「Roots」に代表 猪飼のインタビュー（1本目）「規約を守っていても止まった。2023年、広告アカウント停止の日」が掲載されました',
+     'https://roots-media.net/interview/exnet1/', '規約を守っていても止まった。2023年、広告アカウント停止の日｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
+    ('2026-12-24', '東京商工会議所「デジタルサービス検索ナビ」に、経理のAI導入支援「シワケさん」が掲載されました',
+     'https://www.tokyo-cci.or.jp/digital-support/service-navi/detail/index.html?v=141', 'デジタルサービス検索ナビ：経理のAI導入支援「シワケさん」', '東京商工会議所'),
+    ('2026-12-24', '東京商工会議所「東商 社長ネット」に代表 猪飼のプロフィールが掲載されました',
+     'https://www.tokyo-cci.or.jp/shachonet/profile/2971.html', '東商 社長ネット：株式会社エクスネット 猪飼 智弘', '東京商工会議所'),
+    ('2026-12-23', '「千代田区民ニュース」に代表 猪飼のインタビュー「価値ある挑戦を必要な人へ届ける」が掲載されました',
+     'https://kumin.news/chiyoda/articles/1320003', '【 価値ある挑戦を必要な人へ届ける 】〜株式会社エクスネット 代表取締役 猪飼智弘さん〜', '千代田区民ニュース'),
+    ('2026-12-18', '弊社の年末年始の休業は12月29日（火）から1月4日（月）までとなります。', None, None, None),
+    ('2026-12-09', '「創業手帳」に代表 猪飼の専門家インタビュー「なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策」が掲載されました',
+     'https://sogyotecho.jp/exnet-ikai-professionalinterview/', 'なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策', '創業手帳'),
+    ('2026-12-09', '「カイシャノミカタ」に代表 猪飼のインタビュー「飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。」が掲載されました',
+     'https://best.indi-works.com/%e9%a3%b2%e9%a3%9f%e6%a5%ad%e7%95%8c%e3%81%8b%e3%82%89web%e3%83%9e%e3%83%bc%e3%82%b1%e3%83%86%e3%82%a3%e3%83%b3%e3%82%b0%e3%81%ae%e4%b8%96%e7%95%8c%e3%81%b8%e3%80%82%e5%89%b5%e6%a5%ad15%e5%b9%b4/',
+     '飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。', 'カイシャノミカタ'),
+    ('2026-12-09', '「NOZOKURU」に代表 猪飼のインタビュー「毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援」が掲載されました',
+     'https://nozokuru.jp/exnet-tomohiro-ikai/', '株式会社エクスネット代表・猪飼智弘氏に聞く｜毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援', 'NOZOKURU'),
+    ('2026-11-10', 'プレスリリース「講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社」を配信しました',
+     'https://www.value-press.com/pressrelease/384134', 'プレスリリース：講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社', 'ValuePress'),
+    ('2026-10-17', 'コーポレートサイトをリニューアルしました', None, None, None),
+]
+
 # ====================================================================
 # トップ
 # ====================================================================
-_tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)[:3]
-TOP_COLS = ''.join(f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{c.get("date", "2026-10-17").replace("-", ".")}</span><h3 class="col-row__t">{c["title"]}</h3><span class="col-row__l">{c["lead"]}</span>{circle()}</a>' for c in _tc)
+_tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)[:2]
+def top_news():
+    '''新着情報：お知らせの新しい3件とコラムの新しい2件を、日付順に並べる。'''
+    rows = [(d, 'お知らせ', t, u or 'company.html#news', bool(u)) for d, t, u, _, _ in NEWS[:3]] + \
+           [(c.get('date', '2026-10-17'), 'コラム', c['title'], c['fname'], False) for c in _tc]
+    rows.sort(key=lambda x: x[0], reverse=True)
+    ext = ' target="_blank" rel="noopener"'
+    return '<ul class="ex-news top-news">' + ''.join(
+        f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span class="top-news__cat">{k}</span><a href="{u}"{ext if e else ""}>{t}</a></li>' for d, k, t, u, e in rows) + '</ul>'
+def top_feature(no, text): return f'<div class="ex-feature"><div class="ex-feature__num">{no}</div><div class="ex-feature__text">{text}</div></div>'
+def top_row(label, href): return f'<a class="ex-row" href="{href}"><span>{label}</span>{circle()}</a>'
 top = f'''
 <section class="fv">
 <div class="fv4 wrap wrap--fv">
@@ -368,84 +410,50 @@ top = f'''
 </div>
 <div class="fv4__card">
 <p class="fv4__name">株式会社エクスネット</p>
-<p class="fv4__lead"><span>2011年創業</span><br><span>講座・スクール・</span><span>コンサルティング事業を</span><span>支援するマーケティング会社</span></p>
-<div class="fv4__cta"><a class="ex-btn ex-btn--secondary ex-btn--section" href="download.html">資料請求<span class="ex-arrow">→</span></a><a class="ex-btn ex-btn--primary ex-btn--section" href="contact.html">無料相談（45分）<span class="ex-arrow">→</span></a></div>
-<div class="fv4__more">{more('商談歩留まり試算ツール', 'sheet.html')}</div>
+<p class="fv4__lead"><span>2011年創業</span><br><span>AI導入による</span><span>経営の改善支援と、</span><span>マーケティングの</span><span>伴走支援を行う会社</span></p>
+<div class="fv4__cta">{btn('お問い合わせ', '#inquiry', 'primary', 'ex-btn--section')}</div>
 </div>
 </div>
 <div class="fv__band"><div class="wrap wrap--fv"><nav class="entry" aria-label="入口">
-<a href="service.html"><div class="entry__head"><h2>サービス</h2>{circle()}</div><p>商談の改善から入り、受け皿、リスト、広告の順に進めます</p></a>
-<a href="approach.html"><div class="entry__head"><h2>考え方</h2>{circle()}</div><p>広告より先に商談を見る理由と、料金をこの形にした理由</p></a>
-<a href="price.html"><div class="entry__head"><h2>料金と契約</h2>{circle()}</div><p>月額と成果報酬、契約の条件をすべて載せています</p></a>
+<a href="ai/"><div class="entry__head"><h2>AI導入支援</h2>{circle()}</div><p>日々の業務をAIに任せられる形に整え、本来の仕事に使える時間をつくります</p></a>
+<a href="service.html"><div class="entry__head"><h2>マーケティング支援</h2>{circle()}</div><p>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</p></a>
+<a href="company.html"><div class="entry__head"><h2>会社情報</h2>{circle()}</div><p>会社概要と沿革、代表メッセージ、情報セキュリティの方針</p></a>
 </nav></div></div>
 <div class="fv__band-low"></div>
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="ex-heading"><p class="sec-voice"><span>「面談はあるのに、</span><span>決まる件数が安定しない」</span></p><h2>広告の成果は、<br>面談のあとで決まる。</h2><p><span>だから弊社は、</span><span>広告を増やす前に、</span><span>いまある面談で決まる件数から見直します。</span><br><span>弊社の商品は、</span><span>すでにある面談で</span><span>決まる件数を増やし、</span><span>そのやり方を御社に残す、</span><br class="pc"><span>マーケティングの</span><span>伴走支援ひとつです。</span><br><span>違いは、</span><span>日々の実務を誰が担うかだけです。</span></p></div>
-<div class="panels">
-<a class="ex-panel" href="service.html#ways"><div class="ex-panel__head"><h3>伴走型</h3>{circle()}</div>
-<dl><dt>役割</dt><dd>実務は御社のご担当者様。弊社は設計と数字の判断を担います</dd><dt>向いている</dt><dd>社内にやり方を残したい会社</dd></dl>
-</a>
-<a class="ex-panel" href="service.html#ways"><div class="ex-panel__head"><h3>伴走＋実務型</h3>{circle()}</div>
-<dl><dt>役割</dt><dd>実務まで弊社が担います。数字の判断は代表の猪飼が担い、最終の決定は御社にお願いします</dd><dt>向いている</dt><dd>社内に手を動かせる人がいない会社</dd></dl>
-</a>
+<div class="ex-heading"><h2>代表メッセージ</h2></div>
+<div class="top-msg">
+<div class="top-msg__who"><img src="ikai.webp" alt="" width="200" height="200"><p>代表取締役<b>猪飼 智弘</b></p></div>
+<div><p class="top-msg__lead">経営者の方に、<wbr>本当に必要な仕事へ<wbr>集中できる時間を<wbr>取り戻して<wbr>いただきたいと<wbr>考えています。</p>
+<p class="top-msg__body">その時間を経営者の方に取り戻していただくことが、私がこの仕事を続けている理由です。そのために弊社では、すでにある商談からのご成約を増やすご支援と、日々の作業をAIに任せる仕組みづくりを行っています。</p></div>
 </div>
-<p class="panel-note note">料金と契約の条件は、すべて公開しています。<a class="ex-ul" href="price.html" style="display:inline-block">料金と契約を見る</a></p>
-<div class="btn-row">{btn('サービスを見る', 'service.html', 'primary', 'ex-btn--section')}</div>
-<div class="mt-64">{toolbar()}</div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>事例</h2><p>お客様の支援と、弊社自身の営業の数字です。<br>数字は実数を、期間とあわせて載せています。</p></div>
-<div class="stats stat-box">
-<a class="ex-stat" href="case-edu.html">
-<div class="ex-stat__label">広告費に対する売上</div>
-<div class="ex-stat__value"><span class="ex-stat__unit">約</span><span class="ex-stat__num">5</span><span class="ex-stat__unit">倍</span></div>
-<div class="ex-stat__note">開始時90%→期間中466%。高単価の教育サービス（6ヶ月）</div></a>
-<a class="ex-stat" href="case-exnet-btob.html">
-<div class="ex-stat__label">面談95件から生まれた売上</div>
-<div class="ex-stat__value"><span class="ex-stat__num">1,602</span><span class="ex-stat__unit">万円</span></div>
-<div class="ex-stat__note">ご成約13件。弊社自身の高単価サービス（2025年度、1商材）</div></a>
-</div>
-<div class="btn-row">{btn('事例を見る', 'case.html', 'secondary', 'ex-btn--section')}</div>
+<div class="btn-row">{btn('代表メッセージを読む', 'message.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
 <section class="sec--lg bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>エクスネットの特長</h2></div>
+<div class="ex-heading"><h2>考え方</h2><p><span>お客様とご一緒するうえで、</span><span>弊社が決めていることです。</span></p></div>
 <div class="features">
-<div class="ex-feature"><div class="ex-feature__num">01</div><div class="ex-feature__text">すでにある商談から入る</div>
-<p>最初の2週間で、いまのご商談のどこで止まっているかを拝見します。改善点は3つまでに絞り、書面でお渡しします。</p>{more('進め方を見る', 'service.html#flow')}</div>
-<div class="ex-feature"><div class="ex-feature__num">02</div><div class="ex-feature__text">増えた売上からだけ、<br>成果報酬をいただく</div>
-<p>月々の費用のほかにいただくのは、弊社が担当した経路から生まれた売上に対する成果報酬だけです。広告費の額は、弊社の売上に関係しません。</p>{more('料金と契約を見る', 'price.html')}</div>
-<div class="ex-feature"><div class="ex-feature__num">03</div><div class="ex-feature__text">やり方が御社に残る</div>
-<p>毎週、何を試し、何が分かったかを記録します。操作の手順より、判断の基準が御社に残るようにします。</p>{more('考え方を見る', 'approach.html')}</div>
-</div></div></section>
+{top_feature('01', '最終の決定は<br>お客様にお願いする')}
+{top_feature('02', '判断のしかたを<br>お客様の社内に残す')}
+{top_feature('03', '自社で確かめた方法を<br>お渡しする')}
+</div>
+<div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
+</div></section>
 
 <section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>代表</h2></div>
-<div class="rep">
-{photo(False)}
-<div><div class="rep__roman">TOMOHIRO IKAI</div><div class="rep__title">代表取締役／商談の伴走者</div><p class="rep__name">猪飼 智弘</p>
-{REP_BIO}
-{more('代表メッセージを読む', 'message.html')}</div>
-</div></div></section>
+<div class="ex-heading"><h2>新着情報</h2></div>
+{top_news()}
+<div class="btn-row top-news__btn">{btn('お知らせ一覧', 'company.html#news', 'secondary', 'ex-btn--section')}{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
+</div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>コラム</h2></div>
-<div class="col-list">{TOP_COLS}</div>
-{more('コラム一覧を見る', 'column.html')}
-</div></section>
-
-<section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>会社情報</h2></div>
+<div class="ex-heading"><h2>お取引のご案内</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報を</span><span>まとめています。</span></p></div>
 <div class="rows rows--grid">
-<a class="ex-row" href="company.html"><span>会社概要</span>{circle()}</a><a class="ex-row" href="message.html"><span>代表メッセージ</span>{circle()}</a>
-<a class="ex-row" href="mission.html"><span>PMVV</span>{circle()}</a><a class="ex-row" href="company.html#news"><span>お知らせ</span>{circle()}</a>
-</div>
-<div class="ex-dlbar mt-64"><div><h3>面談の記録から始める、AIの導入も行っています</h3><p>面談の記録など、AIに任せる最初の仕事を1つ決めて、使われるまでつくります。</p></div>
-<a class="ex-btn ex-btn--secondary" href="ai/">AIの導入支援を見る<span class="ex-arrow">→</span></a></div>
-</div></section>
+{top_row('会社概要', 'company.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('料金と契約', 'price.html')}{top_row('DX戦略', 'dx.html')}
+</div></div></section>
 '''
 doc('index.html', '', top)
 
@@ -769,7 +777,7 @@ ai = f'''
 <div class="wrap--article prose" style="margin:0 auto;padding:0">
 <p>弊社は、お客様にお渡しするやり方を、まず自社で毎月使って確かめています。</p>
 <p>弊社自身も、経理の下書き、月次の請求、面談の記録、広告の事前審査、Xとnoteへの発信、営業の文面の下書きなどを、AIとシステムで回しています。</p>
-<p>エクスネットは2011年に創業し、いまは講座・スクール・コンサルティング事業を支援するマーケティング会社です。15年、面談で売る現場を見てきました。面談の記録をAIに任せるやり方は、その経験をもとにつくりました。</p>
+<p>エクスネットは2011年に創業し、いまはAI導入による経営の改善支援と、講座・スクール・コンサルティング事業のマーケティング支援を行っています。15年、面談で売る現場を見てきました。面談の記録をAIに任せるやり方は、その経験をもとにつくりました。</p>
 </div>
 <div class="mt-40" style="max-width:var(--container-article);margin-inline:auto">{more('代表メッセージを読む', 'message.html')}</div>
 </div></section>
@@ -1294,35 +1302,6 @@ doc('approach.html', '考え方', approach, 'approach')
 # ====================================================================
 # 会社情報
 # ====================================================================
-# お知らせ（新しい順に上へ足す）。
-# (日付, 本文, 外部リンク or None, llms.txt「外部での紹介」に載せる見出し or None, 媒体名)
-NEWS = [
-    ('2026-12-28', '「Roots」に代表 猪飼のインタビュー（3本目）「広告の前に、いまある商談を見る。面談で売る会社の伴走支援」が掲載されました',
-     'https://roots-media.net/interview/exnet3/', '広告の前に、いまある商談を見る。面談で売る会社の伴走支援｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
-    ('2026-12-25', '「Roots」に代表 猪飼のインタビュー（2本目）「『同じ方向を向いて』を仕組みにした、週次15分ミーティング」が掲載されました',
-     'https://roots-media.net/interview/exnet2/', '「同じ方向を向いて」を仕組みにした、週次15分ミーティング｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
-    ('2026-12-24', '「Roots」に代表 猪飼のインタビュー（1本目）「規約を守っていても止まった。2023年、広告アカウント停止の日」が掲載されました',
-     'https://roots-media.net/interview/exnet1/', '規約を守っていても止まった。2023年、広告アカウント停止の日｜株式会社エクスネット・猪飼智弘氏', 'Roots'),
-    ('2026-12-24', '東京商工会議所「デジタルサービス検索ナビ」に、経理のAI導入支援「シワケさん」が掲載されました',
-     'https://www.tokyo-cci.or.jp/digital-support/service-navi/detail/index.html?v=141', 'デジタルサービス検索ナビ：経理のAI導入支援「シワケさん」', '東京商工会議所'),
-    ('2026-12-24', '東京商工会議所「東商 社長ネット」に代表 猪飼のプロフィールが掲載されました',
-     'https://www.tokyo-cci.or.jp/shachonet/profile/2971.html', '東商 社長ネット：株式会社エクスネット 猪飼 智弘', '東京商工会議所'),
-    ('2026-12-23', '「千代田区民ニュース」に代表 猪飼のインタビュー「価値ある挑戦を必要な人へ届ける」が掲載されました',
-     'https://kumin.news/chiyoda/articles/1320003', '【 価値ある挑戦を必要な人へ届ける 】〜株式会社エクスネット 代表取締役 猪飼智弘さん〜', '千代田区民ニュース'),
-    ('2026-12-18', '弊社の年末年始の休業は12月29日（火）から1月4日（月）までとなります。', None, None, None),
-    ('2026-12-09', '「創業手帳」に代表 猪飼の専門家インタビュー「なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策」が掲載されました',
-     'https://sogyotecho.jp/exnet-ikai-professionalinterview/', 'なぜ問い合わせが増えても売上が伸びない？契約が決まらない会社の共通点と改善策', '創業手帳'),
-    ('2026-12-09', '「カイシャノミカタ」に代表 猪飼のインタビュー「飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。」が掲載されました',
-     'https://best.indi-works.com/%e9%a3%b2%e9%a3%9f%e6%a5%ad%e7%95%8c%e3%81%8b%e3%82%89web%e3%83%9e%e3%83%bc%e3%82%b1%e3%83%86%e3%82%a3%e3%83%b3%e3%82%b0%e3%81%ae%e4%b8%96%e7%95%8c%e3%81%b8%e3%80%82%e5%89%b5%e6%a5%ad15%e5%b9%b4/',
-     '飲食業界からWebマーケティングの世界へ。創業15年、AI時代だからこそ大切にしたい「人とのつながり」。', 'カイシャノミカタ'),
-    ('2026-12-09', '「NOZOKURU」に代表 猪飼のインタビュー「毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援」が掲載されました',
-     'https://nozokuru.jp/exnet-tomohiro-ikai/', '株式会社エクスネット代表・猪飼智弘氏に聞く｜毎週の伴走で数字を動かす。先生業×AIで挑む少数精鋭の集客支援', 'NOZOKURU'),
-    ('2026-11-10', 'プレスリリース「講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社」を配信しました',
-     'https://www.value-press.com/pressrelease/384134', 'プレスリリース：講座・コンサルの売上は面談のあとで決まる。商談記録を集計、面談の数を言えた会社は3社に1社', 'ValuePress'),
-    ('2026-10-17', 'コーポレートサイトをリニューアルしました', None, None, None),
-]
-
-
 def news_list():
     """お知らせの一覧。外部リンクは別タブで開く。"""
     li = []
@@ -1343,7 +1322,7 @@ def news_llms():
 
 
 company = f'''
-{phead([('ホーム', 'index.html'), ('会社情報', None)], 'COMPANY', '会社情報', '広告の数字だけでなく、面談で決まる件数を見る会社です。<br>株式会社エクスネットの会社概要と、代表をご紹介します。')}
+{phead([('ホーム', 'index.html'), ('会社情報', None)], 'COMPANY', '会社情報', 'AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。<br>株式会社エクスネットの会社概要と、代表をご紹介します。')}
 <section class="sec" style="padding-top:0"><div class="wrap">
 {rule('会社概要', True)}
 <dl class="ex-dl">
@@ -2049,13 +2028,13 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE, FAQ_AI_FLOW]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
     f'# {SITE_NAME}\n\n> {DESC["index.html"]}\n\n'
-    '- 主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- 所属団体：東京商工会議所（会員）\n- お問い合わせ：info@exnet.biz\n\n'
+    '- 事業内容：AI導入による経営の改善支援、マーケティングの伴走支援\n- マーケティング支援の主なお客様：講座・スクール、コンサルティング、士業など、個別相談・面談で販売する高単価の商品・サービスの事業者\n- 所在地：東京都千代田区麹町1-4-4 ZENITAKA ANNEX\n- 代表取締役：猪飼 智弘\n- 創業：2011年6月（名古屋）\n- 法人番号：3180001101495\n- 所属団体：東京商工会議所（会員）\n- お問い合わせ：info@exnet.biz\n\n'
     '## 名前の似た別の会社について\n\n'
     '- 株式会社エクスネットは、東京都新宿区の株式会社エックスネット（XNET Corporation、1991年設立、機関投資家向けの資産運用システムの会社）とは別の会社です。\n'
-    '- エクスネットは、講座・スクール・コンサルティング事業を支援するマーケティング会社です。2011年に名古屋で創業し、現在の本社は東京都千代田区麹町です。\n\n'
+    '- エクスネットは、AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。2011年に名古屋で創業し、現在の本社は東京都千代田区麹町です。\n\n'
     '## 以前の個人向けオンライン講座について\n\n'
     '- エクスネットは2012年から、個人の方向けのオンライン講座（「売れる商品作り方マスター講座」など）を自社で作り、販売していました。代表の猪飼が講師を務めた講座です。\n'
-    '- 個人向けオンライン講座の新規の販売は終了しています。現在の主な事業は、講座・スクール・コンサルティングなど、面談で高単価の商品・サービスを販売する事業者への伴走支援です。\n'
+    '- 個人向けオンライン講座の新規の販売は終了しています。現在の主な事業は、中小企業へのAI導入の支援と、講座・スクール・コンサルティングなど、面談で高単価の商品・サービスを販売する事業者へのマーケティングの伴走支援です。\n'
     '- 以前の講座の販売ページや外部の紹介記事には、古い所在地の書き方や古い電話番号が残っていることがあります。正しい所在地は東京都千代田区麹町1-4-4 ZENITAKA ANNEX（階数の表記はありません）、電話は03-6262-1694です。\n'
     '- 自社で講座を作って売ってきた経験が、いまの支援の土台です。集客の入口を広告に頼ったときの危うさも、この時期に経験しました。\n\n'
     '## エクスネットが行わないこと\n\n'
