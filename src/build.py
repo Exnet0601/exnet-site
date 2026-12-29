@@ -2189,11 +2189,41 @@ print('built:', sorted(os.listdir(OUT)))
 
 
 # ---------- サイトマップ・robots.txt・llms.txt ----------
+# 固定ページの更新日（サイトマップの lastmod）。文章・タイトル・説明文を変えたページだけ、その日付に直す。
+# ビルドのたびに全ページを今日にすると、検索エンジンが日付を信用しなくなるので自動では入れない。コラムの記事は COLUMNS の updated を使う
+PAGE_UPDATED = {
+    '': '2026-12-30',
+    'ai-keiei.html': '2026-12-29',
+    'ai/': '2026-12-29',
+    'service.html': '2026-12-30',
+    'course.html': '2026-12-29',
+    'price.html': '2026-12-29',
+    'approach.html': '2026-12-29',
+    'three-numbers.html': '2026-12-29',
+    'sheet.html': '2026-12-27',
+    'case.html': '2026-12-29',
+    'case-edu.html': '2026-12-29',
+    'case-exnet-btob.html': '2026-12-29',
+    'case-exnet-form-dm.html': '2026-12-29',
+    'column.html': '2026-12-30',
+    'company.html': '2026-12-29',
+    'message.html': '2026-12-27',
+    'mission.html': '2026-12-30',
+    'dx.html': '2026-12-25',
+    'security.html': '2026-12-27',
+    'contact.html': '2026-12-29',
+    'download.html': '2026-12-29',
+    'privacy.html': '2026-12-29',
+}
+def lastmod(path):
+    if path in COLUMNS: return COLUMNS[path]['updated']
+    d = PAGE_UPDATED[path]   # 固定ページを足したら PAGE_UPDATED にも足す（無いとここで止まる）
+    # トップとコラム一覧は、新しいコラムが載った日も更新日になる
+    return max([d] + [c['date'] for c in COLUMNS.values()]) if path in ('', 'column.html') else d
 today = datetime.date.today().isoformat()
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    # lastmod は日付が分かるコラムだけに付ける（ビルドのたびに全ページを今日にすると、検索エンジンが日付を信用しなくなる）
-    ''.join(f'<url><loc>{u}</loc>' + (f'<lastmod>{COLUMNS[u.replace(BASE, "")]["updated"]}</lastmod>' if u.replace(BASE, "") in COLUMNS else '') + '</url>\n' for u in PAGES) + '</urlset>\n')
+    ''.join(f'<url><loc>{u}</loc><lastmod>{lastmod(u.replace(BASE, ""))}</lastmod></url>\n' for u in PAGES) + '</urlset>\n')
 # 旧サイトのURL → 新しいページへの転送（GitHub Pagesは301を返せないので、正規URL＋即時リフレッシュで代わりにする）
 OLD_URLS = {'company/': 'company.html'}
 for _old, _new in OLD_URLS.items():
