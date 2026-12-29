@@ -390,20 +390,26 @@ NEWS = [
 # ====================================================================
 # トップ
 # ====================================================================
-_tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)[:2]
+_tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)
+TOP_SERIES = '他社事例読み解き'   # 連載。リード文に「シリーズ名」が入っているコラムを連載として分ける
+def top_cols(series):
+    '''コラムの新しい3件。series が True なら連載だけ、False なら連載以外。題名は「｜」の前を見出し、後ろを補足にする。'''
+    out = ''
+    for c in [c for c in _tc if (TOP_SERIES in c['lead']) == series][:3]:
+        t, _, sub = c['title'].partition('｜')
+        out += (f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{c.get("date", "2026-10-17").replace("-", ".")}</span>'
+                f'<h4 class="col-row__t">{t}</h4>' + (f'<span class="col-row__l">{sub}</span>' if sub else '') + f'{circle()}</a>')
+    return f'<div class="col-list">{out}</div>'
 def top_news():
-    '''新着情報：お知らせの新しい3件とコラムの新しい2件を、日付順に並べる。同じ掲載先が続くときは、いちばん新しい1件だけを出す。'''
+    '''お知らせの新しい3件。同じ掲載先が続くときは、いちばん新しい1件だけを出す。'''
     seen, picks = set(), []
     for n in NEWS:
         if n[4] and n[4] in seen: continue
         seen.add(n[4]); picks.append(n)
-    rows = [(d, 'お知らせ', t, u or 'company.html#news', bool(u)) for d, t, u, _, _ in picks[:3]] + \
-           [(c.get('date', '2026-10-17'), 'コラム', c['title'], c['fname'], False) for c in _tc]
-    rows.sort(key=lambda x: x[0], reverse=True)
     ext = ' target="_blank" rel="noopener"'
     return '<ul class="ex-news top-news">' + ''.join(
-        f'<li><time datetime="{d}">{d.replace("-", ".")}</time><span class="top-news__cat">{k}</span><a href="{u}"{ext if e else ""}>{t}</a></li>' for d, k, t, u, e in rows) + '</ul>'
-def top_feature(no, text): return f'<div class="ex-feature"><div class="ex-feature__num">{no}</div><div class="ex-feature__text">{text}</div></div>'
+        f'<li><time datetime="{d}">{d.replace("-", ".")}</time><a href="{u or "company.html#news"}"{ext if u else ""}>{t}</a></li>' for d, t, u, _, _ in picks[:3]) + '</ul>'
+def top_feature(no, text, body): return f'<div class="ex-feature"><div class="ex-feature__num">{no}</div><div class="ex-feature__text">{text}</div><p>{body}</p></div>'
 def top_row(label, href): return f'<a class="ex-row" href="{href}"><span>{label}</span>{circle()}</a>'
 top = f'''
 <section class="fv">
@@ -418,46 +424,65 @@ top = f'''
 <div class="fv4__cta">{btn('お問い合わせ', '#inquiry', 'primary', 'ex-btn--section')}</div>
 </div>
 </div>
-<div class="fv__band"><div class="wrap wrap--fv"><nav class="entry" aria-label="入口">
-<a href="ai/"><div class="entry__head"><h2>AI導入支援</h2>{circle()}</div><p>日々の業務をAIに任せられる形に整え、本来の仕事に使える時間をつくります</p></a>
-<a href="service.html"><div class="entry__head"><h2>マーケティング支援</h2>{circle()}</div><p>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</p></a>
-<a href="company.html"><div class="entry__head"><h2>会社情報</h2>{circle()}</div><p>会社概要と沿革、代表メッセージ、情報セキュリティの方針</p></a>
-</nav></div></div>
-<div class="fv__band-low"></div>
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>新着情報</h2></div>
-{top_news()}
-<div class="btn-row top-news__btn">{btn('お知らせ一覧', 'company.html#news', 'secondary', 'ex-btn--section')}{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
+<div class="ex-heading"><h2>サービス</h2><p><span>AIの導入と、</span><span>マーケティング。</span><span>2つのご支援を</span><span>行っています。</span></p></div>
+<div class="panels">
+<a class="ex-panel" href="ai/"><div class="ex-panel__head"><h3>AI導入支援</h3>{circle()}</div>
+<dl><dt>ご相談の例</dt><dd>AIを使いたいが、何から始めればいいか決まらない</dd><dt>ご支援</dt><dd>AIに任せる仕事を一緒に決め、社内で使われ続けるところまでお手伝いします</dd></dl></a>
+<a class="ex-panel" href="service.html"><div class="ex-panel__head"><h3>マーケティング支援</h3>{circle()}</div>
+<dl><dt>ご相談の例</dt><dd>面談はあるのに、決まる件数が安定しない</dd><dt>ご支援</dt><dd>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</dd></dl></a>
+</div>
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>お取引のご案内</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報を</span><span>まとめています。</span></p></div>
-<div class="rows rows--grid">
-{top_row('会社概要', 'company.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
-{top_row('料金と契約', 'price.html')}{top_row('DX戦略', 'dx.html')}
-</div></div></section>
+<div class="ex-heading"><h2>事例</h2><p><span>マーケティング支援の</span><span>お客様の事例と、</span><span>弊社自身の</span><span>営業の記録です。</span></p></div>
+<div class="stats stat-box">
+<a class="ex-stat" href="case-edu.html">
+<div class="ex-stat__label">予約した面談に、来てくださった割合</div>
+<div class="ex-stat__value"><span class="ex-stat__num">63.2</span><span class="ex-stat__unit">%</span></div>
+<div class="ex-stat__note">開始時は31.3%。お客様の事例：高単価の教育サービス（6ヶ月）</div></a>
+<a class="ex-stat" href="case-exnet-btob.html">
+<div class="ex-stat__label">面談95件から生まれた売上</div>
+<div class="ex-stat__value"><span class="ex-stat__num">1,602</span><span class="ex-stat__unit">万円</span></div>
+<div class="ex-stat__note">ご成約13件。弊社自身の高単価サービス（2025年度、1商材）</div></a>
+</div>
+<div class="btn-row">{btn('事例一覧', 'case.html', 'secondary', 'ex-btn--section')}</div>
+</div></section>
 
 <section class="sec--lg"><div class="wrap">
-<div class="ex-heading"><h2>大切にしていること</h2><p><span>ご支援するときに、</span><span>心がけていることです。</span></p></div>
+<div class="ex-heading"><h2>特長</h2></div>
 <div class="features">
-{top_feature('01', '最終のご判断は<br>お客様にお任せする')}
-{top_feature('02', '進めたやり方を<br>お客様の社内に残す')}
-{top_feature('03', '自社で試した方法を<br>お伝えする')}
+{top_feature('01', 'やり方が、<br>お客様の社内に残る', '何を試し、何が分かったかを記録します。操作の手順だけでなく、判断の基準が残るようにします。')}
+{top_feature('02', '自社で確かめた<br>方法を使う', 'お渡しするやり方は、まず弊社で毎月使って確かめています。AIの活用も同じです。')}
+{top_feature('03', '最後に決めるのは<br>お客様', 'AIに任せるのは下書きまでです。弊社からもご提案しますが、最終のご判断はお客様にお願いしています。')}
 </div>
 <div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>代表メッセージ</h2></div>
-<div class="top-msg">
-<div class="top-msg__who"><img src="ikai.webp" alt="" width="200" height="200"><p>代表取締役<b>猪飼 智弘</b></p></div>
-<div><p class="top-msg__lead">経営者の方に、<wbr>本当に必要な仕事へ<wbr>集中できる時間を<wbr>取り戻して<wbr>いただきたいと<wbr>考えています。</p>
-<p class="top-msg__body">その時間を経営者の方に取り戻していただくことが、私がこの仕事を続けている理由です。そのために弊社では、すでにある商談からのご成約を増やすご支援と、日々の作業をAIに任せる仕組みづくりを行っています。</p></div>
-</div>
-<div class="btn-row">{btn('代表メッセージを読む', 'message.html', 'secondary', 'ex-btn--section')}</div>
+<div class="ex-heading"><h2>コラム</h2><p><span>日々のご支援と、</span><span>自社での取り組みから</span><span>分かったことを</span><span>書いています。</span></p></div>
+<h3 class="top-sub">新着</h3>
+{top_cols(False)}
+<h3 class="top-sub">連載「{TOP_SERIES}」</h3>
+{top_cols(True)}
+<div class="btn-row">{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
+
+<section class="sec"><div class="wrap">
+<div class="ex-heading"><h2>お知らせ</h2></div>
+{top_news()}
+<div class="btn-row">{btn('お知らせ一覧', 'company.html#news', 'secondary', 'ex-btn--section')}</div>
+</div></section>
+
+<section class="sec bg-alt"><div class="wrap">
+<div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報も、</span><span>こちらにまとめています。</span></p></div>
+<div class="rows rows--grid">
+{top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
+{top_row('料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
+</div></div></section>
 '''
 doc('index.html', '', top)
 
