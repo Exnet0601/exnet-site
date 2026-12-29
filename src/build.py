@@ -392,12 +392,27 @@ NEWS = [
 # ====================================================================
 _tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)
 TOP_SERIES = '他社事例読み解き'   # 連載。リード文に「シリーズ名」が入っているコラムを連載として分ける
+def top_cat(c): return '連載' if TOP_SERIES in c['lead'] else 'AI導入' if 'AI' in c['title'] else 'マーケティング'
+def col_day(c): return c.get('date', '2026-10-17')
+# 最初の画面の下のカード3枚：AI導入・マーケティング・連載から、いちばん新しいコラムを1本ずつ（日付の新しい順）
+TOP_CARDS = sorted((next(c for c in _tc if top_cat(c) == k) for k in ('AI導入', '連載', 'マーケティング')), key=col_day, reverse=True)
+# カードの画像。写真の代わりに、分類ごとの線の絵と、題名の「｜」の後ろの言葉（連載は連載名。他社の名前を最初の画面に大きく出さない）で描く（コラムを足しても画像を作らなくてよいように）
+TOP_ART = {
+    'AI導入': '<path d="M18 14h46l16 16v70H18z"/><path d="M64 14v16h16M30 44h36M30 58h36M30 72h20"/><circle cx="84" cy="84" r="20"/><path d="M75 84l7 7 12-13"/>',
+    'マーケティング': '<path d="M14 100h92"/><path d="M24 100V78h16v22M52 100V58h16v42M80 100V36h16v64"/><path d="M24 58l32-24 14 8 26-26"/><path d="M82 16h14v14"/>',
+    '連載': '<path d="M60 30c-12-9-27-12-46-12v70c19 0 34 3 46 12 12-9 27-12 46-12V18c-19 0-34 3-46 12z"/><path d="M60 30v70M26 36c9 0 16 1 22 4M26 52c9 0 16 1 22 4M94 36c-9 0-16 1-22 4M94 52c-9 0-16 1-22 4"/>',
+}
+def top_card(c):
+    k = top_cat(c); t, _, sub = c['title'].partition('｜')
+    return (f'<a class="top-card" href="{c["fname"]}"><div class="top-card__img{" is-navy" if k == "連載" else ""}" aria-hidden="true">'
+            f'<p>{"連載<br>" + TOP_SERIES if k == "連載" else sub or t}</p><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{TOP_ART[k]}</svg></div>'
+            f'<div class="top-card__body"><div class="top-card__meta"><span class="ex-pill ex-pill--on-navy">{k}</span><time datetime="{col_day(c)}">{col_day(c).replace("-", ".")}</time></div><h2>{t}</h2></div></a>')
 def top_cols(series):
-    '''コラムの新しい3件。series が True なら連載だけ、False なら連載以外。題名は「｜」の前を見出し、後ろを補足にする。'''
+    '''コラムの新しい3件（最初の画面のカードに出した記事は除く）。series が True なら連載だけ。題名は「｜」の前を見出し、後ろを補足にする。'''
     out = ''
-    for c in [c for c in _tc if (TOP_SERIES in c['lead']) == series][:3]:
+    for c in [c for c in _tc if (top_cat(c) == '連載') == series and c not in TOP_CARDS][:3]:
         t, _, sub = c['title'].partition('｜')
-        out += (f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{c.get("date", "2026-10-17").replace("-", ".")}</span>'
+        out += (f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{col_day(c).replace("-", ".")}</span>'
                 f'<h4 class="col-row__t">{t}</h4>' + (f'<span class="col-row__l">{sub}</span>' if sub else '') + f'{circle()}</a>')
     return f'<div class="col-list">{out}</div>'
 def top_news():
@@ -424,6 +439,10 @@ top = f'''
 <div class="fv4__cta">{btn('お問い合わせ', '#inquiry', 'primary', 'ex-btn--section')}</div>
 </div>
 </div>
+<div class="fv__band"><div class="wrap wrap--fv"><nav class="top-cards" aria-label="新しい記事">
+{''.join(top_card(c) for c in TOP_CARDS)}
+</nav></div></div>
+<div class="fv__band-low"></div>
 </section>
 
 <section class="sec"><div class="wrap">
@@ -463,7 +482,7 @@ top = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>コラム</h2><p><span>日々のご支援と、</span><span>自社での取り組みから</span><span>分かったことを</span><span>書いています。</span></p></div>
-<h3 class="top-sub">新着</h3>
+<h3 class="top-sub">AI導入とマーケティング</h3>
 {top_cols(False)}
 <h3 class="top-sub">連載「{TOP_SERIES}」</h3>
 {top_cols(True)}
