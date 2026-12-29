@@ -1270,3 +1270,14 @@ main p, main li { text-wrap: pretty; }
 .fig-change__row b small:first-child:not(:last-child) { margin: 0 2px 0 0; }
 .fig-total .fig-change__row .is-after b { font-size: 48px; line-height: 72px; }
 .fig-total .fig-change__row b small { margin-left: var(--space-4); font-size: 18px; font-weight: 700; }
+/* トップの事例カードの数字（12-29 代表「1602・466・10 を大きく」）：主役の数字は3枚とも同じ大きさ、足もとの線と高さをそろえる */
+.top-cases .fig-change__row { align-items: flex-end; gap: var(--space-8); }
+.top-cases .fig-change__row b small { line-height: 1; }
+.top-cases .fig-change__row .is-after b { font-size: 72px; line-height: 80px; }
+.top-cases .fig-change__row .is-after b small { font-size: 18px; font-weight: 700; }
+.top-cases .fig-change__row i { line-height: 21px; padding-bottom: 32px; }
+.top-cases .fig-total { padding-bottom: 21px; }
+@media (max-width: 960px) and (min-width: 768px) {
+  .top-cases .fig-change__row .is-after b { font-size: 48px; line-height: 56px; }
+  .top-cases .fig-change__row .is-after b small { font-size: 14px; }
+}

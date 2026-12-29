@@ -490,7 +490,7 @@ top = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>事例</h2><p><span>お客様の事例と、</span><span>弊社自身の</span><span>取り組みの記録です。</span></p></div>
-<div class="cards mt-64">{case_cards('h3', 3)}</div>
+<div class="cards mt-64 top-cases">{case_cards("h3", 3)}</div>
 <div class="btn-row">{btn('事例一覧', 'case.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
