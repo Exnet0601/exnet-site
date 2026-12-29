@@ -1391,3 +1391,5 @@ main p, main li { text-wrap: pretty; }
   .keiei-fig p.keiei-fig__out { padding-inline: var(--space-16); font-size: 16px; line-height: 28px; }
   .keiei-ex h3 { font-size: 20px; line-height: 35px; }
 }
+/* トップのサービス：見出しの文に続けて、2つのご支援の役割を1文で */
+.ex-heading p.top-svc-lead { margin-top: 0; }
