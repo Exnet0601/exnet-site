@@ -62,8 +62,8 @@ def header(cur):
     cta = '<a class="ex-btn ex-btn--secondary ex-btn--header" href="download.html">資料請求</a><a class="ex-btn ex-btn--primary ex-btn--header" href="contact.html">無料相談</a>'
     mcta = '<a href="download.html">資料請求</a><a href="contact.html">無料相談（オンライン45分）</a>'
     if cur == 'ai':   # 資料請求と無料相談（45分）はマーケティング支援のものなので、AI導入支援のページでは棚卸し30分の申し込みだけにする
-        cta = f'<a class="ex-btn ex-btn--primary ex-btn--header" href="{AI_BOOK}" data-ai-book>AI導入の相談</a>'
-        mcta = f'<a href="{AI_BOOK}" data-ai-book>AI導入の相談（オンライン30分）</a>'
+        cta = f'<a class="ex-btn ex-btn--primary ex-btn--header" href="{AI_BOOK}" data-ai-book>AI経営改善の相談</a>'
+        mcta = f'<a href="{AI_BOOK}" data-ai-book>AI経営改善の相談（オンライン30分）</a>'
     nav = ''.join(f'<a class="ex-ul{" is-current" if k == cur else ""}" href="{h}">{l}</a>' for k, l, h in NAV)
     util = ''.join(f'<a class="ex-ul" href="{h}">{l}</a>' for l, h in UTIL)
     menu = ''.join(f'<li><a href="{h}">{l}<span>›</span></a></li>' for _, l, h in NAV + [(0, 'コラム', 'column.html'), (0, '代表メッセージ', 'message.html'), (0, 'PMVV', 'mission.html')])
@@ -93,7 +93,7 @@ def foot_cta(skip=None):
     return f'<section class="{cls}" aria-label="お問い合わせ">\n' + '\n'.join(items) + '\n</section>'
 # トップだけの申し込み帯：AI導入とマーケティングで窓口を分ける（contact.html は商談・リスト・広告の相談用のため）
 TOP_CTA = f'''<section class="ex-fcta" id="inquiry" aria-label="お問い合わせ">
-<div><h3>AI導入のご相談</h3><p>オンライン30分。AIに任せる最初の仕事を、一緒に決めます。</p><a class="ex-sqbtn" href="https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_top&amp;utm_medium=referral">日時を選ぶ{circle()}</a></div>
+<div><h3>AI経営改善のご相談</h3><p>オンライン30分。AIに任せる最初の仕事を、一緒に決めます。</p><a class="ex-sqbtn" href="https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_top&amp;utm_medium=referral">日時を選ぶ{circle()}</a></div>
 <div><h3>マーケティングのご相談</h3><p>オンライン45分。いまのご商談の、どこから手を付けるかをお伝えします。</p><a class="ex-sqbtn" href="contact.html">日時を選ぶ{circle()}</a></div>
 <div><h3>資料請求</h3><p>マーケティング支援の進め方、料金と契約の条件をまとめた資料です。</p><a class="ex-sqbtn" href="download.html">資料を受け取る{circle()}</a></div>
 </section>'''
@@ -358,7 +358,7 @@ def case_cards(tag, n=4):
     '''事例のカード。トップ（先頭の3件）と事例一覧（全件）で同じものを使う。AI導入の数字は DX戦略のページで公表している値（代表の申告）。'''
     own = '弊社自身の取り組み'
     return ''.join(case_card(*c, tag) for c in [
-        ('column-keiri-ai.html', fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '毎月の経理に、代表が使う時間', ('以前', 'いま')), 'AI導入', own,
+        ('column-keiri-ai.html', fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '毎月の経理に、代表が使う時間', ('以前', 'いま')), 'AI経営改善', own,
          '毎月の経理をAIに任せ、代表が使う時間がまる1日から約10分に', '時点：2026年12月（時間は代表の申告）<br>代表の作業：ログインと、試算表の確認'),
         # トップは月間ROASを見せる（12-29 代表の指示）。面談に来てくださる割合は、事例一覧と事例のページに載せる
         ('case-edu.html', fig_change('90', '466', '%', '月間ROAS（広告費に対する売上）'), 'マーケティング', 'お客様の事例',
@@ -1402,7 +1402,7 @@ company = f'''
 <dt>設立</dt><dd>2011年6月1日</dd>
 <dt>所在地</dt><dd>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX</dd><dt>最寄り駅</dt><dd>東京メトロ半蔵門線 半蔵門駅から徒歩3分</dd>
 <dt>代表者</dt><dd>代表取締役　猪飼 智弘</dd>
-<dt>事業内容</dt><dd>マーケティング支援事業（講座・スクール・コンサルティング・士業等の事業者を対象とした、商談の改善、LINE・UTAGEを用いた顧客導線の設計、顧客リストの活用、広告運用の伴走支援）<br><a class="ex-ul dl-link" href="ai/">AI導入支援事業</a>（中小企業の業務へのAI導入支援、業務用AI・システムの開発）</dd>
+<dt>事業内容</dt><dd>マーケティング支援事業（講座・スクール・コンサルティング・士業等の事業者を対象とした、商談の改善、LINE・UTAGEを用いた顧客導線の設計、顧客リストの活用、広告運用の伴走支援）<br><a class="ex-ul dl-link" href="ai/">AI経営改善事業</a>（AI導入による経営の改善支援、業務用AI・システムの開発）</dd>
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
 <dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）<br><a href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener" style="display:inline-block;margin-top:var(--space-12)"><img src="https://www.tokyo-cci.or.jp/link/img/banner200px.jpg" width="200" height="60" alt="東京商工会議所" loading="lazy"></a></dd>
