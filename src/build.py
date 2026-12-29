@@ -332,10 +332,29 @@ def fig_funnel(st=None, label='843通から2件のご成約まで'):
     st = st or [('843', '通', '送付'), ('27', '件', '資料請求'), ('11', '件', '面談'), ('2', '件', 'ご成約')]
     return (f'<figure class="fig fig-funnel" aria-label="{label}"><ol style="grid-template-columns:repeat({len(st)},1fr)">'
             + ''.join(f'<li><b>{n}<small>{u}</small></b><span>{l}</span></li>' for n, u, l in st) + '</ol></figure>')
-def fig_change(before, after, unit, label):
-    return (f'<figure class="fig fig-change" aria-label="{label} {before}{unit}から{after}{unit}へ"><div class="fig-change__row">'
-            f'<div><b>{before}<small>{unit}</small></b><span>開始時</span></div><i aria-hidden="true">→</i>'
-            f'<div class="is-after"><b>{after}<small>{unit}</small></b><span>期間中</span></div></div><p class="fig__foot">{label}</p></figure>')
+def fig_change(before, after, unit, label, when=('開始時', '期間中')):
+    u = f'<small>{unit}</small>' if unit else ''
+    plain = lambda v: re.sub(r'<[^>]+>', '', v)
+    return (f'<figure class="fig fig-change" aria-label="{label} {plain(before)}{unit}から{plain(after)}{unit}へ"><div class="fig-change__row">'
+            f'<div><b>{before}{u}</b><span>{when[0]}</span></div><i aria-hidden="true">→</i>'
+            f'<div class="is-after"><b>{after}{u}</b><span>{when[1]}</span></div></div><p class="fig__foot">{label}</p></figure>')
+def case_card(href, img, svc, cat, title, aside, tag):
+    return (f'<a class="ex-ccard" href="{href}"><div class="ex-ccard__img">{img}</div>'
+            f'<div class="ex-ccard__cat"><span class="ex-pill">{svc}</span><span class="ex-ccard__own">{cat}</span></div><{tag} class="ex-ccard__title">{title}</{tag}>'
+            f'<div class="ex-ccard__aside">{aside}</div></a>')
+def case_cards(tag, n=4):
+    '''事例のカード。トップ（先頭の3件）と事例一覧（全件）で同じものを使う。AI導入の数字は DX戦略のページで公表している値（代表の申告）。'''
+    own = '弊社自身の取り組み'
+    return ''.join(case_card(*c, tag) for c in [
+        ('column-keiri-ai.html', fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '毎月の経理に、代表が使う時間', ('以前', 'いま')), 'AI導入', own,
+         '毎月の経理をAIに任せ、代表が使う時間がまる1日から約10分に', '時点：2026年12月（時間は代表の申告）<br>代表の作業：ログインと、試算表の確認'),
+        ('case-edu.html', fig_change('31.3', '63.2', '%', '予約した面談に、来てくださった割合'), 'マーケティング', 'お客様の事例',
+         '高単価の教育サービスで、面談に来てくださる割合が31.3%から63.2%に', '期間：6ヶ月<br>売上：1,206万円（ご成約17件）'),
+        ('case-exnet-btob.html', fig_funnel(FUN_BTOB, '面談の予約125件からご成約13件まで'), 'マーケティング', own,
+         '弊社自身の高単価サービスで、面談95件からご成約13件、売上1,602万円', '期間：2025年度（1商材）<br>ご成約1件あたり平均：約123万円<br>広告費：約188万円'),
+        ('case-exnet-form-dm.html', fig_funnel(), 'マーケティング', own,
+         '843通の<span style="white-space:nowrap">問い合わせ</span>フォーム営業から、<wbr>面談11件・ご成約2件', '商品の単価：約50万円<br>導線：個別メッセージ → 資料請求 → 面談 → ご成約'),
+    ][:n])
 FUN_BTOB = [('125', '件', '面談の予約'), ('95', '件', '面談'), ('13', '件', 'ご成約')]
 
 def toolbar(on_alt=False):
@@ -453,17 +472,8 @@ top = f'''
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>事例</h2><p><span>マーケティング支援の</span><span>お客様の事例と、</span><span>弊社自身の</span><span>営業の記録です。</span></p></div>
-<div class="stats stat-box">
-<a class="ex-stat" href="case-edu.html">
-<div class="ex-stat__label">予約した面談に、来てくださった割合</div>
-<div class="ex-stat__value"><span class="ex-stat__num">63.2</span><span class="ex-stat__unit">%</span></div>
-<div class="ex-stat__note">開始時は31.3%。お客様の事例：高単価の教育サービス（6ヶ月）</div></a>
-<a class="ex-stat" href="case-exnet-btob.html">
-<div class="ex-stat__label">面談95件から生まれた売上</div>
-<div class="ex-stat__value"><span class="ex-stat__num">1,602</span><span class="ex-stat__unit">万円</span></div>
-<div class="ex-stat__note">ご成約13件。弊社自身の高単価サービス（2025年度、1商材）</div></a>
-</div>
+<div class="ex-heading"><h2>事例</h2><p><span>お客様の事例と、</span><span>弊社自身の</span><span>取り組みの記録です。</span></p></div>
+<div class="cards mt-64">{case_cards('h3', 3)}</div>
 <div class="btn-row">{btn('事例一覧', 'case.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
@@ -1473,17 +1483,7 @@ case = f'''
 {hero([('ホーム', 'index.html'), ('事例', None)], '事例', 'お客様の支援と、弊社自身の取り組みの記録です。<br class="pc">数字は実数を、期間とあわせて載せています。', False)}
 <section class="sec"><div class="wrap">
 {dlbar()}
-<div class="cards mt-64">
-<a class="ex-ccard" href="case-edu.html"><div class="ex-ccard__img">{fig_change('31.3', '63.2', '%', '予約した面談に、来てくださった割合')}</div>
-<div class="ex-ccard__cat">お客様の事例</div><h2 class="ex-ccard__title">高単価の教育サービスで、面談に来てくださる割合が31.3%から63.2%に</h2>
-<div class="ex-ccard__aside">期間：6ヶ月<br>売上：1,206万円（ご成約17件）</div></a>
-<a class="ex-ccard" href="case-exnet-btob.html"><div class="ex-ccard__img">{fig_funnel(FUN_BTOB, '面談の予約125件からご成約13件まで')}</div>
-<div class="ex-ccard__cat">弊社自身の取り組み</div><h2 class="ex-ccard__title">弊社自身の高単価サービスで、面談95件からご成約13件、売上1,602万円</h2>
-<div class="ex-ccard__aside">期間：2025年度（1商材）<br>ご成約1件あたり平均：約123万円<br>広告費：約188万円</div></a>
-<a class="ex-ccard" href="case-exnet-form-dm.html"><div class="ex-ccard__img">{fig_funnel()}</div>
-<div class="ex-ccard__cat">弊社自身の取り組み</div><h2 class="ex-ccard__title">843通の<span style="white-space:nowrap">問い合わせ</span>フォーム営業から、<wbr>面談11件・ご成約2件</h2>
-<div class="ex-ccard__aside">商品の単価：約50万円<br>導線：個別メッセージ → 資料請求 → 面談 → ご成約</div></a>
-</div>
+<div class="cards mt-64">{case_cards('h2')}</div>
 <p class="note mt-64">お客様の事例は、社名を伏せ、業種だけを載せることにご了解をいただいています。数字は実数で、将来の成果を約束するものではありません。</p>
 </div></section>
 '''

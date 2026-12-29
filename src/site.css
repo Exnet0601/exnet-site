@@ -1261,3 +1261,10 @@ main p, main li { text-wrap: pretty; }
   .ex-news.top-news a { flex: 0 0 100%; padding-left: 0; }
 }
 @media (max-width: 899px) and (min-width: 768px) { .fv4__title { font-size: 20px; line-height: 35px; padding-inline: var(--space-24); } }   /* 見出しの右端がカードに隠れない */
+
+/* 事例カード：支援の種類のピルと、灰色の段に置いたときの画像の地 */
+.ex-ccard__cat .ex-pill { margin-right: var(--space-8); color: var(--navy); }
+.bg-alt .ex-ccard__img, .bg-alt .ex-ccard__img .fig { background: var(--surface); }
+.ex-ccard__own { display: inline-block; }
+.fig-change__row b { white-space: nowrap; }
+.fig-change__row b small:first-child:not(:last-child) { margin: 0 2px 0 0; }
