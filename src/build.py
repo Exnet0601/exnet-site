@@ -394,26 +394,23 @@ _tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(o
 TOP_SERIES = '他社事例読み解き'   # 連載。リード文に「シリーズ名」が入っているコラムを連載として分ける
 def top_cat(c): return '連載' if TOP_SERIES in c['lead'] else 'AI導入' if 'AI' in c['title'] else 'マーケティング'
 def col_day(c): return c.get('date', '2026-10-17')
-# 最初の画面の下のカード3枚：AI導入・マーケティング・連載から、いちばん新しいコラムを1本ずつ（日付の新しい順）
-TOP_CARDS = sorted((next(c for c in _tc if top_cat(c) == k) for k in ('AI導入', '連載', 'マーケティング')), key=col_day, reverse=True)
+# 最初の画面のカード3枚は、連載「他社事例読み解き」の新しい3回。次の回を足すと自動で入れ替わる
+def series_no(c):
+    m = re.search(r'シリーズの(\d+)本目', c['lead']); return int(m[1]) if m else 0
+TOP_CARDS = sorted((c for c in _tc if top_cat(c) == '連載'), key=lambda c: (series_no(c), col_day(c)), reverse=True)[:3]
 def top_card(c):
-    '''カードの画像は、文字だけで組む（アイコンやイラストは使わない）。連載は連載名と回、ほかは題名の「｜」の後ろの言葉。コラムを足しても画像を作らなくてよい。'''
-    k = top_cat(c); t, _, sub = c['title'].partition('｜')
-    if k == '連載':
-        no = re.search(r'シリーズの(\d+)本目', c['lead'])
-        k = TOP_SERIES
-        img = f'<div class="top-card__img is-navy" aria-hidden="true"><span class="top-card__no">連載</span><p>{TOP_SERIES}</p>{f'<b>#{int(no[1]):02d}</b>' if no else ""}{logo("lg-card")}</div>'
-    else:
-        img = f'<div class="top-card__img" aria-hidden="true"><p>{sub or t}</p>{logo("lg-card" + str(TOP_CARDS.index(c)))}</div>'
-    return (f'<a class="top-card" href="{c["fname"]}">{img}'
-            f'<div class="top-card__body"><div class="top-card__meta"><span class="ex-pill ex-pill--on-navy">{k}</span><time datetime="{col_day(c)}">{col_day(c).replace("-", ".")}</time></div><h2>{t}</h2></div></a>')
-def top_cols(series):
-    '''コラムの新しい3件（最初の画面のカードに出した記事は除く）。series が True なら連載だけ。題名は「｜」の前を見出し、後ろを補足にする。'''
+    '''カードの画像は、文字だけで組む（アイコンやイラストは使わない）。題名の「｜」の後ろにある「」の言葉を出す。お客様の事例と読み違えられないよう、他社の名前は画像に出さない。'''
+    t, _, sub = c['title'].partition('｜')
+    q = re.search('「(.+?)」', sub); no = series_no(c)
+    return (f'<a class="top-card" href="{c["fname"]}"><div class="top-card__img" aria-hidden="true"><span class="top-card__no">連載{f" <b>#{no:02d}</b>" if no else ""}</span><p>{q[1] if q else t}</p>{logo("lg-card" + str(TOP_CARDS.index(c)))}</div>'
+            f'<div class="top-card__body"><div class="top-card__meta"><span class="ex-pill ex-pill--on-navy">{TOP_SERIES}</span><time datetime="{col_day(c)}">{col_day(c).replace("-", ".")}</time></div><h2>{t}</h2></div></a>')
+def top_cols():
+    '''コラムの新しい3件（連載は最初の画面のカードに出すので除く）。題名は「｜」の前を見出し、後ろを補足にする。'''
     out = ''
-    for c in [c for c in _tc if (top_cat(c) == '連載') == series and c not in TOP_CARDS][:3]:
+    for c in [c for c in _tc if top_cat(c) != '連載'][:3]:
         t, _, sub = c['title'].partition('｜')
         out += (f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{col_day(c).replace("-", ".")}</span>'
-                f'<h4 class="col-row__t">{t}</h4>' + (f'<span class="col-row__l">{sub}</span>' if sub else '') + f'{circle()}</a>')
+                f'<h3 class="col-row__t">{t}</h3>' + (f'<span class="col-row__l">{sub}</span>' if sub else '') + f'{circle()}</a>')
     return f'<div class="col-list">{out}</div>'
 def top_news():
     '''お知らせの新しい3件。同じ掲載先が続くときは、いちばん新しい1件だけを出す。'''
@@ -439,7 +436,7 @@ top = f'''
 <div class="fv4__cta">{btn('お問い合わせ', '#inquiry', 'primary', 'ex-btn--section')}</div>
 </div>
 </div>
-<div class="fv__band"><div class="wrap wrap--fv"><nav class="top-cards" aria-label="新しい記事">
+<div class="fv__band"><div class="wrap wrap--fv"><nav class="top-cards" aria-label="連載「{TOP_SERIES}」の新しい記事">
 {''.join(top_card(c) for c in TOP_CARDS)}
 </nav></div></div>
 <div class="fv__band-low"></div>
@@ -482,10 +479,7 @@ top = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>コラム</h2><p><span>日々のご支援と、</span><span>自社での取り組みから</span><span>分かったことを</span><span>書いています。</span></p></div>
-<h3 class="top-sub">AI導入とマーケティング</h3>
-{top_cols(False)}
-<h3 class="top-sub">連載「{TOP_SERIES}」</h3>
-{top_cols(True)}
+{top_cols()}
 <div class="btn-row">{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 

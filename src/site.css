@@ -1221,11 +1221,9 @@ main p, main li { text-wrap: pretty; }
 /* カードの画像：文字だけで組む。中の文字は画像として、カードの幅に合わせて縮む（cqw） */
 .top-card__img { container-type: inline-size; position: relative; aspect-ratio: 390 / 205; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   padding: 0 8% 5%; background: var(--surface); color: var(--navy); border: 1px solid var(--line); }
-.top-card__img.is-navy { background: var(--navy); color: var(--on-navy); border-color: var(--on-navy-line); }
-.top-card__img p { margin: 0; font-size: 6.2cqw; line-height: 1.6; font-weight: 700; letter-spacing: .02em; word-break: auto-phrase; text-wrap: balance; }
-.top-card__img.is-navy p { font-size: 8.6cqw; line-height: 1.4; letter-spacing: .04em; }
+.top-card__img p { margin: 0; font-size: 7.2cqw; line-height: 1.5; font-weight: 700; letter-spacing: .02em; word-break: auto-phrase; text-wrap: balance; }
 .top-card__no { margin-bottom: 2cqw; font-size: 4.2cqw; line-height: 1.5; letter-spacing: .2em; text-indent: .2em; }
-.top-card__img b { position: absolute; right: 6%; bottom: 7%; font-family: var(--font-numeral); font-size: 5.6cqw; line-height: 1; font-weight: 500; }
+.top-card__no b { font-family: var(--font-numeral); font-weight: 500; letter-spacing: .02em; }
 .top-card__img svg { position: absolute; left: 6%; bottom: 8%; width: 14%; height: auto; }
 .top-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-20); }
 .top-card__meta time { font-size: 14px; line-height: 24.5px; }
@@ -1237,7 +1235,6 @@ main p, main li { text-wrap: pretty; }
   .top-cards { grid-template-columns: 1fr; gap: var(--space-24); }
   .top-card { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 12fr); gap: var(--space-16); align-items: start; }
   .top-card__img { padding-bottom: 0; }
-  .top-card__img p { font-size: 7.2cqw; }
   .top-card__img svg { display: none; }
   .top-card__meta { margin-top: 0; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
   .top-card__meta .ex-pill, .top-card__meta time { font-size: 12px; }
@@ -1246,13 +1243,11 @@ main p, main li { text-wrap: pretty; }
 
 /* トップ：コラム・お知らせ */
 .top-news { margin-top: var(--space-64); }
-.top-sub { margin: var(--space-64) 0 var(--space-24); color: var(--navy); font-size: 22px; line-height: 38.5px; font-weight: 700; }
 .ex-news.top-news a { flex: 1; min-width: 0; padding-left: var(--space-24); line-height: 28px; word-break: auto-phrase; }
 #inquiry p, .ex-panel dd, .ex-stat__label, .ex-stat__note, .col-row__t, .col-row__l { word-break: auto-phrase; }
 @media (max-width: 767px) {
   .top-news { margin-top: var(--space-40); }
   .ex-feature p { word-break: auto-phrase; }
-  .top-sub { margin: var(--space-40) 0 var(--space-16); font-size: 18px; line-height: 31.5px; }
   .top-news li { display: flex; flex-wrap: wrap; align-items: center; }
   .ex-news.top-news a { flex: 0 0 100%; padding-left: 0; }
 }
