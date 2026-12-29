@@ -1241,6 +1241,11 @@ main p, main li { text-wrap: pretty; }
 /* 矢印の丸：カードにカーソルを合わせると大きくなる */
 .top-card__img .ex-circle { position: absolute; right: var(--space-16); bottom: var(--space-16); transition: transform var(--duration-base); }
 .top-card:hover .ex-circle, .top-card:focus-visible .ex-circle { transform: scale(1.3); }
+/* コラムの行・代表の1行・会社情報の行も、カードと同じ動きにそろえる（12-29 代表「➔ボタンが動かない」） */
+.col-row .ex-circle, .top-who .ex-circle, .ex-row .ex-circle { transition: transform var(--duration-base); }
+.col-row:hover .ex-circle, .col-row:focus-visible .ex-circle, .top-who:hover .ex-circle, .top-who:focus-visible .ex-circle, .ex-row:hover .ex-circle, .ex-row:focus-visible .ex-circle { transform: scale(1.3); }
+.ex-row:hover .ex-circle svg { transform: none; }
+.ex-sqbtn:hover .ex-circle svg, .ex-sqbtn:focus-visible .ex-circle svg { transform: translateX(3px); }
 .top-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-20); }
 .top-card__meta time { font-size: 14px; line-height: 24.5px; }
 .top-card h2 { margin: var(--space-16) 0 0; font-size: 18px; line-height: 31.5px; font-weight: 700; word-break: auto-phrase; }
