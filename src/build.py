@@ -264,6 +264,37 @@ def analytics(fname):
             f"\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA4_ID}');{ev}</script>"
             f'\n<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","{CLARITY_ID}");</script>')
 
+# 見出しを文節で折り返す（12-29）：iPhone の Safari 系は word-break: auto-phrase が使えず、「売／上」のように言葉の途中で折れる。
+# 文節の切れ目に <wbr> を入れ、site.css の keep-all と組み合わせる。切れ目の判定は BudouX の日本語モデル（vendor/budoux、Apache-2.0）
+_BX = json.load(open(os.path.join(HERE, 'vendor', 'budoux', 'ja.json')))
+_BX_BASE = -sum(sum(g.values()) for g in _BX.values()) * 0.5
+def _phrase_breaks(t):
+    out = set()
+    for i in range(1, len(t)):
+        g = lambda a, b: t[i + a:i + b] if i + a >= 0 and i + b <= len(t) else ''
+        f = {'UW1': g(-3, -2), 'UW2': g(-2, -1), 'UW3': g(-1, 0), 'UW4': g(0, 1), 'UW5': g(1, 2), 'UW6': g(2, 3),
+             'BW1': g(-2, 0), 'BW2': g(-1, 1), 'BW3': g(0, 2), 'TW1': g(-3, 0), 'TW2': g(-2, 1), 'TW3': g(-1, 2), 'TW4': g(0, 3)}
+        if _BX_BASE + sum(_BX.get(k, {}).get(v, 0) for k, v in f.items() if v) > 0: out.add(i)
+    edges = [0, *sorted(out), len(t)]   # 9文字以上つながる言葉は、カタカナの前後と → × の後でも切れるようにする（スマホの幅に収めるため）
+    for x, y in zip(edges, edges[1:]):
+        if y - x >= 9: out |= {x + m.end(1) for m in re.finditer(r'(?=([^ァ-ヶー、。・（「](?=[ァ-ヶ])|[ァ-ヶー](?=[一-龥])|[→×]))', t[x:y])}
+    return out
+def phrase_headings(html):
+    def one(m):
+        parts = re.split(r'(<[^>]+>|&[#\w]+;)', m[2])
+        text = ''.join('\uffff' if p.startswith('&') else '' if p.startswith('<') else p for p in parts)
+        br, n, out = _phrase_breaks(text), 0, []
+        for p in parts:
+            if p.startswith('<'): out.append(p); continue
+            if p.startswith('&'): n += 1; out.append(p); continue
+            for c in p:
+                if n in br and not c.isspace() and text[n - 1] not in ' \n' and not (out and out[-1] in ('<wbr>', '<br>')): out.append('<wbr>')
+                out.append(c); n += 1
+        return m[1] + ''.join(out) + m[3]
+    a, sep, b = html.partition('<main>')
+    b, sep2, c = b.partition('</main>')
+    return a + sep + re.sub(r'(<h[1-4][^>]*>)(.*?)(</h[1-4]>)', one, b, flags=re.S) + sep2 + c
+
 def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, simple=False):
     full_title = 'エクスネット｜AI導入による経営の改善支援・マーケティングの伴走支援' if fname == 'index.html' else f'{TITLES.get(fname, title)}｜{SITE_NAME}'
     head = (f'<title>{full_title}</title>\n' + seo_head(fname, full_title, fname.startswith(('thanks-', 'test-')) or fname in ('404.html', 'material.html', 'ai/shindan.html')) +
@@ -285,6 +316,7 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
     if '/' in fname:   # フォルダの中のページ（ai/index.html）：サイト直下からの相対パスで書いた href・src を、1つ上からの形に直す
         html = re.sub(r'((?:href|src|srcset|poster)=")(?!https?:|/|#|mailto:|tel:|data:|\.\./)', r'\1../', html)
         os.makedirs(os.path.dirname(os.path.join(OUT, fname)), exist_ok=True)
+    if not fname.startswith('keiri/'): html = phrase_headings(html)
     open(os.path.join(OUT, fname), 'w').write(html)
 
 def crumb(items, navy=False):
@@ -1533,13 +1565,13 @@ mission = f'''
 <h2 class="part"><small>VISION</small>目指す姿</h2><h3>私たちは、成果と想いを届けることにこだわり、選ばれ続けるブランドを目指します。</h3>
 <p>選ばれ続けるとは、支援が終わったあとも、お客様の社内に判断の基準が残り、また相談したいと思っていただけることだと考えています。</p>
 <h2 class="part"><small>VALUE</small>大切にしていること</h2>
-<h3><span class="h3-no">01</span>好奇心を原動力に成長する</h3>
+<h3><span class="h3-no">01</span><span>好奇心を原動力に成長する</span></h3>
 <p>ウェブ制作から始まり、自社講座、自社システム、集客の仕組みへと、試しながら仕事の幅を広げてきました。</p>
-<h3><span class="h3-no">02</span>物事を多角的に捉え、プラス面に着目し行動する</h3>
+<h3><span class="h3-no">02</span><span>物事を多角的に捉え、プラス面に着目し行動する</span></h3>
 <p>足りないものを探す前に、いまある商談とリストで決まる件数から見ます。</p>
-<h3><span class="h3-no">03</span>遠回りを恐れず、着実に前進する</h3>
+<h3><span class="h3-no">03</span><span>遠回りを恐れず、着実に前進する</span></h3>
 <p>毎週、何を試し、何が分かったかを記録に残します。その記録を、次の判断に使える形で残していきます。</p>
-<h3><span class="h3-no">04</span>相手の立場に立ち、価値をわかりやすく伝えることを大切にする</h3>
+<h3><span class="h3-no">04</span><span>相手の立場に立ち、価値をわかりやすく伝えることを大切にする</span></h3>
 <p>報告は、社内の誰が読んでも次に何をするかが分かる形でお渡しします。</p>
 <div class="end-links">{more('代表メッセージを読む', 'message.html')}{more('考え方を見る', 'approach.html')}</div>
 </div></section>
