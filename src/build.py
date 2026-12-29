@@ -522,7 +522,7 @@ top = f'''
 <p class="top-svc-lead"><span>AI経営改善では、</span><span>経営者の時間をつくり、</span><span>売上と利益の改善につなげます。</span><br><span>マーケティング支援では、</span><span>商品やサービスが</span><span>必要な人に届くまでの</span><span>流れを整えます。</span></p></div>
 <div class="panels">
 <a class="ex-panel" href="ai-keiei.html"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
-<dl><dt>ご相談の例</dt><dd>日々の作業に追われ、人に会う時間や数字を見る時間がとれない</dd><dt>ご支援</dt><dd>1週間の仕事を一緒に見直してAIに任せる形をつくり、空いた時間の使い道まで決めます</dd></dl></a>
+<dl><dt>ご相談の例</dt><dd>日々の作業に追われ、人に会う時間や数字を見る時間がとれない</dd><dt>ご支援</dt><dd>日々のルーティン業務を見直し、AIに任せる形をつくり、空いた時間の使い道を決めることで、売上と利益の改善につなげます</dd></dl></a>
 <a class="ex-panel" href="service.html"><div class="ex-panel__head"><h3>マーケティング支援</h3>{circle()}</div>
 <dl><dt>ご相談の例</dt><dd>講座やコンサルティングの面談はあるのに、ご契約の件数が<span style="white-space:nowrap">安定しない</span></dd><dt>ご支援</dt><dd>いまあるご商談の見直しから始め、LINEや広告を使った集客まで、順に整えます</dd></dl></a>
 </div>
