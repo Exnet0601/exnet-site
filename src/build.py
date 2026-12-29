@@ -975,6 +975,17 @@ keiei_steps = [
  ('03', '30日、一緒に直す', '社内で使われるところまで', '動き始めてから30日は、実際の使われ方を見ながら調整します。あわせて、どのくらい時間が空いたかを確かめます。'),
  ('04', '30日後のお打ち合わせ（30分）', '空いた時間の使い道を決める', 'お客様を訪ねる、数字を見て次の手を考えるなど、空いた時間を何に充てるかを一緒に決めます。次の仕事もAIに任せるかどうかは、このときにお客様に決めていただきます。'),
 ]
+# 図解：仕事をAIに任せる → 時間が空く／記録が残る → できるようになること → つながる先。表の代わりなので、同じ内容の表は並べない
+def _kf_way(name, text, out):
+    return f'<li><div class="keiei-fig__card"><b>{name}</b><span>{text}</span></div><p class="keiei-fig__out"><small>つながる先</small>{out}</p></li>'
+KEIEI_FIG = ('<figure class="fig keiei-fig mt-64" aria-label="仕事をAIに任せてから、売上と利益の改善につながるまで">'
+  '<p class="keiei-fig__root">仕事をAIに任せる</p><div class="keiei-fig__groups">'
+  '<div class="keiei-fig__g"><p class="keiei-fig__label">時間が空く</p><ul>'
+  + _kf_way('人と会う時間', 'お客様や経営者の方と直接会い、ご相談やご紹介をいただく機会を増やせる', '売上')
+  + '</ul></div><div class="keiei-fig__g keiei-fig__g--2"><p class="keiei-fig__label">記録が残る</p><ul>'
+  + _kf_way('業務の改善案', '手間のかかる作業や、くり返している間違いを見つけて直せる', '利益')
+  + _kf_way('経営判断の材料', '価格や力を入れる仕事を、数字とこれまでの経緯を見て決められる', '売上と利益')
+  + '</ul></div></div></figure>')
 keiei = f'''
 <section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を<br>本来の仕事へ</h1>
 <p>本来、経営者にしかできない仕事は、人と直接会って関係を築くことと、<br class="pc">数字を見て判断することだと考えています。<br>AI経営改善は、日々の作業をAIに任せて、その仕事に使える時間をつくることで、<br class="pc">会社の売上と利益の改善につなげます。</p>
@@ -985,7 +996,7 @@ keiei = f'''
 <div class="wrap--article prose mt-64" style="margin-inline:auto;padding:0">
 <p>中小企業の経営者は、日々の作業に多くの時間をとられています。弊社代表の猪飼も、創業から長く同じ状況でした。人に会いに行ったほうがよいと分かっていながら、業務に追われて動けない年が続きました。</p>
 <p>人に会い、数字を見て判断する時間を経営者の方に取り戻していただくことが、弊社がこのご支援を行う理由です。</p>
-<p>AIの導入は、そのための手段と考えています。作業が早く終わるようになったら、空いた時間をどの経営の仕事に使うかまで、一緒に決めていきます。</p>
+<p>AIの導入は、そのための手段と考えています。</p>
 <div class="mt-40">{more('代表メッセージを読む', 'message.html')}</div>
 </div>
 </div></section>
@@ -1001,7 +1012,22 @@ keiei = f'''
 <p class="note mt-24">時点：2026年12月（時間は代表の申告）</p></div></div>
 </div></section>
 
-<section class="sec bg-alt" id="diff"><div class="wrap">
+<section class="sec bg-alt" id="reason"><div class="wrap">
+{rule('売上と利益の改善につながる理由')}
+<div class="wrap--article prose mt-64" style="margin-inline:auto;padding:0">
+<p>仕事をAIに任せると、経営者の時間が空くとともに、仕事の記録が残ります。</p>
+<p>数字や打ち合わせの内容、決めたこととその理由を文字で残しておくと、AIはそれを読み、会社の実情をふまえた業務の改善案を出せるようになります。経営判断の材料としても使えます。</p>
+</div>
+{KEIEI_FIG}
+<div class="wrap--article prose keiei-ex mt-64" style="margin-inline:auto;padding:0">
+<h3>弊社の例</h3>
+<p>弊社では、経理の数字、打ち合わせの内容、代表が判断した理由を残しています。AIがそれを読んで業務の改善案を出し、採用するかどうかは代表が決めています。</p>
+<p>面談の記録を数え直したときには、新しい出会いの多くが、交流の場とご紹介から生まれていると分かりました。そこで代表は、人と会うことに時間を使うと決めました。</p>
+<p class="note">※売上や利益の金額をお約束するものではありません。</p>
+</div>
+</div></section>
+
+<section class="sec" id="diff"><div class="wrap">
 {rule('AIの導入との違い')}
 <p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
 <div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
@@ -1012,13 +1038,13 @@ keiei = f'''
 </tbody></table></div>
 </div></section>
 
-<section class="sec" id="flow"><div class="wrap">
+<section class="sec bg-alt" id="flow"><div class="wrap">
 {rule('進め方')}
 <div class="steps keiei-steps mt-64">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
 <div class="mt-64" style="max-width:var(--container-article);margin-inline:auto">{more('任せる仕事の例を動画で見る', 'ai/')}</div>
 </div></section>
 
-<section class="sec bg-alt" id="scope"><div class="wrap">
+<section class="sec" id="scope"><div class="wrap">
 {rule('お引き受けしていないこと')}
 <div class="tbl-wrap mt-64"><table class="tbl tbl--stack"><tbody>
 <tr><th>税務の判断と申告</th><td>税理士の方が行います。弊社が用意するのは、仕訳や試算表の下書きまでです。</td></tr>
@@ -1027,7 +1053,7 @@ keiei = f'''
 </tbody></table></div>
 </div></section>
 
-<section class="sec" id="contact"><div class="wrap">
+<section class="sec bg-alt" id="contact"><div class="wrap">
 {dash('まずは、1週間のお仕事を<br class="sp">伺わせてください')}
 <div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>AIに任せる最初の1つを、一緒に決めます。日時を選んで、お名前・メール・会社名をご入力ください。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_KEIEI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
