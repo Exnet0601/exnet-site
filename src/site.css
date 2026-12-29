@@ -1268,3 +1268,5 @@ main p, main li { text-wrap: pretty; }
 .ex-ccard__own { display: inline-block; }
 .fig-change__row b { white-space: nowrap; }
 .fig-change__row b small:first-child:not(:last-child) { margin: 0 2px 0 0; }
+.fig-total .fig-change__row .is-after b { font-size: 48px; line-height: 72px; }
+.fig-total .fig-change__row b small { margin-left: var(--space-4); font-size: 18px; font-weight: 700; }
