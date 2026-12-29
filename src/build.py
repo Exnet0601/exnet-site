@@ -984,7 +984,7 @@ keiei = f'''
 <div class="tbl-wrap mt-64"><table class="tbl tbl--stack"><tbody>
 <tr><th>税務の判断と申告</th><td>税理士の方が行います。弊社が用意するのは、仕訳や試算表の下書きまでです。</td></tr>
 <tr><th>融資や返済の交渉</th><td>金融機関との交渉の代理は行っていません。</td></tr>
-<tr><th>最終の確認と決定</th><td>お客様に行っていただきます。AIが用意するのは下書きまでで、弊社が判断を代行することもありません。</td></tr>
+<tr><th>最終の確認と決定</th><td>お客様に行っていただきます。弊社が判断を代行することはありません。</td></tr>
 </tbody></table></div>
 </div></section>
 
