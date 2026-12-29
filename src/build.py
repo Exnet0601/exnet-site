@@ -963,7 +963,7 @@ keiei = f'''
 
 <section class="sec bg-alt" id="diff"><div class="wrap">
 {rule('AIの導入との違い')}
-<p class="lead-c">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
+<p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
 <div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
 <thead><tr><th></th><th>AIの導入</th><th>AI経営改善</th></tr></thead><tbody>
 <tr><th>目的</th><td>作業を早く終わらせる</td><td>経営者の時間をつくり、経営の仕事に使う</td></tr>
@@ -974,13 +974,13 @@ keiei = f'''
 
 <section class="sec" id="flow"><div class="wrap">
 {rule('進め方')}
-<div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
+<div class="steps mt-64">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
 <div class="mt-64" style="max-width:var(--container-article);margin-inline:auto">{more('任せる仕事の例を動画で見る', 'ai/')}</div>
 </div></section>
 
 <section class="sec bg-alt" id="scope"><div class="wrap">
 {rule('お引き受けしていないこと')}
-<div class="tbl-wrap"><table class="tbl tbl--stack"><tbody>
+<div class="tbl-wrap mt-64"><table class="tbl tbl--stack"><tbody>
 <tr><th>税務の判断と申告</th><td>税理士の方が行います。弊社が用意するのは、仕訳や試算表の下書きまでです。</td></tr>
 <tr><th>融資や返済の交渉</th><td>金融機関との交渉の代理は行っていません。</td></tr>
 <tr><th>システムの開発</th><td>お使いのシステムとのつなぎ込みなど、開発が必要な部分は、開発会社の方にお願いしています。</td></tr>
