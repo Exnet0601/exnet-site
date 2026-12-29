@@ -447,7 +447,7 @@ def top_cols():
         t, _, sub = c['title'].partition('｜')
         out += (f'<a class="col-row" href="{c["fname"]}"><span class="col-date">{col_day(c).replace("-", ".")}</span>'
                 f'<h3 class="col-row__t">{t}</h3>' + (f'<span class="col-row__l">{sub}</span>' if sub else '') + f'{circle()}</a>')
-    return f'<div class="col-list">{out}</div>'
+    return f'<div class="col-list mt-64">{out}</div>'
 def top_news():
     '''お知らせの新しい3件。同じ掲載先が続くときは、いちばん新しい1件だけを出す。'''
     seen, picks = set(), []
@@ -878,7 +878,7 @@ ai = f'''
 {rule('エクスネットについて')}
 <p class="lead-c">AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。</p>
 <div class="rows rows--grid">
-<a class="ex-row" href="index.html"><span>トップページ<small>面談で決まる件数から見直す、マーケティングの伴走支援</small></span>{circle()}</a><a class="ex-row" href="company.html"><span>会社情報<small>会社概要・沿革・代表</small></span>{circle()}</a>
+<a class="ex-row" href="index.html"><span>トップページ<small>AI経営改善と、マーケティング支援のご案内</small></span>{circle()}</a><a class="ex-row" href="company.html"><span>会社情報<small>会社概要・沿革・代表</small></span>{circle()}</a>
 <a class="ex-row" href="message.html"><span>代表メッセージ<small>代表取締役 猪飼 智弘</small></span>{circle()}</a><a class="ex-row" href="column.html"><span>コラム<small>面談と記録の話</small></span>{circle()}</a>
 </div></div></section>
 '''
