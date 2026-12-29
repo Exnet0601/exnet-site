@@ -967,7 +967,7 @@ doc('ai/index.html', 'AIの導入支援', ai, 'ai', extra_js=AI_DM_JS + AI_JS)
 AI_KEIEI_BOOK = AI_BOOK.replace('utm_source=exnet_ai&', 'utm_source=exnet_aikeiei&')   # このページからの申し込みを、/ai/ と分けて数える
 DESC['ai-keiei.html'] = ('株式会社エクスネットのAI経営改善は、日々の作業をAIに任せて経営者の時間をつくり、その時間を人と会うことや数字の判断に使えるようにするご支援です。'
                          '行っている理由、AIの導入との違い、進め方をまとめました。')
-TITLES['ai-keiei.html'] = 'AI経営改善｜経営者の時間を、本来の仕事へ'
+TITLES['ai-keiei.html'] = 'AI経営改善｜経営者の時間を本来の仕事へ'
 KEIEI_MAIL = ai_mail('【AI経営改善】ご相談', 'ご紹介者・お会いした場（あれば）：')
 keiei_steps = [
  ('01', '無料相談（45分）', '何をAIに任せるかを決める', 'お客様の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。ご依頼いただくかどうかは、費用をお伝えしたあとにお決めください。'),
@@ -976,7 +976,7 @@ keiei_steps = [
  ('04', '30日後のお打ち合わせ（30分）', '空いた時間の使い道を決める', 'お客様を訪ねる、数字を見て次の手を考えるなど、空いた時間を何に充てるかを一緒に決めます。次の仕事もAIに任せるかどうかは、このときにお客様に決めていただきます。'),
 ]
 keiei = f'''
-<section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を、<br>本来の仕事へ</h1>
+<section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を<br>本来の仕事へ</h1>
 <p>本来、経営者にしかできない仕事は、人と直接会って関係を築くことと、<br class="pc">数字を見て判断することだと考えています。<br>AI経営改善は、日々の作業をAIに任せて、その仕事に使える時間をつくるご支援です。</p>
 <div class="ex-hero__cta"><a class="ex-btn ex-btn--on-navy" href="#flow">進め方を見る<span class="ex-arrow">→</span></a><a class="ex-btn ex-btn--on-navy-fill" href="{AI_KEIEI_BOOK}" data-ai-book>無料相談<span class="ex-arrow">→</span></a></div></div></div></section>
 
