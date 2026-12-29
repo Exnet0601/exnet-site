@@ -392,8 +392,12 @@ NEWS = [
 # ====================================================================
 _tc = sorted((json.load(open(_p, encoding='utf-8')) for _p in sorted(glob.glob(os.path.join(HERE, 'columns', '*.json')))), key=lambda c: c.get('date', '2026-10-17'), reverse=True)[:2]
 def top_news():
-    '''新着情報：お知らせの新しい3件とコラムの新しい2件を、日付順に並べる。'''
-    rows = [(d, 'お知らせ', t, u or 'company.html#news', bool(u)) for d, t, u, _, _ in NEWS[:3]] + \
+    '''新着情報：お知らせの新しい3件とコラムの新しい2件を、日付順に並べる。同じ掲載先が続くときは、いちばん新しい1件だけを出す。'''
+    seen, picks = set(), []
+    for n in NEWS:
+        if n[4] and n[4] in seen: continue
+        seen.add(n[4]); picks.append(n)
+    rows = [(d, 'お知らせ', t, u or 'company.html#news', bool(u)) for d, t, u, _, _ in picks[:3]] + \
            [(c.get('date', '2026-10-17'), 'コラム', c['title'], c['fname'], False) for c in _tc]
     rows.sort(key=lambda x: x[0], reverse=True)
     ext = ' target="_blank" rel="noopener"'
@@ -422,14 +426,10 @@ top = f'''
 <div class="fv__band-low"></div>
 </section>
 
-<section class="sec--lg"><div class="wrap">
-<div class="ex-heading"><h2>考え方</h2><p><span>お客様とご一緒するうえで、</span><span>弊社が決めていることです。</span></p></div>
-<div class="features">
-{top_feature('01', '最終の決定は<br>お客様にお願いする')}
-{top_feature('02', '判断のしかたを<br>お客様の社内に残す')}
-{top_feature('03', '自社で確かめた方法を<br>お渡しする')}
-</div>
-<div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
+<section class="sec"><div class="wrap">
+<div class="ex-heading"><h2>新着情報</h2></div>
+{top_news()}
+<div class="btn-row top-news__btn">{btn('お知らせ一覧', 'company.html#news', 'secondary', 'ex-btn--section')}{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
@@ -439,10 +439,14 @@ top = f'''
 {top_row('料金と契約', 'price.html')}{top_row('DX戦略', 'dx.html')}
 </div></div></section>
 
-<section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>新着情報</h2></div>
-{top_news()}
-<div class="btn-row top-news__btn">{btn('お知らせ一覧', 'company.html#news', 'secondary', 'ex-btn--section')}{btn('コラム一覧', 'column.html', 'secondary', 'ex-btn--section')}</div>
+<section class="sec--lg"><div class="wrap">
+<div class="ex-heading"><h2>大切にしていること</h2><p><span>ご支援するときに、</span><span>心がけていることです。</span></p></div>
+<div class="features">
+{top_feature('01', '最終のご判断は<br>お客様にお任せする')}
+{top_feature('02', '進めたやり方を<br>お客様の社内に残す')}
+{top_feature('03', '自社で試した方法を<br>お伝えする')}
+</div>
+<div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
