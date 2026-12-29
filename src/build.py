@@ -54,7 +54,7 @@ def rel_cols(fnames, h2=True):
 def btn(label, href, kind='primary', extra=''): return f'<a class="ex-btn ex-btn--{kind} {extra}" href="{href}">{label}<span class="ex-arrow">→</span></a>'
 
 # 2本柱をそのまま並べる（12-29 代表）。料金と契約はマーケティング支援だけのものなので、ナビには出さず、マーケティング支援のページ・トップの会社情報・フッターから入る
-NAV = [('ai', 'AI経営改善', 'ai/'), ('service', 'マーケティング支援', 'service.html'), ('case', '事例', 'case.html'),
+NAV = [('ai', 'AI経営改善', 'ai-keiei.html'), ('service', 'マーケティング支援', 'service.html'), ('case', '事例', 'case.html'),
        ('approach', '考え方', 'approach.html'), ('company', '会社情報', 'company.html')]
 UTIL = [('コラム', 'column.html'), ('お知らせ', 'company.html#news'), ('代表メッセージ', 'message.html')]
 
@@ -102,7 +102,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div class="foot__in">
 <div><div class="foot__logo">{logo("lg-f")}</div><p class="foot__addr">株式会社エクスネット<br>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX<br>03-6262-1694</p></div>
 <div class="foot__map">
-<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
+<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai-keiei.html">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
@@ -267,7 +267,7 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
     if not os.environ.get('SITE_ARTIFACT'): head += analytics(fname)   # プレビューでは計測しない
     if lp:
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n<footer class="lp-foot">© Exnet Co., Ltd.</footer></div>{TOP_JS}{extra_js}'
-    elif fname == 'ai/index.html':   # AI導入支援：共通のメニューを付ける（12-29 代表）。下の相談の帯はページの中にあるので付けない
+    elif fname in ('ai/index.html', 'ai-keiei.html'):   # AI導入支援：共通のメニューを付ける（12-29 代表）。下の相談の帯はページの中にあるので付けない
         inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
     elif simple:   # 診断の結果（/ai/shindan.html）：ヘッダーはロゴだけ、下は通常のフッター（会社の住所とサイトマップ）
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{extra_js}'
@@ -277,6 +277,7 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
         html = head + '\n' + inner
     else:
         html = f'<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head><body>\n{inner}\n</body></html>'
+    if fname == 'ai-keiei.html': html = html.replace(AI_BOOK, AI_KEIEI_BOOK)   # 共通ヘッダーのボタンも、このページからの申し込みとして数える
     if '/' in fname:   # フォルダの中のページ（ai/index.html）：サイト直下からの相対パスで書いた href・src を、1つ上からの形に直す
         html = re.sub(r'((?:href|src|srcset|poster)=")(?!https?:|/|#|mailto:|tel:|data:|\.\./)', r'\1../', html)
         os.makedirs(os.path.dirname(os.path.join(OUT, fname)), exist_ok=True)
@@ -482,7 +483,7 @@ top = f'''
 <section class="sec"><div class="wrap">
 <div class="ex-heading"><h2>サービス</h2><p><span>AI経営改善と、</span><span>マーケティング。</span><span>2つのご支援を</span><span>行っています。</span></p></div>
 <div class="panels">
-<a class="ex-panel" href="ai/"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
+<a class="ex-panel" href="ai-keiei.html"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
 <dl><dt>ご相談の例</dt><dd>毎月の決まった仕事に、社長や社員の時間が取られている</dd><dt>ご支援</dt><dd>仕事の中身を一緒に見直し、AIに任せるものを決めて、社内で使われ続けるところまでお手伝いします</dd></dl></a>
 <a class="ex-panel" href="service.html"><div class="ex-panel__head"><h3>マーケティング支援</h3>{circle()}</div>
 <dl><dt>ご相談の例</dt><dd>講座や士業の面談で、決まる件数が安定しない</dd><dt>ご支援</dt><dd>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</dd></dl></a>
@@ -803,14 +804,14 @@ ai_faq = [
  ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、最初の1つをつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
 ]
 ai = f'''
-<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
+<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI経営改善', 'ai-keiei.html'), ('AIの導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
 <div class="fv4 ai-top__fv wrap wrap--fv">
 <div class="ai-top__media">
 <div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
 <div class="ai-video"><video autoplay muted loop playsinline controls preload="auto" poster="{_v0[3]}" width="1280" height="720" data-ai-video><source src="{_v0[2]}" type="video/mp4">お使いのブラウザでは動画を再生できません。</video></div>
 <p class="ai-top__cap" data-ai-cap>{_v0[4]}</p></div>
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
-<p class="fv4__name">株式会社エクスネット　AI経営改善</p>
+<p class="fv4__name">株式会社エクスネット　AIの導入支援</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
 <p class="fv4__lead">毎週くり返す仕事から1つを選び、使われるまでつくります。<br>空いた時間を、社長が本当に必要な仕事に使えるようにします。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料相談を申し込む（45分）<span class="ex-arrow">→</span></a></div>
@@ -919,6 +920,85 @@ AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEac
          "if(b.hasAttribute('data-ai-scroll'))document.querySelector('.ai-switch').scrollIntoView({behavior:'smooth',block:'start'});});});"
          "})();</script>")
 doc('ai/index.html', 'AIの導入支援', ai, 'ai', extra_js=AI_DM_JS + AI_JS)
+# ====================================================================
+# AI経営改善（/ai-keiei.html）。サイトのメニュー・トップの「AI経営改善」から来る人向け（12-29 代表：/ai/ とは別に、なぜ行っているかと中身を語るページ）
+# /ai/ は外部（名刺・ビジネスモール・フォームDM）から来る人向けに、URL も動画もそのまま残す。ページの名前は「AIの導入支援」
+# 並び：なぜ行っているか（言葉は代表メッセージから）→ 弊社で起きたこと → AIの導入との違い → 進め方 → お引き受けしていないこと → 無料相談
+# 料金は載せない。税務相談・返済の交渉の代理と読める書き方をしない。dx.html・message.html の文は変えない（審査中）
+# ====================================================================
+AI_KEIEI_BOOK = AI_BOOK.replace('utm_source=exnet_ai&', 'utm_source=exnet_aikeiei&')   # このページからの申し込みを、/ai/ と分けて数える
+DESC['ai-keiei.html'] = ('株式会社エクスネットのAI経営改善は、日々の作業をAIに任せて経営者の時間をつくり、その時間を人と会うことや数字の判断に使えるようにするご支援です。'
+                         '行っている理由、AIの導入との違い、進め方をまとめました。')
+TITLES['ai-keiei.html'] = 'AI経営改善｜経営者の時間を、本来の仕事へ'
+keiei_steps = [
+ ('01', '無料相談（45分）', '何をAIに任せるかを決める', 'お客様の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
+ ('02', '最初の1つをつくる', 'AIが毎日こなせる形にする', '決めた仕事を、AIが毎日こなせる形につくります。AIが用意するのは下書きまでで、確認と判断は人が行います。'),
+ ('03', '30日、一緒に直す', '社内で使われるところまで', '動き始めてから30日は、実際の使われ方を見ながら調整します。あわせて、どのくらい時間が空いたかを確かめます。'),
+ ('04', '30日後のお打ち合わせ（30分）', '空いた時間の使い道を決める', '空いた時間を、どの経営の仕事に使うかを一緒に決めます。次にAIに任せる仕事が必要かどうかも、このときに判断します。'),
+]
+keiei = f'''
+<section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を、<br>本来の仕事へ</h1>
+<p>本来、経営者にしかできない仕事は、人と直接会って関係を築くことと、<br class="pc">数字を見て判断することだと考えています。<br>AI経営改善は、日々の作業をAIに任せて、その仕事に使える時間をつくるご支援です。</p>
+<div class="ex-hero__cta"><a class="ex-btn ex-btn--on-navy" href="#flow">進め方を見る<span class="ex-arrow">→</span></a><a class="ex-btn ex-btn--on-navy-fill" href="{AI_KEIEI_BOOK}" data-ai-book>無料相談<span class="ex-arrow">→</span></a></div></div></div></section>
+
+<section class="sec bg-alt" id="why"><div class="wrap">
+{rule('AI経営改善を行う理由')}
+<div class="wrap--article prose mt-64" style="margin-inline:auto;padding:0">
+<p>中小企業の経営者は、日々の作業に多くの時間をとられています。弊社代表の猪飼も、創業から長く同じ状況でした。人に会いに行ったほうがよいと分かっていながら、業務に追われて動けない年が続きました。</p>
+<p>その時間を経営者の方に取り戻していただくことが、弊社がこのご支援を行う理由です。</p>
+<p>AIの導入は、そのための手段と考えています。作業が早く終わるようになったら、空いた時間をどの経営の仕事に使うかまで、一緒に決めていきます。</p>
+<div class="mt-40">{more('代表メッセージを読む', 'message.html')}</div>
+</div>
+</div></section>
+
+<section class="sec" id="own"><div class="wrap">
+{rule('弊社で起きたこと')}
+<div class="feat keiei-own mt-64"><div class="feat__media">{fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '例：毎月の経理に、代表が使う時間', ('以前', 'いま'))}</div><div>
+<h3>空いた時間で、経営者との交流に出掛けるようになりました</h3>
+<div class="prose"><p>毎月の経理は、AIに任せた仕事の一例です。代表が行うのは、ログインと試算表の確認だけです。ほかにもこの1年で、次の仕事をAIに任せられるようになりました。</p>
+<ul><li>お客様への毎月の請求</li><li>打ち合わせの記録の整理と、約束や期日のお知らせ</li><li>初めてお会いする方との面談前の下調べ</li><li>記事や連絡文の下書き</li></ul>
+<p>日々の作業をAIに任せたことで時間ができ、2026年から、代表が経営者の交流会に出掛けています。以前は、やりたくてもできなかったことです。</p></div>
+{more('経理をAIに任せた記録を読む', 'column-keiri-ai.html')}
+<p class="note mt-24">時点：2026年12月（時間は代表の申告）</p></div></div>
+</div></section>
+
+<section class="sec bg-alt" id="diff"><div class="wrap">
+{rule('AIの導入との違い')}
+<p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
+<div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
+<thead><tr><th></th><th>AIの導入</th><th>AI経営改善</th></tr></thead><tbody>
+<tr><th>目的</th><td>作業を早く終わらせる</td><td>経営者の時間をつくり、<span class="pc-line">売上や利益の改善につなげる</span></td></tr>
+<tr><th>最初に見るもの</th><td>AIに任せたい作業</td><td>1週間の仕事の全体</td></tr>
+<tr><th>最後に決めること</th><td>AIの使い方と、社内の担当</td><td>空いた時間を、何に使うか</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="sec" id="flow"><div class="wrap">
+{rule('進め方')}
+<div class="steps mt-64">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
+<div class="mt-64" style="max-width:var(--container-article);margin-inline:auto">{more('任せる仕事の例を動画で見る', 'ai/')}</div>
+</div></section>
+
+<section class="sec bg-alt" id="scope"><div class="wrap">
+{rule('お引き受けしていないこと')}
+<div class="tbl-wrap mt-64"><table class="tbl tbl--stack"><tbody>
+<tr><th>税務の判断と申告</th><td>税理士の方が行います。弊社が用意するのは、仕訳や試算表の下書きまでです。</td></tr>
+<tr><th>融資や返済の交渉</th><td>金融機関との交渉の代理は行っていません。</td></tr>
+<tr><th>最終の確認と決定</th><td>お客様に行っていただきます。弊社が判断を代行することはありません。</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+{dash('まずは、1週間のお仕事を<br class="sp">伺わせてください')}
+<div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>AIに任せる最初の1つを、一緒に決めます。日時を選んで、お名前・メール・会社名をご入力ください。</p></div>
+<a class="ex-btn ex-btn--primary" href="{AI_KEIEI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
+<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
+</div></section>
+'''
+KEIEI_JS = ("<script>(function(){[['[data-ai-mail]','ai_contact_mail'],['[data-ai-book]','ai_tanaoroshi_click']].forEach(function(x){document.querySelectorAll(x[0]).forEach(function(a){"
+            "a.addEventListener('click',function(){if(window.gtag)gtag('event',x[1]);});});});})();</script>")
+doc('ai-keiei.html', 'AI経営改善', keiei, 'ai', extra_js=KEIEI_JS)
+
 
 # ── 経理のAI簡易診断の結果（フォームDMの申し込みページ → 自動メールのリンクで開く。noindex、メニューには出さない） ──
 # 中身の出し分けは src/shindan.js。選択肢はUTAGEのフォームと同じ順番にする（design/utage/keiri-shindan/README.md）
@@ -1656,7 +1736,7 @@ contact = f'''<div class="lp">
 <p class="note">数字は、<a class="ex-ul" href="sheet.html">商談歩留まり試算ツール</a>で先に出しておくこともできます。</p>
 <p class="note">事前にご用意いただけると助かるもの：直近のご商談の録画、トークスクリプト、提案資料のいずれか1つ。なくてもご相談いただけます。</p>
 <h2>別の窓口</h2><p style="margin-top:var(--space-8)">まずは資料で確かめたい方は</p>{more('資料請求へ', 'download.html')}
-<p style="margin-top:var(--space-24)">AIに任せる最初の仕事を決めたい方は</p>{more('AI経営改善の無料相談へ', 'ai/#contact')}
+<p style="margin-top:var(--space-24)">AIに任せる最初の仕事を決めたい方は</p>{more('AI経営改善の無料相談へ', 'ai-keiei.html#contact')}
 <p class="note">その他のお問い合わせ（取材・協業など）：<a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></p>
 </div>
 </div>'''
@@ -1843,7 +1923,7 @@ doc('dx.html', 'DX戦略', dx, 'company')
 notfound = f"""
 {phead([('ホーム', 'index.html'), ('ページが見つかりません', None)], 'NOT FOUND', 'ページが見つかりません', 'お探しのページは、移動したか削除された可能性があります。サイトを新しくしたため、以前のURLが変わっています。', False)}
 <section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading">
-<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="ai/">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
+<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="ai-keiei.html">AI経営改善</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
 </div></section>
 """
 doc('404.html', 'ページが見つかりません', notfound)
@@ -2086,7 +2166,7 @@ LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'マーケティング�
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
               'column-ad-fee.html': 'コラム：広告代理店の手数料と成果報酬の違い', 'column-lost-deals.html': 'コラム：決まらなかったお客様へのご連絡', 'column-platform-risk.html': 'コラム：広告やLINEが止まったときの備え', 'column-outsourcing.html': 'コラム：マーケティングの丸投げがうまくいかない理由',
               'column-no-show.html': 'コラム：予約した面談に来てもらえないとき', 'column-line-consult.html': 'コラム：LINEから個別相談の申し込みが来ないとき', 'column-cost-per-meeting.html': 'コラム：広告を面談1件あたりの広告費で見る',
-              'download.html': '資料請求', 'contact.html': 'マーケティングの無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'dx.html': 'DX戦略', 'ai/': 'AI経営改善'}
+              'download.html': '資料請求', 'contact.html': 'マーケティングの無料相談', 'privacy.html': 'プライバシーポリシー', 'security.html': '情報セキュリティ基本方針', 'dx.html': 'DX戦略', 'ai-keiei.html': 'AI経営改善', 'ai/': 'AIの導入支援'}
 # 面談で実際に聞かれた質問から足したFAQ（2026-12-08〜）。各ページのFAQと同じ文を llms.txt にも載せる
 LLMS_FAQ = [FAQ_BTOC, FAQ_INHOUSE, FAQ_AI_FLOW]
 open(os.path.join(OUT, 'llms.txt'), 'w').write(
