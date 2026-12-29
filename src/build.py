@@ -992,7 +992,7 @@ KEIEI_FIG = ('<figure class="fig keiei-fig mt-64" aria-label="仕事をAIに任�
   + '</ul></div></div></figure>')
 keiei = f'''
 <section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を<br>本来の仕事へ</h1>
-<p>本来、経営者にしかできない仕事は、人と直接会って関係を築くことと、<br class="pc">数字を見て判断することだと考えています。<br>AI経営改善は、日々の作業をAIに任せて、その仕事に使える時間をつくることで、<br class="pc">会社の売上と利益の改善につなげます。</p>
+<p>本来、経営者にしかできない仕事は、人と直接会って関係を築くことと、<br class="pc">数字を見て判断することだと考えています。<br>AI経営改善とは、日々の作業をAIに任せ、その仕事に使える時間をつくり、<br class="pc">会社の売上と利益の改善につなげる支援です。</p>
 <div class="ex-hero__cta"><a class="ex-btn ex-btn--on-navy" href="#flow">進め方を見る<span class="ex-arrow">→</span></a><a class="ex-btn ex-btn--on-navy-fill" href="{AI_KEIEI_BOOK}" data-ai-book>無料相談<span class="ex-arrow">→</span></a></div></div></div></section>
 
 <section class="sec bg-alt" id="why"><div class="wrap">
@@ -2193,7 +2193,7 @@ print('built:', sorted(os.listdir(OUT)))
 # ビルドのたびに全ページを今日にすると、検索エンジンが日付を信用しなくなるので自動では入れない。コラムの記事は COLUMNS の updated を使う
 PAGE_UPDATED = {
     '': '2026-12-30',
-    'ai-keiei.html': '2026-12-29',
+    'ai-keiei.html': '2026-12-30',
     'ai/': '2026-12-29',
     'service.html': '2026-12-30',
     'course.html': '2026-12-29',
