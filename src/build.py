@@ -362,7 +362,7 @@ def case_cards(tag, n=4):
          '毎月の経理をAIに任せ、代表が使う時間がまる1日から約10分に', '時点：2026年12月（時間は代表の申告）<br>代表の作業：ログインと、試算表の確認'),
         # トップは月間ROASを見せる（12-29 代表の指示）。面談に来てくださる割合は、事例一覧と事例のページに載せる
         ('case-edu.html', fig_change('90', '466', '%', '月間ROAS（広告費に対する売上）'), 'マーケティング', 'お客様の事例',
-         '高単価BtoC教育サービスで、<span style="white-space:nowrap">月間ROASを</span>90%から466%まで大幅改善', '期間：6ヶ月<br>支援内容：Facebook広告の運用と、支援全体') if n == 3 else
+         '高単価BtoC教育サービスで、<span style="white-space:nowrap">月間ROASを</span>90%から466%まで大幅改善', '期間：6ヶ月<br>面談に来てくださる割合：31.3%から63.2%に') if n == 3 else
         ('case-edu.html', fig_change('31.3', '63.2', '%', '予約した面談に、来てくださった割合'), 'マーケティング', 'お客様の事例',
          '高単価の教育サービスで、面談に来てくださる割合が31.3%から63.2%に', '期間：6ヶ月<br>売上：1,206万円（ご成約17件）'),
         # トップは売上だけを見せる（12-29 代表の指示）。面談・ご成約の件数は、事例一覧と事例のページに載せる
@@ -485,7 +485,7 @@ top = f'''
 <a class="ex-panel" href="ai/"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
 <dl><dt>ご相談の例</dt><dd>毎月の決まった仕事に、社長や社員の時間が取られている</dd><dt>ご支援</dt><dd>仕事の中身を一緒に見直し、AIに任せるものを決めて、社内で使われ続けるところまでお手伝いします</dd></dl></a>
 <a class="ex-panel" href="service.html"><div class="ex-panel__head"><h3>マーケティング支援</h3>{circle()}</div>
-<dl><dt>ご相談の例</dt><dd>面談はあるのに、決まる件数が安定しない</dd><dt>ご支援</dt><dd>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</dd></dl></a>
+<dl><dt>ご相談の例</dt><dd>講座や士業の面談で、決まる件数が安定しない</dd><dt>ご支援</dt><dd>いまあるご商談からのご成約を増やし、そのやり方を社内に残します</dd></dl></a>
 </div>
 </div></section>
 
@@ -498,9 +498,9 @@ top = f'''
 <section class="sec--lg"><div class="wrap">
 <div class="ex-heading"><h2>特長</h2></div>
 <div class="features">
-{top_feature('01', 'やり方が、<br>お客様の社内に残る', '何を試し、何が分かったかを記録します。操作の手順だけでなく、判断の基準が残るようにします。')}
+{top_feature('01', '新しく足す前に、<br>いまあるものを見直す', '広告を増やす前にいまあるご商談を、AIを入れる前にいまの仕事の中身を、一緒に見直します。')}
 {top_feature('02', '自社で確かめた<br>方法を使う', 'お渡しするやり方は、まず弊社で毎月使って確かめています。AIの活用も同じです。')}
-{top_feature('03', '最後に決めるのは<br>お客様', 'AIに任せるのは下書きまでです。弊社からもご提案しますが、最終のご判断はお客様にお願いしています。')}
+{top_feature('03', 'やり方が、<br>お客様の社内に残る', '何を試し、何が分かったかを記録します。操作の手順だけでなく、判断の基準が残るようにします。')}
 </div>
 <div class="btn-row">{btn('考え方を見る', 'approach.html', 'secondary', 'ex-btn--section')}</div>
 </div></section>
@@ -519,10 +519,11 @@ top = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京都千代田区<br><span>ご契約の前に</span><span>確認いただきたい情報も、</span><span>こちらにまとめています。</span></p></div>
+<a class="top-who" href="message.html"><img src="ikai.webp" alt="" width="88" height="88" loading="lazy"><span class="top-who__t"><small>代表取締役</small><b>猪飼 智弘</b><span>経営者の方に、本当に必要な仕事へ集中できる時間を取り戻していただきたいと考えています。</span></span>{circle()}</a>
 <div class="rows rows--grid">
-{top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
-{top_row('マーケティング支援の料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
-{top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
+{top_row('会社概要', 'company.html')}{top_row('マーケティング支援の料金と契約', 'price.html')}
+{top_row('PMVV', 'mission.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('DX戦略', 'dx.html')}{top_row('お知らせ', 'company.html#news')}
 </div></div></section>
 '''
 doc('index.html', '', top)
@@ -811,7 +812,7 @@ ai = f'''
 <div class="fv4__card ai-top__card"><div class="ai-top__text">
 <p class="fv4__name">株式会社エクスネット　AI経営改善</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
-<p class="fv4__lead">経理の下書きや面談の記録など、毎週くり返す仕事から<br class="pc">1つを選び、使われるまでつくります。</p>
+<p class="fv4__lead">毎週くり返す仕事から1つを選び、使われるまでつくります。<br>空いた時間を、社長が本当に必要な仕事に使えるようにします。</p>
 </div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料の棚卸し30分を申し込む<span class="ex-arrow">→</span></a></div>
 </div></div>
 </div>
