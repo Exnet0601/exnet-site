@@ -1333,3 +1333,10 @@ main p, main li { text-wrap: pretty; }
 @media (max-width: 767px) { .keiei-own .prose li { font-size: 14px; line-height: 24.5px; } }
 @media (min-width: 768px) { .pc-line { display: inline-block; } }  /* PCだけ、この言葉の前で改行する */
 @media (max-width: 767px) { .keiei-steps .ex-numh__sub { font-size: 12px; } }
+
+/* 2026-12-29 iPhone・iPad・MacのSafari系（iPhoneのBrave・Chromeも同じ）は、text-wrap: pretty だと全部の行を短めにそろえ、右に余白ができる。本文は幅いっぱいで折り返す */
+@supports (font: -apple-system-body) or (not (word-break: auto-phrase)) {
+  main p, main li, .entry p, .fv2__word, .sd-letter span[data-sd], .sdp-body p > span[data-sd], .sdp p, .sdp li, .sdp td { text-wrap: wrap; }
+  main h1, main h2, main h3, main h4 { word-break: keep-all; }  /* 見出しは文節の切れ目（build.py が入れる <wbr>）で折り返す */
+}
+@media (max-width: 359px) { main h1, main h2, main h3, main h4 { overflow-wrap: break-word; } }  /* 幅320pxの古い機種だけ、はみ出す前に折る */
