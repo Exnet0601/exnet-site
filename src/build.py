@@ -53,11 +53,17 @@ def rel_cols(fnames, h2=True):
     return (f'<h2>関連するコラム</h2>' if h2 else '') + f'<ul class="rel-cols">{items}</ul>'
 def btn(label, href, kind='primary', extra=''): return f'<a class="ex-btn ex-btn--{kind} {extra}" href="{href}">{label}<span class="ex-arrow">→</span></a>'
 
-NAV = [('service', 'サービス', 'service.html'), ('case', '事例', 'case.html'), ('price', '料金と契約', 'price.html'),
+# 2本柱をそのまま並べる（12-29 代表）。料金と契約はマーケティング支援だけのものなので、ナビには出さず、マーケティング支援のページ・トップの会社情報・フッターから入る
+NAV = [('ai', 'AI導入支援', 'ai/'), ('service', 'マーケティング支援', 'service.html'), ('case', '事例', 'case.html'),
        ('approach', '考え方', 'approach.html'), ('company', '会社情報', 'company.html')]
 UTIL = [('コラム', 'column.html'), ('お知らせ', 'company.html#news'), ('代表メッセージ', 'message.html')]
 
 def header(cur):
+    cta = '<a class="ex-btn ex-btn--secondary ex-btn--header" href="download.html">資料請求</a><a class="ex-btn ex-btn--primary ex-btn--header" href="contact.html">無料相談</a>'
+    mcta = '<a href="download.html">資料請求</a><a href="contact.html">無料相談（オンライン45分）</a>'
+    if cur == 'ai':   # 資料請求と無料相談（45分）はマーケティング支援のものなので、AI導入支援のページでは棚卸し30分の申し込みだけにする
+        cta = f'<a class="ex-btn ex-btn--primary ex-btn--header" href="{AI_BOOK}" data-ai-book>AI導入の相談</a>'
+        mcta = f'<a href="{AI_BOOK}" data-ai-book>AI導入の相談（オンライン30分）</a>'
     nav = ''.join(f'<a class="ex-ul{" is-current" if k == cur else ""}" href="{h}">{l}</a>' for k, l, h in NAV)
     util = ''.join(f'<a class="ex-ul" href="{h}">{l}</a>' for l, h in UTIL)
     menu = ''.join(f'<li><a href="{h}">{l}<span>›</span></a></li>' for _, l, h in NAV + [(0, 'コラム', 'column.html'), (0, '代表メッセージ', 'message.html'), (0, 'PMVV', 'mission.html')])
@@ -66,14 +72,14 @@ def header(cur):
 <div class="ex-header__util">{util}</div>
 <div class="ex-header__main"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-h")}</a></span>
 <nav class="ex-header__nav" aria-label="メインメニュー">{nav}</nav>
-<div class="ex-header__cta"><a class="ex-btn ex-btn--secondary ex-btn--header" href="download.html">資料請求</a><a class="ex-btn ex-btn--primary ex-btn--header" href="contact.html">無料相談</a></div></div>
+<div class="ex-header__cta">{cta}</div></div>
 </div></header>
 <header class="ex-mhead"><span class="ex-mhead__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-m")}</a></span><button class="ex-mhead__btn" id="menu-open" aria-label="メニューを開く" aria-controls="mmenu" aria-expanded="false"><i></i><i></i><i></i></button></header>
 </div>
 <div class="mmenu" id="mmenu" hidden><div class="ex-mmenu">
 <div class="ex-mmenu__top"><span class="ex-mmenu__logo">{logo("lg-mm")}</span><button class="ex-mmenu__close" id="menu-close" aria-label="メニューを閉じる">×</button></div>
 <ul>{menu}</ul>
-<div class="ex-mmenu__cta"><a href="download.html">資料請求</a><a href="contact.html">無料相談（オンライン45分）</a></div>
+<div class="ex-mmenu__cta">{mcta}</div>
 </div></div>'''
 
 FCTA_ITEMS = {
@@ -96,7 +102,7 @@ FOOTER = f'''<footer class="foot"><div class="wrap wrap--foot">
 <div class="foot__in">
 <div><div class="foot__logo">{logo("lg-f")}</div><p class="foot__addr">株式会社エクスネット<br>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX<br>03-6262-1694</p></div>
 <div class="foot__map">
-<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
+<div><h4>サービス</h4><ul><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="course.html">講座・スクールの方へ</a></li><li><a class="ex-ul" href="case.html">事例</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="approach.html">考え方</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="sheet.html">試算ツール</a></li></ul></div>
 <div><h4>会社情報</h4><ul><li><a class="ex-ul" href="company.html">会社概要</a></li><li><a class="ex-ul" href="message.html">代表メッセージ</a></li><li><a class="ex-ul" href="mission.html">PMVV</a></li><li><a class="ex-ul" href="dx.html">DX戦略</a></li><li><a class="ex-ul" href="company.html#news">お知らせ</a></li></ul></div>
 <div><h4>お問い合わせ</h4><ul><li><a class="ex-ul" href="download.html">資料請求</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ul></div>
 </div></div>
@@ -236,7 +242,7 @@ TITLES = {
     'message.html': '代表メッセージ｜代表取締役 猪飼智弘',
     'service.html': '高単価の商品・サービスの成約率を上げる、商談から入る伴走支援',
     'course.html': '講座・スクールの販売導線を、個別相談の成約率から見直すマーケティング支援',
-    'price.html': '料金と契約｜月額＋成果報酬型のマーケティング支援',
+    'price.html': 'マーケティング支援の料金と契約｜月額と成果報酬',
     'approach.html': '考え方｜高単価の商品・サービスは、広告より先に個別相談・商談から',
     'case.html': '事例｜高単価の商品・サービスで、面談と成約が増えた記録',
     'case-edu.html': '面談に来てくださる割合が倍に｜高単価の教育サービスの事例',
@@ -261,7 +267,9 @@ def doc(fname, title, body, cur=None, lp=False, extra_js='', fcta_skip=None, sim
     if not os.environ.get('SITE_ARTIFACT'): head += analytics(fname)   # プレビューでは計測しない
     if lp:
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n<footer class="lp-foot">© Exnet Co., Ltd.</footer></div>{TOP_JS}{extra_js}'
-    elif simple:   # メニューに出さないページ（/ai/）：ヘッダーはロゴだけ、下は通常のフッター（会社の住所とサイトマップ）
+    elif fname == 'ai/index.html':   # AI導入支援：共通のメニューを付ける（12-29 代表）。下の相談の帯はページの中にあるので付けない
+        inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
+    elif simple:   # 診断の結果（/ai/shindan.html）：ヘッダーはロゴだけ、下は通常のフッター（会社の住所とサイトマップ）
         inner = f'<div class="ex-root" id="top"><header class="lp-head"><span class="ex-header__logo"><a href="index.html" aria-label="エクスネット トップへ">{logo("lg-lp")}</a></span></header>\n<main>{body}</main>\n{FOOTER}</div>{TOP_JS}{extra_js}'
     else:
         inner = f'<div class="ex-root" id="top">{header(cur)}\n<main>{body}</main>\n{TOP_CTA if fname == 'index.html' else foot_cta(fcta_skip)}\n{FOOTER}</div>{TOP_JS}{MENU_JS}{extra_js}'
@@ -512,7 +520,7 @@ top = f'''
 <div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京商工会議所の会員です。<br><span>ご契約の前に</span><span>確認いただきたい情報も、</span><span>こちらにまとめています。</span></p></div>
 <div class="rows rows--grid">
 {top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
-{top_row('料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('マーケティング支援の料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
 {top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
 </div></div></section>
 '''
@@ -543,7 +551,7 @@ svc_faq = [
  ('どんな業種の実績がありますか。', 'スクール・講座、コンサルティング、士業など、面談で販売する高単価の商品・サービスが中心です。講座・スクールの方は、<a href="course.html">講座・スクール・コンサルティングの方へ</a>もご覧ください。'),
  ('どんな会社が向いていますか。', '面談で販売している、単価の高い商品・サービスをお持ちの会社です。すでに広告やLINEなどの導線があり、意思決定をされる方と直接やり取りできることを前提にしています。')]
 service = f'''
-{hero([('ホーム', 'index.html'), ('サービス', None)], '個別相談・商談の成約率から上げる、<br class="pc">マーケティングの伴走支援',
+{hero([('ホーム', 'index.html'), ('マーケティング支援', None)], '個別相談・商談の成約率から上げる、<br class="pc">マーケティングの伴走支援',
       '広告の成果は、面談のあとで決まります。だから広告を増やす前に、いまある面談で決まる件数から見直します。<br class="pc">受け皿、リスト、広告の順に御社のご担当者様と一緒に進め、そのやり方を御社の中に残します。')}
 <section class="sec bg-alt"><div class="wrap">
 {dash('集客の前に、<br>いまある商談を見直します')}
@@ -656,7 +664,7 @@ course_faq = [
  ('費用はいくらですか。', '月額は伴走型が44,000円、伴走＋実務型が99,000円（いずれも税込）で、6ヶ月のご契約です。詳しくは<a href="price.html">料金と契約</a>をご覧ください。'),
 ]
 course = f'''
-{hero([('ホーム', 'index.html'), ('サービス', 'service.html'), ('講座・スクール・コンサルティングの方へ', None)], '講座・スクールの売上は、<br class="pc">説明会と個別相談のあとで決まる。',
+{hero([('ホーム', 'index.html'), ('マーケティング支援', 'service.html'), ('講座・スクール・コンサルティングの方へ', None)], '講座・スクールの売上は、<br class="pc">説明会と個別相談のあとで決まる。',
       '講座・スクール・コンサルティングなど、個別相談で販売する高単価の商品の、<br class="pc">LINE登録からご成約までの導線を、個別相談の成約率から見直します。')}
 <section class="sec bg-alt"><div class="wrap">
 {dash('LINEを整えても、<br class="sp">個別相談で決まらない<br class="sp">講座の方へ')}
@@ -700,7 +708,7 @@ course = f'''
 <p class="lead-c">違いは、日々の実務を誰が担うかです。どちらでも、設計と数字の判断は弊社が担います。</p>
 <div class="two mt-40">
 <a href="service.html#ways"><h3>伴走型</h3><p>配信や運用は御社のご担当者様が行い、弊社は設計、数字の判断、原稿の用意と添削を担います。やり方を社内に残したい講座・スクール向けです。</p>{more('サービスの詳細', 'service.html').replace('<a class="ex-more" href="service.html">', '<span class="ex-more">').replace('</a>', '</span>')}</a>
-<a href="price.html"><h3>伴走＋実務型</h3><p>配信の修正、シナリオの差し替え、広告の運用まで、弊社の実務担当者が行います。社内に手を動かせる人がいない講座・スクール向けです。</p>{more('料金と契約', 'price.html').replace('<a class="ex-more" href="price.html">', '<span class="ex-more">').replace('</a>', '</span>')}</a>
+<a href="price.html"><h3>伴走＋実務型</h3><p>配信の修正、シナリオの差し替え、広告の運用まで、弊社の実務担当者が行います。社内に手を動かせる人がいない講座・スクール向けです。</p>{more('マーケティング支援の料金と契約', 'price.html').replace('<a class="ex-more" href="price.html">', '<span class="ex-more">').replace('</a>', '</span>')}</a>
 </div></div></section>
 
 <section class="sec" id="faq"><div class="wrap wrap--article">
@@ -728,7 +736,7 @@ course = f'''
 doc('course.html', '講座・スクール・コンサルティングの方へ', course, 'service')
 
 # ====================================================================
-# AIの導入支援（exnet.biz/ai/）。名刺のQR・ビジネスモール（#shiwake）から来る人向けで、メニューには出さない（11-28 代表承認）
+# AIの導入支援（exnet.biz/ai/）。名刺のQR・ビジネスモール（#shiwake）から来る人と、サイトのメニューから来る人向け（12-29 代表：共通のメニューに出す）
 # 主役は「AIを入れたいけれど、何から任せるか決まらない社長」。12-17 木坂視点で一本道に組み直した：
 # 並びは「3つの確認」の順。冒頭の動画（経理／面談の記録の切り替え）→ 現状 → なりたい姿 → 最初に任せる仕事の例2つ
 # → 進め方 → 自社で回している → お問い合わせ → よくある質問 → 開発会社の方へ（最下段）。
@@ -793,7 +801,7 @@ ai_faq = [
  ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、最初の1つをつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
 ]
 ai = f'''
-<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AIの導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
+<section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
 <div class="fv4 ai-top__fv wrap wrap--fv">
 <div class="ai-top__media">
 <div class="ai-switch"><p class="ai-switch__label">AIに任せると、ここまで用意されます</p><div class="ai-switch__btns" role="group" aria-label="動画の切り替え">{ai_switch}</div></div>
@@ -877,7 +885,7 @@ ai = f'''
 # 動画の切り替え：ボタン（冒頭・例のカード）で冒頭の1枠の動画を差し替える。再生は動画ごとに今までと同じイベント名で数える
 AI_DM_JS = ("<script>(function(){var f=new URLSearchParams(location.search).get('from')||'',S=f==='shindan';if(!S&&!/^dm-[a-z0-9]{1,8}$/.test(f))return;"
             "document.querySelectorAll('[data-ai-book]').forEach(function(a){a.href=S?" + json.dumps(SD_BOOK_URL + '?utm_source=keiri_shindan_ai&utm_medium=referral') + ":" + json.dumps(AI_SHINDAN) + "+'?from='+f;a.removeAttribute('data-ai-book');var c=a.closest('#contact');"
-            "a.firstChild.nodeValue=S?(c?'日時を選ぶ':'経理のAI化 無料相談を申し込む'):(c?'無料で診断する':'経理のAI簡易診断を受ける');"
+            "var h=a.closest('.ex-header,.mmenu');a.firstChild.nodeValue=h?(S?'無料相談':'無料診断'):S?(c?'日時を選ぶ':'経理のAI化 無料相談を申し込む'):(c?'無料で診断する':'経理のAI簡易診断を受ける');"
             "a.addEventListener('click',function(){if(window.gtag)gtag('event',S?'keiri_soudan_click':'ai_shindan_click');});});"
             "var b=document.querySelector('#contact .ex-dlbar');b.querySelector('h3').textContent=S?'経理のAI化 無料相談（オンライン30分）':'経理のAI簡易診断（無料）';"
             "b.querySelector('p').textContent=S?'いまの経理の流れを伺いながら、AIに任せられる作業をお伝えします。デモンストレーションもご覧いただけます。日時を選んで、お名前・メール・会社名を入れるだけです。'"
@@ -908,7 +916,7 @@ AI_JS = ("<script>(function(){document.querySelectorAll('[data-ai-mail]').forEac
          "document.querySelectorAll('[data-ai-show]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-ai-show'));"
          "if(b.hasAttribute('data-ai-scroll'))document.querySelector('.ai-switch').scrollIntoView({behavior:'smooth',block:'start'});});});"
          "})();</script>")
-doc('ai/index.html', 'AIの導入支援', ai, simple=True, extra_js=AI_DM_JS + AI_JS)
+doc('ai/index.html', 'AIの導入支援', ai, 'ai', extra_js=AI_DM_JS + AI_JS)
 
 # ── 経理のAI簡易診断の結果（フォームDMの申し込みページ → 自動メールのリンクで開く。noindex、メニューには出さない） ──
 # 中身の出し分けは src/shindan.js。選択肢はUTAGEのフォームと同じ順番にする（design/utage/keiri-shindan/README.md）
@@ -1220,7 +1228,7 @@ price_faq = [
  ('伴走型から伴走＋実務型へ、途中で変えられますか。', '入り方の切り替えは、原則として6ヶ月の満了時に承ります。継続を選ばれるときに、入り方も選び直せます。'),
  ('LPやLINEの構築は月額に含まれますか。', '含まれません。LP制作やUTAGEの初期構築など、新たに作る作業は1件ごとにお見積りします。お見積りは制作費とディレクション費（完成イメージのすり合わせ・確認）を分けてお示しし、ご了承をいただいてから着手します。着手の前に、完成イメージに近い参考例を1つお送りください。修正は2回まで含み、3回目以降は改めてお見積りします。')]
 price = f'''
-{hero([('ホーム', 'index.html'), ('サービス', 'service.html'), ('料金と契約', None)], '料金と契約',
+{hero([('ホーム', 'index.html'), ('マーケティング支援', 'service.html'), ('マーケティング支援の料金と契約', None)], 'マーケティング支援の料金と契約',
       'いただくのは、月額と、弊社が担当した経路から生まれた売上に対する成果報酬だけです。<br class="pc">設計費や着手金はいただきません。', False)}
 <section class="sec bg-alt" id="monthly"><div class="wrap">
 {rule('月額')}
@@ -1276,7 +1284,7 @@ price = f'''
 {rel_cols(['column-ad-fee.html', 'column-outsourcing.html', 'column-cost-per-meeting.html'], False)}
 </div></section>
 '''
-doc('price.html', '料金と契約', price, 'price')
+doc('price.html', 'マーケティング支援の料金と契約', price, 'service')
 
 # ====================================================================
 # 考え方
@@ -1320,7 +1328,7 @@ approach = f'''
 <div class="feat feat--rev"><div class="feat__media">{fig_fee()}</div><div>{numh('02', '特長②', '増えた売上からだけ、<br>成果報酬をいただく', 'h2')}
 <div class="prose"><p>広告運用の対価を「広告費の◯%」でいただく形にすると、運用する側は「広告費を上げてください」としか言えなくなります。月額のほかは、弊社が担当した経路から増えた売上の一部だけをいただきます。御社だけがリスクを負う形にはしたくないと考えているためです。</p>
 <p>一方で、完全な成果報酬にはしていません。そうすると、最短で数字が出る施策しか打てなくなり、リストの育成のように時間のかかる打ち手が後回しになるためです。月額の運用費は、その時間のかかる仕事にも取り組むためのものです。</p></div>
-{more('料金と契約を見る', 'price.html')}</div></div>
+{more('マーケティング支援の料金と契約', 'price.html')}</div></div>
 <div class="feat"><div class="feat__media">{fig_record()}</div><div>{numh('03', '特長③', 'やり方が御社に残る', 'h2')}
 <div class="prose"><p>ご契約が終わったあとに何も残らず、ゼロからやり直しになることは避けなければならないと考えています。そのため毎週、仮説を立て、試し、分かったことを記録に残します。</p>
 <p>いずれ弊社がいなくても回る状態になれば、その時は離れていただいて構いません。</p></div></div></div>
@@ -1516,7 +1524,7 @@ case1 = f'''
 <h2>お客様の支援にどう生かしているか</h2>
 <p>このやり方は、お客様のハウスリストへの働きかけにも使っています。これまでに失注したお客様にも、その方の状況に合わせた言葉で、もう一度ご連絡します。</p>
 {rel_cols(['column-lost-deals.html', 'column-platform-risk.html'])}
-<div class="end-links">{more('考え方を見る', 'approach.html#systems')}{more('サービス', 'service.html')}{more('料金と契約', 'price.html')}</div>
+<div class="end-links">{more('考え方を見る', 'approach.html#systems')}{more('マーケティング支援', 'service.html')}{more('マーケティング支援の料金と契約', 'price.html')}</div>
 </div></div></div>
 '''
 doc('case-exnet-form-dm.html', '843通の問い合わせフォーム営業から', case1, 'case')
@@ -1552,7 +1560,7 @@ case_page('case-edu.html', '高単価の教育サービス', 'お客様の事例
      '<tr><td>月の広告費に対する売上（ROAS）</td><td>90%</td><td>466%</td></tr></tbody></table></div>',
      '数字が整ってきた後半の3ヶ月は、広告費に対する売上が328%、月の売上は平均259万円でした。']),
    ('この事例から言えること', ['広告で集めた方が面談に来てくださらなければ、その分の広告費は売上につながりません。来てくださる割合が2倍になれば、同じ広告費のままで、お話しできる方が2倍になります。'])],
-  [('考え方を見る', 'approach.html'), ('サービス', 'service.html'), ('料金と契約', 'price.html')], ['column-no-show.html', 'column-line-consult.html'])
+  [('考え方を見る', 'approach.html'), ('マーケティング支援', 'service.html'), ('マーケティング支援の料金と契約', 'price.html')], ['column-no-show.html', 'column-line-consult.html'])
 
 case_page('case-exnet-btob.html', '弊社自身の高単価サービス', '弊社自身の取り組み',
   '弊社自身の高単価サービスで、面談95件からご成約13件、売上1,602万円',
@@ -1563,7 +1571,7 @@ case_page('case-exnet-btob.html', '弊社自身の高単価サービス', '弊�
   [('自社の数字を載せている理由', ['弊社は、お客様におすすめすることを、先に自社の商品で確かめています。これは、そのうちの1つの商品の、1年分の数字です。']),
    ('どうなったか', ['面談のご予約は125件で、そのうち95件（76%）の方が実際に面談に来てくださいました。そこから13件のご成約につながり、売上は1,602万円でした。ご成約1件あたりの平均は約123万円です。広告費は約188万円で、売上は広告費の約8.5倍（ROAS 約854%）です。']),
    ('お客様の支援にどう生かしているか', ['面談の予約、実際の面談、ご成約の3つを、毎月同じ形で数えています。お客様の支援でも、この3つの数字を毎週の報告に載せ、どこで止まっているかを一緒に見ます。'])],
-  [('考え方を見る', 'approach.html'), ('サービス', 'service.html'), ('料金と契約', 'price.html')], ['column-cost-per-meeting.html', 'column-before-ads.html'])
+  [('考え方を見る', 'approach.html'), ('マーケティング支援', 'service.html'), ('マーケティング支援の料金と契約', 'price.html')], ['column-cost-per-meeting.html', 'column-before-ads.html'])
 
 
 # ====================================================================
@@ -1699,12 +1707,12 @@ b = f'''{phead([('ホーム', 'index.html'), ('サービス資料', None)], 'SER
 <ul class="list-dash"><li>商談から入る理由と、4つの打ち手の順番</li><li>伴走型と伴走＋実務型の違い</li><li>月額、成果報酬、契約期間の条件</li><li>最初の2週間でお渡しするもの</li></ul>
 <h2 class="material-h">いまのご商談を、直接見てほしい方は</h2>
 <p>無料相談（オンライン45分）で、いまのご商談と導線を拝見し、どこから手を付けるとよいかをお伝えします。</p>
-<div class="end-links" style="margin-top:var(--space-16)">{more('無料相談を申し込む', 'contact.html')}{more('料金と契約を見る', 'price.html')}</div>
+<div class="end-links" style="margin-top:var(--space-16)">{more('無料相談を申し込む', 'contact.html')}{more('マーケティング支援の料金と契約', 'price.html')}</div>
 </div></section>'''
 MATERIAL_JS = "<script>(function(){var a=document.querySelector('[data-material]');if(a)a.addEventListener('click',function(){if(window.gtag)gtag('event','open_material',{file:a.getAttribute('href')});});})();</script>"
 doc('material.html', 'サービス資料', b, fcta_skip='download', extra_js=MATERIAL_JS)
 thanks('thanks-contact.html', 'お申し込みありがとうございます', 'ご予約の内容と、オンライン会議のURLをメールでお送りしました。ご商談の録画や資料があれば、当日までにお送りいただけると、より具体的なお話ができます。',
-       [('料金と契約を見る', 'price.html'), ('代表メッセージを読む', 'message.html')], 'contact')
+       [('マーケティング支援の料金と契約', 'price.html'), ('代表メッセージを読む', 'message.html')], 'contact')
 
 # ====================================================================
 # プライバシーポリシー（たたき台）
@@ -1831,7 +1839,7 @@ doc('dx.html', 'DX戦略', dx, 'company')
 notfound = f"""
 {phead([('ホーム', 'index.html'), ('ページが見つかりません', None)], 'NOT FOUND', 'ページが見つかりません', 'お探しのページは、移動したか削除された可能性があります。サイトを新しくしたため、以前のURLが変わっています。', False)}
 <section class="sec" style="padding-top:0"><div class="wrap wrap--narrow reading">
-<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="service.html">サービス</a></li><li><a class="ex-ul" href="price.html">料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
+<ol class="list-dash" style="list-style:none"><li><a class="ex-ul" href="index.html">トップページ</a></li><li><a class="ex-ul" href="ai/">AI導入支援</a></li><li><a class="ex-ul" href="service.html">マーケティング支援</a></li><li><a class="ex-ul" href="price.html">マーケティング支援の料金と契約</a></li><li><a class="ex-ul" href="company.html">会社情報</a></li><li><a class="ex-ul" href="column.html">コラム</a></li><li><a class="ex-ul" href="contact.html">無料相談</a></li></ol>
 </div></section>
 """
 doc('404.html', 'ページが見つかりません', notfound)
@@ -2068,7 +2076,7 @@ for _no in ['index'] + list(range(KEIRI_MAX + 1)):
 # 診断の結果のPDF（180通り）。メールから直接開く（/ai/keiri-shindan/3122.pdf）。文や見た目を直したら tools/make_shindan_pdf.js で作り直す
 shutil.copytree(os.path.join(HERE, 'keiri-shindan'), os.path.join(OUT, 'ai', 'keiri-shindan'), dirs_exist_ok=True)
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /docs/\nDisallow: /ai/keiri-shindan/\n\nSitemap: {BASE}sitemap.xml\n')
-LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'サービス', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': '料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
+LLMS_NAMES = {'index.html': 'トップ', 'service.html': 'マーケティング支援', 'course.html': '講座・スクール・コンサルティングの方へ', 'price.html': 'マーケティング支援の料金と契約', 'approach.html': '考え方', 'three-numbers.html': '考え方：面談の3つの数字（来場率・成約率・決まらなかった方のその後）',
               'company.html': '会社情報', 'mission.html': 'PMVV', 'message.html': '代表メッセージ', 'case.html': '事例',
               'case-edu.html': '事例：高単価の教育サービス', 'case-exnet-btob.html': '事例：弊社自身の高単価サービス', 'case-exnet-form-dm.html': '事例：問い合わせフォーム営業',
               'sheet.html': '商談歩留まり試算ツール', 'column.html': 'コラム', 'column-before-ads.html': 'コラム：広告費を増やす前に、確かめたい3つの数字',
