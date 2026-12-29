@@ -61,9 +61,9 @@ UTIL = [('コラム', 'column.html'), ('お知らせ', 'company.html#news'), ('�
 def header(cur):
     cta = '<a class="ex-btn ex-btn--secondary ex-btn--header" href="download.html">資料請求</a><a class="ex-btn ex-btn--primary ex-btn--header" href="contact.html">無料相談</a>'
     mcta = '<a href="download.html">資料請求</a><a href="contact.html">無料相談（オンライン45分）</a>'
-    if cur == 'ai':   # 資料請求と無料相談（45分）はマーケティング支援のものなので、AI導入支援のページでは棚卸し30分の申し込みだけにする
+    if cur == 'ai':   # 資料請求と無料相談（45分）はマーケティング支援のものなので、AI導入支援のページではAI経営改善の無料相談（45分）の申し込みだけにする
         cta = f'<a class="ex-btn ex-btn--primary ex-btn--header" href="{AI_BOOK}" data-ai-book>AI経営改善の相談</a>'
-        mcta = f'<a href="{AI_BOOK}" data-ai-book>AI経営改善の相談（オンライン30分）</a>'
+        mcta = f'<a href="{AI_BOOK}" data-ai-book>AI経営改善の無料相談（オンライン45分）</a>'
     nav = ''.join(f'<a class="ex-ul{" is-current" if k == cur else ""}" href="{h}">{l}</a>' for k, l, h in NAV)
     util = ''.join(f'<a class="ex-ul" href="{h}">{l}</a>' for l, h in UTIL)
     menu = ''.join(f'<li><a href="{h}">{l}<span>›</span></a></li>' for _, l, h in NAV + [(0, 'コラム', 'column.html'), (0, '代表メッセージ', 'message.html'), (0, 'PMVV', 'mission.html')])
@@ -93,7 +93,7 @@ def foot_cta(skip=None):
     return f'<section class="{cls}" aria-label="お問い合わせ">\n' + '\n'.join(items) + '\n</section>'
 # トップだけの申し込み帯：AI導入とマーケティングで窓口を分ける（contact.html は商談・リスト・広告の相談用のため）
 TOP_CTA = f'''<section class="ex-fcta" id="inquiry" aria-label="お問い合わせ">
-<div><h3>AI経営改善のご相談</h3><p>オンライン30分。AIに任せる最初の仕事を、一緒に決めます。</p><a class="ex-sqbtn" href="https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_top&amp;utm_medium=referral">日時を選ぶ{circle()}</a></div>
+<div><h3>AI経営改善のご相談</h3><p>オンライン45分。AIに任せる最初の仕事を、一緒に決めます。</p><a class="ex-sqbtn" href="https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_top&amp;utm_medium=referral">日時を選ぶ{circle()}</a></div>
 <div><h3>マーケティングのご相談</h3><p>オンライン45分。いまのご商談の、どこから手を付けるかをお伝えします。</p><a class="ex-sqbtn" href="contact.html">日時を選ぶ{circle()}</a></div>
 <div><h3>資料請求</h3><p>マーケティング支援の進め方、料金と契約の条件をまとめた資料です。</p><a class="ex-sqbtn" href="download.html">資料を受け取る{circle()}</a></div>
 </section>'''
@@ -756,14 +756,14 @@ def ai_mail(subject, extra):
     return ('mailto:info@exnet.biz?subject=' + urllib.parse.quote(subject) + '&body=' +
             urllib.parse.quote('会社名：\nお名前：\n' + extra + '\n\nご相談の内容：\n'))
 AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした場（あれば）：')
-# 申し込みは UTAGE の「AI導入の棚卸し（オンライン30分・無料）」ページ（日時を選んで、お名前・メール・会社名を入れるだけ）。
+# 申し込みは UTAGE の「AI経営改善の無料相談（オンライン45分）」ページ（日時を選んで、お名前・メール・会社名を入れるだけ）。
 # 12-17 代表「メール相談はハードルが高い。簡易的なフォームに」。メールは下に小さく残す。仕組みは design/utage/booking-tanaoroshi/README.md
 AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=referral'
 # フォームDM（経理のAI簡易診断のご案内）の署名 https://exnet.biz/ai/?from=dm-a から来た方だけ、お願いをDMと同じ「簡易診断」にそろえる。
-# ほかの方（名刺・紹介・検索）は棚卸し30分のまま
+# ほかの方（名刺・紹介・検索）はAI経営改善の無料相談（45分）
 AI_SHINDAN = 'https://ut.exnet.biz/p/uTSHQGSeNGNA'
 # 診断の結果（PDFのフッター）から /ai/?from=shindan で来た方には、ボタンを経理の無料相談に替える（12-27 代表「替えてください」）
-# 経理専用の無料相談のページ（/ai/ の「棚卸し」とは別）。変えたら src/qr-keiri-soudan.svg も作り直す
+# 経理専用の無料相談のページ（/ai/ の「AI経営改善の無料相談」45分とは別。こちらは30分）。変えたら src/qr-keiri-soudan.svg も作り直す
 SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
 SD_BOOK_TO = 'https://ut.exnet.biz/p/w2SdkvTYRe3M'
 AI_MAIL_DEV = ai_mail('【開発会社】紹介し合うご相談', 'お会いした場（交流会の名前など）：')
@@ -790,12 +790,12 @@ ai_examples = [   # 最初に任せる仕事の例。id は外からのリンク
   '約束と期日のお知らせ、見積書などの下書き', '送るかどうかを決め、お客様に会う'),
 ]
 ai_steps = [
- ('01', '業務の棚卸し（30分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
+ ('01', '無料相談（45分）', '何をAIに任せるか', '御社の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
  ('02', '最初の1つをつくる', 'AIが毎日こなせる形に', '決めた仕事を、AIが毎日こなせる形につくります。AIが作るのは下書きまでで、送るかどうか、決めるかどうかは人が行います。'),
  ('03', '30日、一緒に直す', '使われ続けるところまで', '動き始めてから30日は、実際の使われ方を見ながら一緒に直します。次に何を任せるかは、最初の仕事で残った記録を見て決めます。'),
 ]
 # 交流会で実際に聞かれた質問から足したFAQ（12/8 の交流会で「どうやって提供されるのか」と聞かれた。LLMS_FAQ にも載せる）
-FAQ_AI_FLOW = ('AIの導入は、どんな形で進みますか。', '最初に業務の棚卸し（30分）を行い、御社の1週間の仕事を一緒に書き出して、AIに最初に任せる仕事を1つに決めます。つくったあとの30日は、使われ方を見ながら一緒に直します。次に何を任せるかは、最初の1つが残した記録を見て一緒に考えます。')
+FAQ_AI_FLOW = ('AIの導入は、どんな形で進みますか。', '最初に無料相談（45分）で、御社の1週間の仕事を一緒に書き出して、AIに最初に任せる仕事を1つに決めます。つくったあとの30日は、使われ方を見ながら一緒に直します。次に何を任せるかは、最初の1つが残した記録を見て一緒に考えます。')
 ai_faq = [
  FAQ_AI_FLOW,
  ('AIに詳しい社員がいなくても、頼めますか。', 'はい。何を任せるかを決めるところから、弊社が一緒に行います。'),
@@ -813,7 +813,7 @@ ai = f'''
 <p class="fv4__name">株式会社エクスネット　AI経営改善</p>
 <h1 class="ai-top__title">{AI_H1}</h1>
 <p class="fv4__lead">毎週くり返す仕事から1つを選び、使われるまでつくります。<br>空いた時間を、社長が本当に必要な仕事に使えるようにします。</p>
-</div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料の棚卸し30分を申し込む<span class="ex-arrow">→</span></a></div>
+</div><div class="ai-top__act"><div class="fv4__cta"><a class="ex-btn ex-btn--primary ex-btn--section" href="{AI_BOOK}" data-ai-book>無料相談を申し込む（45分）<span class="ex-arrow">→</span></a></div>
 </div></div>
 </div>
 </section>
@@ -855,7 +855,7 @@ ai = f'''
 
 <section class="sec" id="contact"><div class="wrap">
 {rule('お申し込み')}
-<div class="ex-dlbar"><div><h3>業務の棚卸し30分（無料）</h3><p>オンラインで、AIに任せる最初の1つを一緒に決めます。日時を選んで、お名前・メール・会社名を入れるだけです。</p></div>
+<div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>オンラインで、AIに任せる最初の1つを一緒に決めます。日時を選んで、お名前・メール・会社名を入れるだけです。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
 <p class="note mt-24" style="text-align:center">メールでのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
 </div></section>
