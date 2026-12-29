@@ -1327,3 +1327,4 @@ main p, main li { text-wrap: pretty; }
   .keiei-own .fig-change { min-height: 200px; }
   .keiei-own .fig-change__row .is-after b { font-size: 48px; line-height: 56px; }
 }
+@media (min-width: 768px) { .ex-ctitle + .lead-c.mt-64, .ex-ctitle + .steps.mt-64 { margin-top: var(--space-64); } }  /* AI経営改善：見出しの線と本文の間 */
