@@ -1332,3 +1332,4 @@ main p, main li { text-wrap: pretty; }
 .keiei-own .prose li { font-size: 16px; line-height: 28px; }
 @media (max-width: 767px) { .keiei-own .prose li { font-size: 14px; line-height: 24.5px; } }
 @media (min-width: 768px) { .pc-line { display: inline-block; } }  /* PCだけ、この言葉の前で改行する */
+@media (max-width: 767px) { .keiei-steps .ex-numh__sub { font-size: 12px; } }

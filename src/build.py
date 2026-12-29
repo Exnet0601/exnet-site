@@ -801,7 +801,7 @@ ai_faq = [
  FAQ_AI_FLOW,
  ('AIに詳しい社員がいなくても、頼めますか。', 'はい。何を任せるかを決めるところから、弊社が一緒に行います。'),
  ('費用はいくらですか。', '御社の業務と、任せる仕事の数によって変わるため、お話を伺ったうえでお伝えします。'),
- ('システムの開発やつなぎ込みも、お願いできますか。', '弊社が引き受けるのは、何をAIに任せるかを決め、最初の1つをつくって使われるところまでです。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは開発会社の方にお願いしています。'),
+ ('システムの開発やつなぎ込みも、お願いできますか。', 'ご相談いただけます。いまお使いのシステムとのつなぎ込みなど、開発が必要なところは、内容を伺ったうえで、弊社で行うか、開発会社の方にお願いするかをご相談します。'),
 ]
 ai = f'''
 <section class="fv ai-top">{crumb([('ホーム', 'index.html'), ('AI経営改善', 'ai-keiei.html'), ('AIの導入支援', None)]).replace('class="ex-crumb"', 'class="ex-crumb ai-top__crumb"')}
@@ -930,11 +930,12 @@ AI_KEIEI_BOOK = AI_BOOK.replace('utm_source=exnet_ai&', 'utm_source=exnet_aikeie
 DESC['ai-keiei.html'] = ('株式会社エクスネットのAI経営改善は、日々の作業をAIに任せて経営者の時間をつくり、その時間を人と会うことや数字の判断に使えるようにするご支援です。'
                          '行っている理由、AIの導入との違い、進め方をまとめました。')
 TITLES['ai-keiei.html'] = 'AI経営改善｜経営者の時間を、本来の仕事へ'
+KEIEI_MAIL = ai_mail('【AI経営改善】ご相談', 'ご紹介者・お会いした場（あれば）：')
 keiei_steps = [
- ('01', '無料相談（45分）', '何をAIに任せるかを決める', 'お客様の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。'),
- ('02', '最初の1つをつくる', 'AIが毎日こなせる形にする', '決めた仕事を、AIが毎日こなせる形につくります。AIが用意するのは下書きまでで、確認と判断は人が行います。'),
+ ('01', '無料相談（45分）', '何をAIに任せるかを決める', 'お客様の1週間の仕事を一緒に書き出し、AIに任せられるものを3つまで挙げます。そのうえで、最初に任せる仕事を1つに決めます。ご依頼いただくかどうかは、費用をお伝えしたあとにお決めください。'),
+ ('02', '最初の1つをつくる', 'AIに任せられる形にする', '決めた仕事の手順と決まりを伺い、AIが同じやり方でくり返せるようにつくります。AIが用意するのは下書きまでで、確認と判断は人が行います。'),
  ('03', '30日、一緒に直す', '社内で使われるところまで', '動き始めてから30日は、実際の使われ方を見ながら調整します。あわせて、どのくらい時間が空いたかを確かめます。'),
- ('04', '30日後のお打ち合わせ（30分）', '空いた時間の使い道を決める', '空いた時間を、どの経営の仕事に使うかを一緒に決めます。次にAIに任せる仕事が必要かどうかも、このときに判断します。'),
+ ('04', '30日後のお打ち合わせ（30分）', '空いた時間の使い道を決める', 'お客様を訪ねる、数字を見て次の手を考えるなど、空いた時間を何に充てるかを一緒に決めます。次の仕事もAIに任せるかどうかは、このときにお客様に決めていただきます。'),
 ]
 keiei = f'''
 <section class="ex-hero"><div class="wrap--header">{crumb([('ホーム', 'index.html'), ('AI経営改善', None)], True)}<div class="ex-hero__body"><h1>経営者の時間を、<br>本来の仕事へ</h1>
@@ -945,7 +946,7 @@ keiei = f'''
 {rule('AI経営改善を行う理由')}
 <div class="wrap--article prose mt-64" style="margin-inline:auto;padding:0">
 <p>中小企業の経営者は、日々の作業に多くの時間をとられています。弊社代表の猪飼も、創業から長く同じ状況でした。人に会いに行ったほうがよいと分かっていながら、業務に追われて動けない年が続きました。</p>
-<p>その時間を経営者の方に取り戻していただくことが、弊社がこのご支援を行う理由です。</p>
+<p>人に会い、数字を見て判断する時間を経営者の方に取り戻していただくことが、弊社がこのご支援を行う理由です。</p>
 <p>AIの導入は、そのための手段と考えています。作業が早く終わるようになったら、空いた時間をどの経営の仕事に使うかまで、一緒に決めていきます。</p>
 <div class="mt-40">{more('代表メッセージを読む', 'message.html')}</div>
 </div>
@@ -955,7 +956,7 @@ keiei = f'''
 {rule('弊社で起きたこと')}
 <div class="feat keiei-own mt-64"><div class="feat__media">{fig_change('<small>まる</small>1<small>日</small>', '<small>約</small>10<small>分</small>', '', '例：毎月の経理に、代表が使う時間', ('以前', 'いま'))}</div><div>
 <h3>空いた時間で、経営者との交流に出掛けるようになりました</h3>
-<div class="prose"><p>毎月の経理は、AIに任せた仕事の一例です。代表が行うのは、ログインと試算表の確認だけです。ほかにもこの1年で、次の仕事をAIに任せられるようになりました。</p>
+<div class="prose"><p>毎月の経理は、AIに任せた仕事の一例です。代表が行うのは、ログインと試算表の確認だけです。ほかにも、次の仕事をAIとシステムに任せています。</p>
 <ul><li>お客様への毎月の請求</li><li>打ち合わせの記録の整理と、約束や期日のお知らせ</li><li>初めてお会いする方との面談前の下調べ</li><li>記事や連絡文の下書き</li></ul>
 <p>日々の作業をAIに任せたことで時間ができ、2026年から、代表が経営者の交流会に出掛けています。以前は、やりたくてもできなかったことです。</p></div>
 {more('経理をAIに任せた記録を読む', 'column-keiri-ai.html')}
@@ -966,16 +967,16 @@ keiei = f'''
 {rule('AIの導入との違い')}
 <p class="lead-c mt-64">AI経営改善には、AIの導入も含まれます。<br>そのうえで、空いた時間の使い道まで決めます。</p>
 <div class="tbl-wrap mt-40"><table class="tbl tbl--cmp">
-<thead><tr><th></th><th>AIの導入</th><th>AI経営改善</th></tr></thead><tbody>
+<thead><tr><th></th><th>AIの導入だけの場合</th><th>AI経営改善</th></tr></thead><tbody>
 <tr><th>目的</th><td>作業を早く終わらせる</td><td>経営者の時間をつくり、<span class="pc-line">売上や利益の改善につなげる</span></td></tr>
 <tr><th>最初に見るもの</th><td>AIに任せたい作業</td><td>1週間の仕事の全体</td></tr>
-<tr><th>最後に決めること</th><td>AIの使い方と、社内の担当</td><td>空いた時間を、何に使うか</td></tr>
+<tr><th>最後に決めること</th><td>AIの使い方と担当</td><td>空いた時間の使い道</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="sec" id="flow"><div class="wrap">
 {rule('進め方')}
-<div class="steps mt-64">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
+<div class="steps keiei-steps mt-64">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, s, t, d in keiei_steps)}</div>
 <div class="mt-64" style="max-width:var(--container-article);margin-inline:auto">{more('任せる仕事の例を動画で見る', 'ai/')}</div>
 </div></section>
 
@@ -992,7 +993,7 @@ keiei = f'''
 {dash('まずは、1週間のお仕事を<br class="sp">伺わせてください')}
 <div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>AIに任せる最初の1つを、一緒に決めます。日時を選んで、お名前・メール・会社名をご入力ください。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_KEIEI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
-<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
+<p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{KEIEI_MAIL}" data-ai-mail>info@exnet.biz</a> ／ <span style="white-space:nowrap">03-6262-1694</span></p>
 </div></section>
 '''
 KEIEI_JS = ("<script>(function(){[['[data-ai-mail]','ai_contact_mail'],['[data-ai-book]','ai_tanaoroshi_click']].forEach(function(x){document.querySelectorAll(x[0]).forEach(function(a){"
@@ -1483,7 +1484,7 @@ company = f'''
 <dt>設立</dt><dd>2011年6月1日</dd>
 <dt>所在地</dt><dd>〒102-0083 東京都千代田区麹町1-4-4 ZENITAKA ANNEX</dd><dt>最寄り駅</dt><dd>東京メトロ半蔵門線 半蔵門駅から徒歩3分</dd>
 <dt>代表者</dt><dd>代表取締役　猪飼 智弘</dd>
-<dt>事業内容</dt><dd>マーケティング支援事業（講座・スクール・コンサルティング・士業等の事業者を対象とした、商談の改善、LINE・UTAGEを用いた顧客導線の設計、顧客リストの活用、広告運用の伴走支援）<br><a class="ex-ul dl-link" href="ai/">AI経営改善事業</a>（AI導入による経営の改善支援、業務用AI・システムの開発）</dd>
+<dt>事業内容</dt><dd>マーケティング支援事業（講座・スクール・コンサルティング・士業等の事業者を対象とした、商談の改善、LINE・UTAGEを用いた顧客導線の設計、顧客リストの活用、広告運用の伴走支援）<br><a class="ex-ul dl-link" href="ai-keiei.html">AI経営改善事業</a>（AI導入による経営の改善支援、業務用AI・システムの開発）</dd>
 <dt>電話番号</dt><dd>03-6262-1694</dd>
 <dt>メール</dt><dd><a class="ex-ul" href="mailto:info@exnet.biz">info@exnet.biz</a></dd>
 <dt>所属団体</dt><dd><a class="ex-ul" href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener">東京商工会議所</a>（会員）<br><a href="https://www.tokyo-cci.or.jp/" target="_blank" rel="noopener" style="display:inline-block;margin-top:var(--space-12)"><img src="https://www.tokyo-cci.or.jp/link/img/banner200px.jpg" width="200" height="60" alt="東京商工会議所" loading="lazy"></a></dd>
