@@ -141,6 +141,8 @@ SITE_NAME = '株式会社エクスネット'
 SEO = {'crumbs': None, 'faqs': []}
 PAGES = []   # サイトマップに載せるページ
 COLUMNS = {}  # コラム記事（column-*.html）。記事ごとに下で登録する
+# トップの検索結果・共有用の説明文。会社データ（構造化データ・llms.txt）は DESC['index.html'] のくわしい文を使う
+TOP_META = '株式会社エクスネットは、AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。AI経営改善では、経営者が本来の仕事に使える時間をつくります。マーケティング支援では、講座・コンサルティング・士業などの商品・サービスが、必要な人に届くまでの流れを整えます。2011年創業。'
 DESC = {
     'index.html': '株式会社エクスネットは、AI導入による経営の改善支援と、マーケティングの伴走支援を行う会社です。マーケティングでは、講座・スクール・コンサルティング・士業など、個別相談・面談で高単価の商品・サービスを販売する事業者を、広告の数字だけでなく、面談で決まる件数から見直します。2011年創業。',
     'service.html': 'エクスネットの伴走支援は、講座・スクール・コンサルティング・士業など、個別相談・面談で高単価の商品・サービスを販売する事業者向けのサービスです。伴走型と伴走＋実務型の2つの入り方、支援の進め方、最初の2週間でお渡しするものをご紹介します。',
@@ -188,7 +190,7 @@ def strip_tags(t): return re.sub(r'<[^>]+>', '', t).strip()
 
 def seo_head(fname, title, noindex):
     url = BASE + ('' if fname == 'index.html' else fname.removesuffix('index.html'))   # ai/index.html → https://exnet.biz/ai/
-    desc = DESC.get(fname, '')
+    desc = TOP_META if fname == 'index.html' else DESC.get(fname, '')
     out = []
     if desc: out.append(f'<meta name="description" content="{desc}">')
     if noindex: out.append('<meta name="robots" content="noindex">')
