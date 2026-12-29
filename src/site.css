@@ -1328,3 +1328,6 @@ main p, main li { text-wrap: pretty; }
   .keiei-own .fig-change__row .is-after b { font-size: 48px; line-height: 56px; }
 }
 @media (min-width: 768px) { .ex-ctitle + .lead-c.mt-64, .ex-ctitle + .steps.mt-64 { margin-top: var(--space-64); } }  /* AI経営改善：見出しの線と本文の間 */
+.keiei-own .prose ul { margin: var(--space-16) 0; padding-left: 20px; }
+.keiei-own .prose li { font-size: 16px; line-height: 28px; }
+@media (max-width: 767px) { .keiei-own .prose li { font-size: 14px; line-height: 24.5px; } }
