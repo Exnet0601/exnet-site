@@ -396,16 +396,16 @@ def top_cat(c): return '連載' if TOP_SERIES in c['lead'] else 'AI導入' if 'A
 def col_day(c): return c.get('date', '2026-10-17')
 # 最初の画面の下のカード3枚：AI導入・マーケティング・連載から、いちばん新しいコラムを1本ずつ（日付の新しい順）
 TOP_CARDS = sorted((next(c for c in _tc if top_cat(c) == k) for k in ('AI導入', '連載', 'マーケティング')), key=col_day, reverse=True)
-# カードの画像。写真の代わりに、分類ごとの線の絵と、題名の「｜」の後ろの言葉（連載は連載名。他社の名前を最初の画面に大きく出さない）で描く（コラムを足しても画像を作らなくてよいように）
-TOP_ART = {
-    'AI導入': '<path d="M18 14h46l16 16v70H18z"/><path d="M64 14v16h16M30 44h36M30 58h36M30 72h20"/><circle cx="84" cy="84" r="20"/><path d="M75 84l7 7 12-13"/>',
-    'マーケティング': '<path d="M14 100h92"/><path d="M24 100V78h16v22M52 100V58h16v42M80 100V36h16v64"/><path d="M24 58l32-24 14 8 26-26"/><path d="M82 16h14v14"/>',
-    '連載': '<path d="M60 30c-12-9-27-12-46-12v70c19 0 34 3 46 12 12-9 27-12 46-12V18c-19 0-34 3-46 12z"/><path d="M60 30v70M26 36c9 0 16 1 22 4M26 52c9 0 16 1 22 4M94 36c-9 0-16 1-22 4M94 52c-9 0-16 1-22 4"/>',
-}
 def top_card(c):
+    '''カードの画像は、文字だけで組む（アイコンやイラストは使わない）。連載は連載名と回、ほかは題名の「｜」の後ろの言葉。コラムを足しても画像を作らなくてよい。'''
     k = top_cat(c); t, _, sub = c['title'].partition('｜')
-    return (f'<a class="top-card" href="{c["fname"]}"><div class="top-card__img{" is-navy" if k == "連載" else ""}" aria-hidden="true">'
-            f'<p>{"連載<br>" + TOP_SERIES if k == "連載" else sub or t}</p><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">{TOP_ART[k]}</svg></div>'
+    if k == '連載':
+        no = re.search(r'シリーズの(\d+)本目', c['lead'])
+        k = TOP_SERIES
+        img = f'<div class="top-card__img is-navy" aria-hidden="true"><span class="top-card__no">連載</span><p>{TOP_SERIES}</p>{f'<b>#{int(no[1]):02d}</b>' if no else ""}{logo("lg-card")}</div>'
+    else:
+        img = f'<div class="top-card__img" aria-hidden="true"><p>{sub or t}</p>{logo("lg-card" + str(TOP_CARDS.index(c)))}</div>'
+    return (f'<a class="top-card" href="{c["fname"]}">{img}'
             f'<div class="top-card__body"><div class="top-card__meta"><span class="ex-pill ex-pill--on-navy">{k}</span><time datetime="{col_day(c)}">{col_day(c).replace("-", ".")}</time></div><h2>{t}</h2></div></a>')
 def top_cols(series):
     '''コラムの新しい3件（最初の画面のカードに出した記事は除く）。series が True なら連載だけ。題名は「｜」の前を見出し、後ろを補足にする。'''

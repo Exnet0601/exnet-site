@@ -1218,22 +1218,28 @@ main p, main li { text-wrap: pretty; }
 .top-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-45); }
 .fv4 + .fv__band:has(.top-cards) { background: linear-gradient(var(--surface-alt) 91px, var(--navy) 91px); }   /* 才流実測：画像の上から91pxで紺に切り替わる */
 .top-card { display: block; color: var(--on-navy); }
-.top-card__img { container-type: inline-size; position: relative; aspect-ratio: 390 / 205; display: flex; align-items: center; justify-content: space-between; gap: 5cqw;
-  overflow: hidden; padding: 0 7%; background: var(--surface); color: var(--navy); border: 1px solid var(--line); }
+/* カードの画像：文字だけで組む。中の文字は画像として、カードの幅に合わせて縮む（cqw） */
+.top-card__img { container-type: inline-size; position: relative; aspect-ratio: 390 / 205; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: 0 8% 5%; background: var(--surface); color: var(--navy); border: 1px solid var(--line); }
 .top-card__img.is-navy { background: var(--navy); color: var(--on-navy); border-color: var(--on-navy-line); }
-.top-card__img p { flex: 1; min-width: 0; margin: 0; font-size: clamp(16px, 5.2cqw, 20px); line-height: 1.6; font-weight: 700; word-break: auto-phrase; }   /* 画像の中の文字。カードの幅に合わせて縮む */
-.top-card__img svg { flex: none; width: 28%; }
+.top-card__img p { margin: 0; font-size: 6.2cqw; line-height: 1.6; font-weight: 700; letter-spacing: .02em; word-break: auto-phrase; text-wrap: balance; }
+.top-card__img.is-navy p { font-size: 8.6cqw; line-height: 1.4; letter-spacing: .04em; }
+.top-card__no { margin-bottom: 2cqw; font-size: 4.2cqw; line-height: 1.5; letter-spacing: .2em; text-indent: .2em; }
+.top-card__img b { position: absolute; right: 6%; bottom: 7%; font-family: var(--font-numeral); font-size: 5.6cqw; line-height: 1; font-weight: 500; }
+.top-card__img svg { position: absolute; left: 6%; bottom: 8%; width: 14%; height: auto; }
 .top-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-20); }
 .top-card__meta time { font-size: 14px; line-height: 24.5px; }
 .top-card h2 { margin: var(--space-16) 0 0; font-size: 18px; line-height: 31.5px; font-weight: 700; word-break: auto-phrase; }
 .top-card:hover h2 { text-decoration: underline; }
 @media (max-width: 1099px) and (min-width: 768px) { .top-cards { gap: var(--space-24); } }
-@media (max-width: 1099px) { .top-card__img { justify-content: center; } .top-card__img p { display: none; } .top-card__img svg { width: 36%; } }   /* 画像が小さい幅では、絵だけにする */
 @media (max-width: 767px) {
   .fv4 + .fv__band:has(.top-cards) { background: var(--navy); }
   .top-cards { grid-template-columns: 1fr; gap: var(--space-24); }
-  .top-card { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: var(--space-16); align-items: start; }
-  .top-card__meta { margin-top: 0; flex-wrap: wrap; }
+  .top-card { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 12fr); gap: var(--space-16); align-items: start; }
+  .top-card__img { padding-bottom: 0; }
+  .top-card__img p { font-size: 7.2cqw; }
+  .top-card__img svg { display: none; }
+  .top-card__meta { margin-top: 0; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
   .top-card__meta .ex-pill, .top-card__meta time { font-size: 12px; }
   .top-card h2 { margin-top: var(--space-8); font-size: 14px; line-height: 24.5px; }
 }
