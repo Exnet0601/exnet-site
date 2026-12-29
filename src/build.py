@@ -518,7 +518,7 @@ top = f'''
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="ex-heading"><h2>サービス</h2><p><span>AI経営改善と、</span><span>マーケティング。</span><span>2つのご支援を行っています。</span></p>
+<div class="ex-heading"><h2>サービス</h2><p><span>AI経営改善と</span><span>マーケティング、</span><span>2つのご支援を行っています。</span></p>
 <p class="top-svc-lead"><span>AI経営改善で</span><span>経営者の時間をつくり、</span><span>売上と利益の改善につなげます。</span><br><span>マーケティング支援では、</span><span>商品やサービスが</span><span>必要な人に届くまでの</span><span>流れを整えます。</span></p></div>
 <div class="panels">
 <a class="ex-panel" href="ai-keiei.html"><div class="ex-panel__head"><h3>AI経営改善</h3>{circle()}</div>
