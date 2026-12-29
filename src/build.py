@@ -346,9 +346,10 @@ def fig_change(before, after, unit, label, when=('開始時', '期間中')):
     return (f'<figure class="fig fig-change" aria-label="{label} {plain(before)}{unit}から{plain(after)}{unit}へ"><div class="fig-change__row">'
             f'<div><b>{before}{u}</b><span>{when[0]}</span></div><i aria-hidden="true">→</i>'
             f'<div class="is-after"><b>{after}{u}</b><span>{when[1]}</span></div></div><p class="fig__foot">{label}</p></figure>')
-def fig_total(num, unit, label):
-    return (f'<figure class="fig fig-change fig-total" aria-label="{label} {num}{unit}"><div class="fig-change__row"><div class="is-after"><b>{num}<small>{unit}</small></b></div></div>'
-            f'<p class="fig__foot">{label}</p></figure>')
+def fig_total(num, unit, label, foot=''):
+    # foot があるときは、label を数字のすぐ下に、foot を2行目に置く（fig_change と同じ2段）
+    return (f'<figure class="fig fig-change fig-total{" fig-total--2" if foot else ""}" aria-label="{label} {num}{unit}{"、" + foot if foot else ""}"><div class="fig-change__row"><div class="is-after"><b>{num}<small>{unit}</small></b>'
+            f'{"<span>" + label + "</span>" if foot else ""}</div></div><p class="fig__foot">{foot or label}</p></figure>')
 def case_card(href, img, svc, cat, title, aside, tag):
     return (f'<a class="ex-ccard" href="{href}"><div class="ex-ccard__img">{img}</div>'
             f'<div class="ex-ccard__cat"><span class="ex-pill">{svc}</span><span class="ex-ccard__own">{cat}</span></div><{tag} class="ex-ccard__title">{title}</{tag}>'
@@ -365,8 +366,8 @@ def case_cards(tag, n=4):
         ('case-edu.html', fig_change('31.3', '63.2', '%', '予約した面談に、来てくださった割合'), 'マーケティング', 'お客様の事例',
          '高単価の教育サービスで、面談に来てくださる割合が31.3%から63.2%に', '期間：6ヶ月<br>売上：1,206万円（ご成約17件）'),
         # トップは売上だけを見せる（12-29 代表の指示）。面談・ご成約の件数は、事例一覧と事例のページに載せる
-        ('case-exnet-btob.html', fig_total('1,602', '万円', '1商材の売上'), 'マーケティング', own,
-         '弊社自身の高単価サービスで、1商材の売上1,602万円', '期間：2025年度<br>広告費：約188万円') if n == 3 else
+        ('case-exnet-btob.html', fig_total('1,602', '万円', '1商材の売上', 'ROAS 約854%（広告費に対する売上）'), 'マーケティング', own,
+         '弊社自身の高単価サービスで、<span style="white-space:nowrap">1商材の売上1,602万円、</span><span style="white-space:nowrap">ROAS約854%</span>', '期間：2025年度<br>広告費：約188万円') if n == 3 else
         ('case-exnet-btob.html', fig_funnel(FUN_BTOB, '面談の予約125件からご成約13件まで'), 'マーケティング', own,
          '弊社自身の高単価サービスで、面談95件からご成約13件、売上1,602万円', '期間：2025年度（1商材）<br>ご成約1件あたり平均：約123万円<br>広告費：約188万円'),
         ('case-exnet-form-dm.html', fig_funnel(), 'マーケティング', own,
