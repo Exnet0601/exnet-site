@@ -1213,3 +1213,84 @@ main p, main li { text-wrap: pretty; }
 .sdp-foot .logo { position: absolute; left: 26.7px; top: 14.9px; width: 60px; height: 12.7px; color: inherit; }
 .sdp-foot a { position: absolute; left: 107.7px; }
 .sdp-foot span { position: absolute; right: 14.2px; font-size: 14px; }
+
+/* トップ：最初の画面の下の記事カード（紺の帯に重ねる。スマホは左に画像・右に題名の行） */
+.top-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-45); }
+.fv4 + .fv__band:has(.top-cards) { background: linear-gradient(var(--surface-alt) 91px, var(--navy) 91px); }   /* 才流実測：画像の上から91pxで紺に切り替わる */
+.top-card { display: block; color: var(--on-navy); }
+/* カードの画像：文字だけで組む。中の文字は画像として、カードの幅に合わせて縮む（cqw） */
+.top-card__img { container-type: inline-size; position: relative; aspect-ratio: 390 / 205; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: 0 8% 5%; background: var(--surface); color: var(--navy); border: 1px solid var(--line); }
+.top-card__img p { margin: 0; font-size: 7.2cqw; line-height: 1.5; font-weight: 700; letter-spacing: .02em; word-break: auto-phrase; text-wrap: balance; }
+.top-card__no { margin-bottom: 2cqw; font-size: 4.2cqw; line-height: 1.5; letter-spacing: .2em; text-indent: .2em; }
+.top-card__no b { font-family: var(--font-numeral); font-weight: 500; letter-spacing: .02em; }
+.top-card__img .logo { position: absolute; left: 6%; bottom: 8%; width: 14%; height: auto; }
+/* 矢印の丸：カードにカーソルを合わせると大きくなる */
+.top-card__img .ex-circle { position: absolute; right: var(--space-16); bottom: var(--space-16); transition: transform var(--duration-base); }
+.top-card:hover .ex-circle, .top-card:focus-visible .ex-circle { transform: scale(1.3); }
+.top-card__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-20); }
+.top-card__meta time { font-size: 14px; line-height: 24.5px; }
+.top-card h2 { margin: var(--space-16) 0 0; font-size: 18px; line-height: 31.5px; font-weight: 700; word-break: auto-phrase; }
+.top-card:hover h2 { text-decoration: underline; }
+@media (max-width: 1099px) and (min-width: 768px) {
+  .top-cards { gap: var(--space-24); }
+  .top-card__img { padding-bottom: 8%; }
+  .top-card__img .ex-circle { right: var(--space-10); bottom: var(--space-10); width: 28px; height: 28px; }
+}
+@media (max-width: 767px) {
+  .fv4 + .fv__band:has(.top-cards) { background: var(--navy); }
+  .top-cards { grid-template-columns: 1fr; gap: var(--space-24); }
+  .top-card { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 12fr); gap: var(--space-16); align-items: start; }
+  .top-card__img { padding-bottom: 18%; }
+  .top-card__img .logo { display: none; }
+  .top-card__img .ex-circle { right: var(--space-4); bottom: var(--space-4); width: 20px; height: 20px; }
+  .top-card__img .ex-circle svg { width: 10px; height: auto; }
+  .top-card__meta { margin-top: 0; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
+  .top-card__meta .ex-pill, .top-card__meta time { font-size: 12px; }
+  .top-card h2 { margin-top: var(--space-8); font-size: 14px; line-height: 24.5px; }
+}
+
+/* トップ：コラム・お知らせ */
+.top-news { margin-top: var(--space-64); }
+.ex-news.top-news a { flex: 1; min-width: 0; padding-left: var(--space-24); line-height: 28px; word-break: auto-phrase; }
+#inquiry p, .ex-panel dd, .ex-stat__label, .ex-stat__note, .col-row__t, .col-row__l { word-break: auto-phrase; }
+@media (max-width: 767px) {
+  .top-news { margin-top: var(--space-40); }
+  .ex-feature p { word-break: auto-phrase; }
+  .top-news li { display: flex; flex-wrap: wrap; align-items: center; }
+  .ex-news.top-news a { flex: 0 0 100%; padding-left: 0; }
+}
+@media (max-width: 899px) and (min-width: 768px) { .fv4__title { font-size: 20px; line-height: 35px; padding-inline: var(--space-24); } }   /* 見出しの右端がカードに隠れない */
+
+/* 事例カード：支援の種類のピルと、灰色の段に置いたときの画像の地 */
+.ex-ccard__cat .ex-pill { margin-right: var(--space-8); color: var(--navy); }
+.bg-alt .ex-ccard__img, .bg-alt .ex-ccard__img .fig { background: var(--surface); }
+.ex-ccard__own { display: inline-block; }
+.fig-change__row b { white-space: nowrap; }
+.fig-change__row b small:first-child:not(:last-child) { margin: 0 2px 0 0; }
+.fig-total .fig-change__row .is-after b { font-size: 48px; line-height: 72px; }
+.fig-total .fig-change__row b small { margin-left: var(--space-4); font-size: 18px; font-weight: 700; }
+/* トップの事例カードの数字（12-29 代表「1602・466・10 を大きく」）：主役の数字は3枚とも同じ大きさ、足もとの線と高さをそろえる */
+.top-cases .fig-change__row { align-items: flex-end; gap: var(--space-8); }
+.top-cases .fig-change__row b small { line-height: 1; }
+.top-cases .fig-change__row .is-after b { font-size: 72px; line-height: 80px; }
+.top-cases .fig-change__row .is-after b small { font-size: 18px; font-weight: 700; }
+.top-cases .fig-change__row i { line-height: 21px; padding-bottom: 32px; }
+.top-cases .fig-total:not(.fig-total--2) { padding-bottom: 21px; }
+@media (max-width: 960px) and (min-width: 768px) {
+  .top-cases .fig-change__row .is-after b { font-size: 48px; line-height: 56px; }
+  .top-cases .fig-change__row .is-after b small { font-size: 14px; }
+}
+/* トップの会社情報：代表の1行（小さめの写真。押すと代表メッセージへ） */
+.top-who { display: flex; align-items: center; gap: var(--space-24); margin-top: var(--space-64); padding: var(--space-24); background: var(--surface); color: inherit; text-decoration: none; }
+.top-who img { flex: none; width: 88px; height: 88px; object-fit: cover; }
+.top-who__t { flex: 1; min-width: 0; font-size: 16px; line-height: 28px; word-break: auto-phrase; }
+.top-who__t small { font-size: 12px; line-height: 21px; }
+.top-who__t b { margin-left: var(--space-8); color: var(--navy); font-size: 18px; line-height: 31.5px; font-weight: 500; }
+.top-who__t > span { display: block; }
+.top-who + .rows { margin-top: var(--space-24); }
+@media (max-width: 767px) {
+  .top-who { margin-top: var(--space-40); padding: var(--space-16); gap: var(--space-16); }
+  .top-who img { width: 64px; height: 64px; }
+  .top-who__t { font-size: 14px; line-height: 24.5px; word-break: normal; }
+}
