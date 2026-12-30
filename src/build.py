@@ -572,7 +572,7 @@ top = f'''
 <div class="rows rows--grid">
 {top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
 {top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
-{top_row('マーケティング支援の料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
+{top_row('情報セキュリティ基本方針', 'security.html')}
 </div></div></section>
 '''
 doc('index.html', '', top, 'top')
