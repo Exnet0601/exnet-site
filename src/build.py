@@ -569,11 +569,10 @@ top = f'''
 
 <section class="sec bg-alt"><div class="wrap">
 <div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京都千代田区<br><span>ご契約の前に</span><span>確認いただきたい情報も、</span><span>こちらにまとめています。</span></p></div>
-<a class="top-who" href="message.html"><img src="ikai.webp" alt="" width="88" height="88" loading="lazy"><span class="top-who__t"><b>代表メッセージ</b><span>代表取締役 猪飼 智弘</span></span>{circle()}</a>
 <div class="rows rows--grid">
-{top_row('会社概要', 'company.html')}{top_row('マーケティング支援の料金と契約', 'price.html')}
-{top_row('PMVV', 'mission.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
-{top_row('DX戦略', 'dx.html')}{top_row('お知らせ', 'company.html#news')}
+{top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
+{top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
+{top_row('マーケティング支援の料金と契約', 'price.html')}{top_row('情報セキュリティ基本方針', 'security.html')}
 </div></div></section>
 '''
 doc('index.html', '', top, 'top')
