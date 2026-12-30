@@ -568,7 +568,7 @@ top = f'''
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
-<div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京都千代田区<br><span>ご契約の前に</span><span>確認いただきたい情報も、</span><span>こちらにまとめています。</span></p></div>
+<div class="ex-heading"><h2>会社情報</h2><p>2011年設立、東京都千代田区</p></div>
 <div class="rows rows--grid">
 {top_row('会社概要', 'company.html')}{top_row('代表メッセージ', 'message.html')}
 {top_row('PMVV', 'mission.html')}{top_row('DX戦略', 'dx.html')}
