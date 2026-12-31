@@ -897,6 +897,8 @@ ai = f'''
 <section class="sec"><div class="wrap">
 {rule('進め方')}
 <div class="steps mt-40">{''.join(f'<div class="step">{numh(n, s, t)}<p>{d}</p></div>' for n, t, s, d in ai_steps)}</div>
+<div class="mt-64" style="text-align:center"><p class="lead-c" style="text-align:center">AIの導入だけの場合との違いは、<br class="sp">こちらの表にまとめています。</p>
+<div class="mt-24">{more('AI導入との違いを見る', 'ai-keiei.html#diff')}</div></div>
 </div></section>
 
 <section class="sec bg-alt"><div class="wrap">
@@ -2211,7 +2213,7 @@ print('built:', sorted(os.listdir(OUT)))
 PAGE_UPDATED = {
     '': '2026-12-30',
     'ai-keiei.html': '2026-12-30',
-    'ai/': '2026-12-29',
+    'ai/': '2027-01-01',
     'service.html': '2026-12-30',
     'course.html': '2026-12-29',
     'price.html': '2026-12-29',
