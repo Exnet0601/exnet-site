@@ -816,6 +816,8 @@ AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=refe
 # ほかの方（名刺・紹介・検索）はAI経営改善の無料相談（45分）
 AI_SHINDAN = 'https://ut.exnet.biz/p/uTSHQGSeNGNA'
 AI_DM_SIGN = '/ai/?from=dm-ai'
+# サイトの中から診断へ進む入口（2027-01-01 代表「進めてください」）。印を場所ごとに分けて、DM（dm-）と別に数える。/ai/＝web-ai、資料請求のページ＝web-dl
+AI_SHINDAN_WEB = AI_SHINDAN + '?from=web-'
 # 診断の結果（PDFのフッター）から /ai/?from=shindan で来た方には、ボタンを経理の無料相談に替える（12-27 代表「替えてください」）
 # 経理専用の無料相談のページ（/ai/ の「AI経営改善の無料相談」45分とは別。こちらは30分）。変えたら src/qr-keiri-soudan.svg も作り直す
 SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
@@ -917,6 +919,7 @@ ai = f'''
 {rule('お申し込み')}
 <div class="ex-dlbar"><div><h3>AI経営改善の無料相談（オンライン45分）</h3><p>オンラインで、AIに任せる最初の1つを一緒に決めます。日時を選んで、お名前・メール・会社名を入れるだけです。</p></div>
 <a class="ex-btn ex-btn--primary" href="{AI_BOOK}" data-ai-book>日時を選ぶ<span class="ex-arrow">→</span></a></div>
+<p class="note mt-24" style="text-align:center" data-ai-min>ご相談はまだ早いという方は、<br class="sp"><a class="ex-ul" style="color:var(--link)" href="{AI_SHINDAN_WEB}ai">経理のAI簡易診断</a>（4問）をお使いください。<br>結果をPDFでお送りします。</p>
 <p class="note mt-24" style="text-align:center">メール・お電話でのご相談は <a class="ex-ul" href="{AI_MAIL}" data-ai-mail>info@exnet.biz</a><span class="pc"> ／ </span><br class="sp"><span style="white-space:nowrap">03-6262-1694</span></p>
 </div></section>
 
@@ -1812,6 +1815,7 @@ download = f'''<div class="lp">
 <h2>資料に入っていること</h2>
 <ul class="list-dash"><li>商談から入る理由と、4つの打ち手の順番</li><li>伴走型と伴走＋実務型の違い</li><li>月額、成果報酬、契約期間の条件</li><li>最初の2週間でお渡しするもの</li></ul>
 <h2>別の窓口</h2><p style="margin-top:var(--space-8)">いまのご商談を直接見てほしい方は</p>{more('無料相談へ', 'contact.html')}
+<p style="margin-top:var(--space-24)">経理の作業を減らしたい方は</p>{more('経理のAI簡易診断（4問）へ', AI_SHINDAN_WEB + 'dl')}
 </div>
 {DOWNLOAD_FORM if DOWNLOAD_ENDPOINT else DOWNLOAD_PAUSED}'''
 doc('download.html', '資料請求', download, lp=True, extra_js=FORM_JS + (INTAKE_JS if DOWNLOAD_ENDPOINT else ''))
@@ -2235,7 +2239,7 @@ PAGE_UPDATED = {
     'dx.html': '2026-12-25',
     'security.html': '2026-12-27',
     'contact.html': '2026-12-29',
-    'download.html': '2026-12-29',
+    'download.html': '2027-01-01',
     'privacy.html': '2026-12-29',
 }
 def lastmod(path):
