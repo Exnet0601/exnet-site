@@ -812,9 +812,10 @@ AI_MAIL = ai_mail('【AIの導入】ご相談', 'ご紹介者・お会いした�
 # 申し込みは UTAGE の「AI経営改善の無料相談（オンライン45分）」ページ（日時を選んで、お名前・メール・会社名を入れるだけ）。
 # 12-17 代表「メール相談はハードルが高い。簡易的なフォームに」。メールは下に小さく残す。仕組みは design/utage/booking-tanaoroshi/README.md
 AI_BOOK = 'https://ut.exnet.biz/p/tanaoroshi?utm_source=exnet_ai&utm_medium=referral'
-# フォームDM（経理のAI簡易診断のご案内）の署名 https://exnet.biz/ai/?from=dm-a から来た方だけ、お願いをDMと同じ「簡易診断」にそろえる。
+# フォームDM（経理のAI簡易診断のご案内）の署名 https://exnet.biz/ai/keiri（/ai/?from=dm-ai へ転送）から来た方だけ、お願いをDMと同じ「簡易診断」にそろえる。
 # ほかの方（名刺・紹介・検索）はAI経営改善の無料相談（45分）
 AI_SHINDAN = 'https://ut.exnet.biz/p/uTSHQGSeNGNA'
+AI_DM_SIGN = '/ai/?from=dm-ai'
 # 診断の結果（PDFのフッター）から /ai/?from=shindan で来た方には、ボタンを経理の無料相談に替える（12-27 代表「替えてください」）
 # 経理専用の無料相談のページ（/ai/ の「AI経営改善の無料相談」45分とは別。こちらは30分）。変えたら src/qr-keiri-soudan.svg も作り直す
 SD_BOOK_URL = 'https://exnet.biz/ai/free-consultation'   # 読めるURL。下の SD_BOOK_TO（UTAGEの申し込みページ）へ転送する
@@ -2022,6 +2023,8 @@ _p = os.path.join(OUT, '404.html'); _h = open(_p, encoding='utf-8').read()
 open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head><base href="/">'
     # 診断のPDFのURLに番号が無いとき（メールの差し込みが空だったとき）は、答えを選び直すページへ
     "<script>if(location.pathname.indexOf('/ai/keiri-shindan')===0)location.replace('/ai/shindan.html')</script>"
+    # 署名の /ai/keiri のうしろに空白や句点が付いたときも、同じページへ
+    "<script>if(/^\\/ai\\/keiri(?!-)/.test(location.pathname))location.replace('"+AI_DM_SIGN+"')</script>"
     # フォームDMの短いURL（/keiri/34）の末尾に / や句点が付いたときも、番号を付けて簡易診断へ
     "<script>(function(){var m=location.pathname.match(/^\\/keiri(?:\\/(\\d{1,5})(?!\\d))?/);if(m)location.replace('"+AI_SHINDAN+"?from=dm'+(m[1]?'-'+m[1]:''))})()</script>", 1))
 
@@ -2265,6 +2268,14 @@ for _dir, _to, _name in [('free-consultation', SD_BOOK_TO, '経理のAI化 無�
         f'<script>location.replace("{_to}" + location.search)</script>'
         f'<noscript><meta http-equiv="refresh" content="0; url={_to}"></noscript></head>'
         f'<body><p><a href="{_to}">{_name}のページへ進む</a></p></body></html>\n')
+# フォームDMの署名に載せるURL。/ai/keiri → /ai/?from=dm-ai（ボタンが「経理のAI簡易診断」に替わる。AI_DM_JS）。全社同じで、会社の番号は付かない
+os.makedirs(os.path.join(OUT, 'ai', 'keiri'), exist_ok=True)
+open(os.path.join(OUT, 'ai', 'keiri', 'index.html'), 'w').write(
+    '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<meta name="robots" content="noindex"><title>AIの導入支援｜株式会社エクスネット</title>'
+    f'<script>location.replace("{AI_DM_SIGN}")</script>'
+    f'<noscript><meta http-equiv="refresh" content="0; url={AI_DM_SIGN}"></noscript></head>'
+    f'<body><p><a href="{AI_DM_SIGN}">AIの導入支援のページへ進む</a></p></body></html>\n')
 # フォームDMに載せる短いURL。/keiri/34 → 簡易診断の申し込みページ（?from=dm-34）。番号は送り先の表のNo、0 は試し用
 #   34.html で置くと、GitHub Pages が /keiri/34 を転送なしで開く。末尾に / や句点が付いた場合と、KEIRI_MAX を超えた番号は 404.html が引き受ける
 KEIRI_MAX = 3000
